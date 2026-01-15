@@ -4,14 +4,51 @@ import 'details_screen.dart';
 import 'models.dart';
 import 'my_trips_screen.dart';
 
-class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
-  final List<Trip> trips = [
-    Trip(id: '1', title: 'Paris Getaway', destination: 'France', price: 1200.50, imageUrl: 'https://images.unsplash.com/photo-1499856871940-a09627c6dcf6', duration: '5 Days'),
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // 1. The Master List of Data
+  final List<Trip> allTrips = const [
+    Trip(id: '1', title: 'Paris Getaway', destination: 'France', price: 1200.50, imageUrl: 'https://images.pexels.com/photos/1530259/pexels-photo-1530259.jpeg', duration: '5 Days'),
     Trip(id: '2', title: 'Beach Paradise', destination: 'Maldives', price: 850.00, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e', duration: '7 Days'),
     Trip(id: '3', title: 'Safari Adventure', destination: 'Kenya', price: 450.99, imageUrl: 'https://images.unsplash.com/photo-1516426122078-c23e76319801', duration: '4 Days'),
+    Trip(id: '4', title: 'Kyoto Ancient', destination: 'Japan', price: 900.00, imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e', duration: '6 Days'),
+    Trip(id: '5', title: 'New York City', destination: 'USA', price: 1500.00, imageUrl: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9', duration: '4 Days'),
   ];
+
+  // 2. The Filtered List (This is what the UI shows)
+  List<Trip> displayTrips = [];
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Initially, show everything
+    displayTrips = allTrips;
+  }
+
+  // 3. The Search Logic
+  void _runFilter(String enteredKeyword) {
+    List<Trip> results = [];
+    if (enteredKeyword.isEmpty) {
+      results = allTrips;
+    } else {
+      results = allTrips
+          .where((trip) =>
+              trip.destination.toLowerCase().contains(enteredKeyword.toLowerCase()) ||
+              trip.title.toLowerCase().contains(enteredKeyword.toLowerCase()))
+          .toList();
+    }
+
+    setState(() {
+      displayTrips = results;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +57,7 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // HEADER STACK
             Stack(
               children: [
                 Container(
@@ -47,32 +85,70 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                
+                // REAL SEARCH BAR
+                Container(
+                  margin: const EdgeInsets.fromLTRB(20, 160, 20, 0),
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 4))],
+                  ),
+                  child: TextField(
+                    controller: _searchController,
+                    onChanged: (value) => _runFilter(value),
+                    decoration: const InputDecoration(
+                      hintText: "Where to? (e.g. Paris, Kenya)",
+                      hintStyle: TextStyle(color: Colors.grey),
+                      prefixIcon: Icon(Icons.search, color: Colors.grey),
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                    ),
+                  ),
+                ),
               ],
             ),
             
             const SizedBox(height: 20),
 
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Text("Deals for your weekend", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("Deals for your weekend", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  if (_searchController.text.isNotEmpty)
+                     TextButton(
+                       onPressed: () {
+                         _searchController.clear();
+                         _runFilter('');
+                       },
+                       child: const Text("Clear"),
+                     )
+                ],
+              ),
             ),
 
             const SizedBox(height: 15),
 
+            // DYNAMIC LIST (Updates based on search)
             SizedBox(
               height: 280,
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                scrollDirection: Axis.horizontal,
-                itemCount: trips.length,
-                itemBuilder: (context, index) {
-                  final trip = trips[index];
-                  return GestureDetector(
-                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetailsScreen(trip: trip))),
-                    child: _buildTripCard(trip),
-                  );
-                },
-              ),
+              child: displayTrips.isEmpty
+                  ? const Center(child: Text("No trips found matching that location"))
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: displayTrips.length,
+                      itemBuilder: (context, index) {
+                        final trip = displayTrips[index];
+                        return GestureDetector(
+                          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetailsScreen(trip: trip))),
+                          child: _buildTripCard(trip),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
@@ -87,7 +163,7 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4, offset: const Offset(0, 2))],
+        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                 Text(trip.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 8),
                 Text(NumberFormat.simpleCurrency().format(trip.price), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                const Text("per night", style: TextStyle(color: Colors.grey, fontSize: 10)),
+                const Text("plus taxes", style: TextStyle(color: Colors.grey, fontSize: 10)),
               ],
             ),
           )
@@ -115,4 +191,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-

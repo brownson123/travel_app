@@ -45,9 +45,9 @@ class DetailsScreen extends StatelessWidget {
                         const Divider(height: 30),
                         const Text("About this trip", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                         const SizedBox(height: 10),
-                        const Text(
-                          "Experience the adventure of a lifetime. This package includes 5 nights luxury accommodation, guided tours, and breakfast every morning.",
-                          style: TextStyle(color: Colors.black87, height: 1.4),
+                        Text(
+                          "Experience the adventure of a lifetime. This package includes ${trip.duration} and nights luxury accommodation, guided tours, and breakfast every morning.",
+                          style: const TextStyle(color: Colors.black87, height: 1.4),
                         ),
                         // Add more UI chips/details here as needed
                       ],

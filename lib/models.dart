@@ -7,7 +7,7 @@ class Trip{
   final double price;
   final String destination;
 
-  Trip({
+  const Trip({
     required this.id,
     required this.title,
     required this.imageUrl,

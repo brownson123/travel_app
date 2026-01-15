@@ -14,6 +14,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (context) => BookingProvider(),
+      lazy: false,
       child: MaterialApp(
         home: HomeScreen(),
       ),
