@@ -13,22 +13,23 @@ class BookingProvider extends ChangeNotifier {
     loadBookings();
   }
 
-  Future<void> addBooking(Trip trip, String userId) async {
-    // 1. Safety check: Wait if we are still loading old data
-    if (_isLoading) await loadBookings();
+  Future<void> addBooking(Trip trip, String userId, int people, bool isVip, double total) async {
+  if (_isLoading) await loadBookings();
 
-    _bookings.add(Booking(
-      id: DateTime.now().millisecondsSinceEpoch.toString(), // Safer ID
-      trip: trip,
-      userId: userId,
-      bookingDate: DateTime.now(),
-      numberOfPeople: 1,
-      status: 'Confirmed',
-    ));
-    
-    notifyListeners(); // Update UI immediately
-    await _saveBookings(); // Save to disk in background
-  }
+  _bookings.add(Booking(
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+    trip: trip,
+    userId: userId,
+    bookingDate: DateTime.now(),
+    numberOfPeople: people, // Use the input
+    isVip: isVip,           // Use the input
+    totalPrice: total,      // Use the calculated total
+    status: 'Confirmed',
+  ));
+
+  notifyListeners();
+  await _saveBookings();
+}
 
   Future<void> cancelBooking(String bookingId) async {
     _bookings.removeWhere((booking) => booking.id == bookingId);
@@ -45,11 +46,13 @@ class BookingProvider extends ChangeNotifier {
         'tripDestination': booking.trip.destination,
         'tripPrice': booking.trip.price,
         'tripImageUrl': booking.trip.imageUrl,
+        'numberOfPeople': booking.numberOfPeople,
+        'isVip': booking.isVip,           
+        'totalPrice': booking.totalPrice, 
+        'status': booking.status,  
         'tripDuration': booking.trip.duration,
         'userId': booking.userId,
         'bookingDate': booking.bookingDate.toIso8601String(),
-        'numberOfPeople': booking.numberOfPeople,
-        'status': booking.status,
       }).toList();
       
       await StorageService.saveBookings(bookingsData);
@@ -92,6 +95,8 @@ class BookingProvider extends ChangeNotifier {
             // tryParse handles bad date strings safely
             bookingDate: DateTime.tryParse(item['bookingDate'] ?? '') ?? DateTime.now(),
             numberOfPeople: item['numberOfPeople'] ?? 1,
+            isVip: item['isVip'] ?? false,
+            totalPrice: (item['totalPrice'] ?? 0).toDouble(),
             status: item['status'] ?? 'Pending',
           );
         }).toList();

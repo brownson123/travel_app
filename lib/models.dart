@@ -1,5 +1,4 @@
-
-class Trip{
+class Trip {
   final String id;
   final String title;
   final String imageUrl;
@@ -15,16 +14,16 @@ class Trip{
     required this.price,
     required this.destination,
   });
-
 }
 
-
-class Booking{
+class Booking {
   final String id;
   final Trip trip;
   final String userId;
   final DateTime bookingDate;
   final int numberOfPeople;
+  final bool isVip;
+  final double totalPrice;
   final String status;
 
   Booking({
@@ -33,6 +32,8 @@ class Booking{
     required this.userId,
     required this.bookingDate,
     required this.numberOfPeople,
+    required this.isVip,
+    required this.totalPrice,
     required this.status,
   });
 }
