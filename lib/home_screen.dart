@@ -167,7 +167,10 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                child: Image.network(trip.imageUrl, height: 140, width: double.infinity, fit: BoxFit.cover),
+                child: Hero(
+                  tag: trip.id,
+                  child: Image.network(trip.imageUrl, height: 140, width: double.infinity, fit: BoxFit.cover),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(12),

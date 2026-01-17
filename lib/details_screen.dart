@@ -40,7 +40,10 @@ class DetailsScreen extends StatelessWidget {
                     const SizedBox(width: 15),
                   ],
                   flexibleSpace: FlexibleSpaceBar(
-                    background: Image.network(trip.imageUrl, fit: BoxFit.cover),
+                    background: Hero(
+                      tag: trip.id,
+                      child: Image.network(trip.imageUrl, fit: BoxFit.cover),
+                    ),
                   ),
                   leading: IconButton(
                     icon: const CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.arrow_back, color: Colors.black)),
