@@ -36,7 +36,6 @@ class MyTripsScreen extends StatelessWidget {
                 key: Key(booking.id),
                 direction: DismissDirection.endToStart,
                 confirmDismiss: (direction) async {
-                  // Show confirmation dialog with refund message
                   return await showDialog<bool>(
                     context: context,
                     builder: (context) => AlertDialog(
@@ -92,7 +91,6 @@ class MyTripsScreen extends StatelessWidget {
                       action: SnackBarAction(
                         label: "Undo",
                         onPressed: () {
-                          // Re-add the booking (would need implementation)
                         },
                       ),
                     ),
@@ -155,6 +153,9 @@ class MyTripsScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 4),
+                      Text("Trip Starts: ${DateFormat('MMM dd, yyyy').format(booking.tripDate)}", 
+                          style: TextStyle(color: Colors.blue[800], fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
                       Text(
                         "Booked on ${DateFormat('MMM dd, yyyy').format(booking.bookingDate)}",

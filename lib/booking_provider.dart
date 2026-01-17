@@ -4,6 +4,7 @@ import 'storage_service.dart';
 
 class BookingProvider extends ChangeNotifier {
   List<Booking> _bookings = [];
+  List<String> _favorites = [];
   bool _isLoading = true;
 
   List<Booking> get bookings => _bookings;
@@ -11,25 +12,48 @@ class BookingProvider extends ChangeNotifier {
 
   BookingProvider() {
     loadBookings();
+    _loadFavorites();
   }
 
-  Future<void> addBooking(Trip trip, String userId, int people, bool isVip, double total) async {
-  if (_isLoading) await loadBookings();
+  Future<void> _loadFavorites() async {
+    _favorites = await StorageService.loadFavorites();
+    notifyListeners();
+  }
 
-  _bookings.add(Booking(
-    id: DateTime.now().millisecondsSinceEpoch.toString(),
-    trip: trip,
-    userId: userId,
-    bookingDate: DateTime.now(),
-    numberOfPeople: people, // Use the input
-    isVip: isVip,           // Use the input
-    totalPrice: total,      // Use the calculated total
-    status: 'Confirmed',
-  ));
+  bool isFavorite(String tripId) => _favorites.contains(tripId);
 
-  notifyListeners();
-  await _saveBookings();
-}
+  void toggleFavorite(String tripId) {
+    if (_favorites.contains(tripId)) {
+      _favorites.remove(tripId);
+    } else {
+      _favorites.add(tripId);
+    }
+    notifyListeners();
+    _saveFavorites();
+  }
+
+  Future<void> _saveFavorites() async {
+    await StorageService.saveFavorites(_favorites);
+  }
+
+  Future<void> addBooking(Trip trip, String userId, int people, bool isVip, double total, DateTime tripDate) async {
+    if (_isLoading) await loadBookings();
+
+    _bookings.add(Booking(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      trip: trip,
+      userId: userId,
+      bookingDate: DateTime.now(),
+      tripDate: tripDate,
+      numberOfPeople: people,
+      isVip: isVip,
+      totalPrice: total,
+      status: 'Confirmed',
+    ));
+    
+    notifyListeners();
+    await _saveBookings();
+  }
 
   Future<void> cancelBooking(String bookingId) async {
     _bookings.removeWhere((booking) => booking.id == bookingId);
@@ -45,6 +69,7 @@ class BookingProvider extends ChangeNotifier {
         'tripTitle': booking.trip.title,
         'tripDestination': booking.trip.destination,
         'tripPrice': booking.trip.price,
+        'tripDate': booking.tripDate.toIso8601String(),
         'tripImageUrl': booking.trip.imageUrl,
         'numberOfPeople': booking.numberOfPeople,
         'isVip': booking.isVip,           
@@ -65,35 +90,28 @@ class BookingProvider extends ChangeNotifier {
     print('DEBUG: Provider calling StorageService.loadBookings()...');
     
     try {
-      // 1. Fetch raw data from the storage service
       final List<Map<String, dynamic>> data = await StorageService.loadBookings();
       print('DEBUG: Provider received ${data.length} items from storage.');
 
       if (data.isNotEmpty) {
-        // 2. Map the JSON data back into Objects
         _bookings = data.map((item) {
-          
-          // Debug check for individual item health
           if (item['tripId'] == null) print('WARNING: Found a booking with null tripId');
 
-          // Reconstruct the Trip object
-          // We use fallback values ('') so a missing field doesn't crash the app
           final trip = Trip(
             id: item['tripId'] ?? '',
             title: item['tripTitle'] ?? 'Unknown Trip',
             destination: item['tripDestination'] ?? 'Unknown',
-            price: (item['tripPrice'] ?? 0).toDouble(), // Ensure double conversion
+            price: (item['tripPrice'] ?? 0).toDouble(),
             imageUrl: item['tripImageUrl'] ?? '',
             duration: item['tripDuration'] ?? '1 Day',
           );
           
-          // Reconstruct the Booking object
           return Booking(
             id: item['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
             trip: trip,
             userId: item['userId'] ?? 'default_user',
-            // tryParse handles bad date strings safely
             bookingDate: DateTime.tryParse(item['bookingDate'] ?? '') ?? DateTime.now(),
+            tripDate: DateTime.tryParse(item['tripDate'] ?? '') ?? DateTime.now().add(const Duration(days: 1)),
             numberOfPeople: item['numberOfPeople'] ?? 1,
             isVip: item['isVip'] ?? false,
             totalPrice: (item['totalPrice'] ?? 0).toDouble(),
@@ -106,17 +124,14 @@ class BookingProvider extends ChangeNotifier {
         _bookings = [];
       }
     } catch (e, stackTrace) {
-      // 3. Catch Mapping Errors (e.g., if a field type changed)
-      print('❌ ERROR in Provider loadBookings: $e');
+      print('ERROR in Provider loadBookings: $e');
       print(stackTrace); 
-      _bookings = []; // Safety reset so the app doesn't freeze
+      _bookings = [];
     } finally {
-      // 4. Always finish loading and update UI
       _isLoading = false;
-      print('🔍 DEBUG: Notifying listeners (UI should update now).');
+      print('DEBUG: Notifying listeners (UI should update now).');
       notifyListeners();
     }
   }
-
-  
 }
+

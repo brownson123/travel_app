@@ -10,6 +10,8 @@ class DetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFavorite = context.watch<BookingProvider>().isFavorite(trip.id);
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -20,6 +22,23 @@ class DetailsScreen extends StatelessWidget {
                 SliverAppBar(
                   expandedHeight: 300,
                   pinned: true,
+                  actions: [
+                    IconButton(
+                      icon: CircleAvatar(
+                        backgroundColor: Colors.white.withOpacity(0.8),
+                        radius: 18,
+                        child: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          color: isFavorite ? Colors.red : Colors.grey,
+                          size: 20,
+                        ),
+                      ),
+                      onPressed: () {
+                        context.read<BookingProvider>().toggleFavorite(trip.id);
+                      },
+                    ),
+                    const SizedBox(width: 15),
+                  ],
                   flexibleSpace: FlexibleSpaceBar(
                     background: Image.network(trip.imageUrl, fit: BoxFit.cover),
                   ),
@@ -57,7 +76,6 @@ class DetailsScreen extends StatelessWidget {
             ),
           ),
           
-          // BOTTOM BAR
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -77,10 +95,9 @@ class DetailsScreen extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    // OPEN THE BOOKING MODAL
                     showModalBottomSheet(
                       context: context,
-                      isScrollControlled: true, // Allow it to be tall
+                      isScrollControlled: true, 
                       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
                       builder: (context) => BookingModal(trip: trip),
                     );
@@ -101,10 +118,6 @@ class DetailsScreen extends StatelessWidget {
   }
 }
 
-// ----------------------------------------
-// THE NEW BOOKING MODAL WIDGET
-// ----------------------------------------
-
 class BookingModal extends StatefulWidget {
   final Trip trip;
   const BookingModal({super.key, required this.trip});
@@ -117,8 +130,8 @@ class _BookingModalState extends State<BookingModal> {
   int _people = 1;
   bool _isVip = false;
   bool _acceptedTerms = false;
-  
-  // Constants
+  DateTime? _selectedDate;
+
   static const double vipSurcharge = 200.0;
 
   double get _totalPrice {
@@ -127,6 +140,20 @@ class _BookingModalState extends State<BookingModal> {
       base += (vipSurcharge * _people);
     }
     return base;
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: now.add(const Duration(days: 1)),
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365 * 2)),
+    );
+    
+    if (picked != null) {
+      setState(() => _selectedDate = picked);
+    }
   }
 
   @override
@@ -142,37 +169,58 @@ class _BookingModalState extends State<BookingModal> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Handle Bar
-          Center(
-            child: Container(width: 40, height: 5, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(10))),
-          ),
+          Center(child: Container(width: 40, height: 5, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(10)))),
           const SizedBox(height: 20),
           
           Text("Customize Trip", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor)),
           
+          const SizedBox(height: 25),
+
+          const Text("Select Start Date", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          const SizedBox(height: 10),
+          InkWell(
+            onTap: _pickDate,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey[300]!),
+                borderRadius: BorderRadius.circular(12),
+                color: Colors.white,
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.calendar_today, color: Colors.grey, size: 20),
+                  const SizedBox(width: 10),
+                  Text(
+                    _selectedDate == null 
+                        ? "Tap to select date" 
+                        : DateFormat('EEE, MMM d, yyyy').format(_selectedDate!),
+                    style: TextStyle(
+                      fontSize: 16, 
+                      color: _selectedDate == null ? Colors.grey : Colors.black
+                    ),
+                  ),
+                  const Spacer(),
+                  if (_selectedDate != null)
+                    const Icon(Icons.check_circle, color: Colors.green, size: 20),
+                ],
+              ),
+            ),
+          ),
+
           const SizedBox(height: 20),
 
-          // 1. GUEST COUNTER
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text("Guests", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
               Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey[300]!),
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: BoxDecoration(border: Border.all(color: Colors.grey[300]!), borderRadius: BorderRadius.circular(10)),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.remove),
-                      onPressed: _people > 1 ? () => setState(() => _people--) : null,
-                    ),
+                    IconButton(icon: const Icon(Icons.remove), onPressed: _people > 1 ? () => setState(() => _people--) : null),
                     Text("$_people", style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                    IconButton(
-                      icon: const Icon(Icons.add),
-                      onPressed: () => setState(() => _people++),
-                    ),
+                    IconButton(icon: const Icon(Icons.add), onPressed: () => setState(() => _people++)),
                   ],
                 ),
               )
@@ -181,7 +229,6 @@ class _BookingModalState extends State<BookingModal> {
 
           const SizedBox(height: 20),
 
-          // 2. VIP TOGGLE
           Container(
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
@@ -193,7 +240,7 @@ class _BookingModalState extends State<BookingModal> {
               contentPadding: EdgeInsets.zero,
               activeColor: Colors.amber[800],
               title: const Text("VIP Treatment", style: TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text("Priority access, lounge access & champagne (+${NumberFormat.simpleCurrency().format(vipSurcharge)}/person)", style: const TextStyle(fontSize: 12)),
+              subtitle: Text("Priority access, lounge & champagne (+${NumberFormat.simpleCurrency().format(vipSurcharge)}/person)", style: const TextStyle(fontSize: 12)),
               value: _isVip,
               onChanged: (val) => setState(() => _isVip = val),
             ),
@@ -201,22 +248,6 @@ class _BookingModalState extends State<BookingModal> {
 
           const SizedBox(height: 20),
 
-          // 3. TERMS & CONDITIONS
-          const Text("Terms & Conditions", style: TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 5),
-          Container(
-            height: 80,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(8)),
-            child: const SingleChildScrollView(
-              child: Text(
-                "1. Non-refundable deposit required.\n2. Passports must be valid for 6 months.\n3. Travel insurance is recommended.\n4. Local taxes may apply upon arrival.\n5. VIP services subject to availability.",
-                style: TextStyle(fontSize: 12, color: Colors.grey),
-              ),
-            ),
-          ),
-
-          // 4. CHECKBOX
           Row(
             children: [
               Checkbox(
@@ -230,7 +261,6 @@ class _BookingModalState extends State<BookingModal> {
 
           const Divider(),
 
-          // 5. TOTAL & PAY BUTTON
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20.0),
             child: Row(
@@ -244,28 +274,21 @@ class _BookingModalState extends State<BookingModal> {
                   ],
                 ),
                 ElevatedButton(
-                  onPressed: _acceptedTerms 
+                  onPressed: (_acceptedTerms && _selectedDate != null)
                     ? () {
-                        // SAVE THE BOOKING
                         context.read<BookingProvider>().addBooking(
                           widget.trip, 
                           'user123', 
                           _people, 
                           _isVip, 
-                          _totalPrice
+                          _totalPrice,
+                          _selectedDate!
                         );
-                        
-                        Navigator.pop(context); // Close modal
-                        Navigator.pop(context); // Close details page
-                        
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Trip booked for $_people people!"),
-                            backgroundColor: Colors.green,
-                          )
-                        );
+                        Navigator.pop(context); 
+                        Navigator.pop(context); 
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Trip booked successfully!"), backgroundColor: Colors.green));
                       }
-                    : null, // Disable if terms not accepted
+                    : null, 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFD91E18),
                     disabledBackgroundColor: Colors.grey[300],
@@ -283,3 +306,4 @@ class _BookingModalState extends State<BookingModal> {
     );
   }
 }
+

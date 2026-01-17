@@ -21,6 +21,7 @@ class Booking {
   final Trip trip;
   final String userId;
   final DateTime bookingDate;
+  final DateTime tripDate;
   final int numberOfPeople;
   final bool isVip;
   final double totalPrice;
@@ -31,9 +32,11 @@ class Booking {
     required this.trip,
     required this.userId,
     required this.bookingDate,
+    required this.tripDate,
     required this.numberOfPeople,
     required this.isVip,
     required this.totalPrice,
     required this.status,
   });
 }
+

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'details_screen.dart';
 import 'models.dart';
 import 'my_trips_screen.dart';
+import 'booking_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,7 +14,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // 1. The Master List of Data
   final List<Trip> allTrips = const [
     Trip(id: '1', title: 'Paris Getaway', destination: 'France', price: 1200.50, imageUrl: 'https://images.pexels.com/photos/1530259/pexels-photo-1530259.jpeg', duration: '5 Days'),
     Trip(id: '2', title: 'Beach Paradise', destination: 'Maldives', price: 850.00, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e', duration: '7 Days'),
@@ -21,18 +22,15 @@ class _HomeScreenState extends State<HomeScreen> {
     Trip(id: '5', title: 'New York City', destination: 'USA', price: 1500.00, imageUrl: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9', duration: '4 Days'),
   ];
 
-  // 2. The Filtered List (This is what the UI shows)
   List<Trip> displayTrips = [];
   final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    // Initially, show everything
     displayTrips = allTrips;
   }
 
-  // 3. The Search Logic
   void _runFilter(String enteredKeyword) {
     List<Trip> results = [];
     if (enteredKeyword.isEmpty) {
@@ -57,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // HEADER STACK
             Stack(
               children: [
                 Container(
@@ -86,7 +83,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 
-                // REAL SEARCH BAR
                 Container(
                   margin: const EdgeInsets.fromLTRB(20, 160, 20, 0),
                   height: 50,
@@ -132,7 +128,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 15),
 
-            // DYNAMIC LIST (Updates based on search)
             SizedBox(
               height: 280,
               child: displayTrips.isEmpty
@@ -165,29 +160,58 @@ class _HomeScreenState extends State<HomeScreen> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            child: Image.network(trip.imageUrl, height: 140, width: double.infinity, fit: BoxFit.cover),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                child: Image.network(trip.imageUrl, height: 140, width: double.infinity, fit: BoxFit.cover),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(trip.destination, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                    const SizedBox(height: 4),
+                    Text(trip.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 8),
+                    Text(NumberFormat.simpleCurrency().format(trip.price), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    const Text("plus taxes", style: TextStyle(color: Colors.grey, fontSize: 10)),
+                  ],
+                ),
+              )
+            ],
           ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(trip.destination, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                const SizedBox(height: 4),
-                Text(trip.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: 8),
-                Text(NumberFormat.simpleCurrency().format(trip.price), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                const Text("plus taxes", style: TextStyle(color: Colors.grey, fontSize: 10)),
-              ],
+          
+          Positioned(
+            top: 10,
+            right: 10,
+            child: Consumer<BookingProvider>(
+              builder: (context, bookingProvider, child) {
+                final isFavorite = bookingProvider.isFavorite(trip.id);
+                return GestureDetector(
+                  onTap: () {
+                    bookingProvider.toggleFavorite(trip.id);
+                  },
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 16,
+                    child: Icon(
+                      isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: isFavorite ? Colors.red : Colors.grey,
+                      size: 20,
+                    ),
+                  ),
+                );
+              },
             ),
-          )
+          ),
         ],
       ),
     );
   }
 }
+
