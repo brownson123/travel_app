@@ -59,7 +59,8 @@ void goBack(BuildContext context, {String fallback = '/discover'}) {
 class _RouterRefresh extends ChangeNotifier {
   _RouterRefresh(Ref ref) {
     ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => notifyListeners());
-    ref.listen(currentUserProvider.select((u) => u?.uid), (_, _) => notifyListeners());
+    // A guest who creates an account keeps their uid, so watch both.
+    ref.listen(currentUserProvider.select((u) => (u?.uid, u?.isGuest)), (_, _) => notifyListeners());
   }
 }
 
@@ -73,19 +74,30 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     debugLogDiagnostics: false,
     redirect: (context, state) {
-      final path = state.uri.path;
+      final uri = state.uri;
+      final path = uri.path;
       final onboarded = ref.read(settingsProvider).onboarded;
-      final signedIn = ref.read(currentUserProvider) != null;
+      final user = ref.read(currentUserProvider);
+      final gate = path == '/onboarding' || path == '/sign-in';
 
-      if (!onboarded) return path == '/onboarding' ? null : '/onboarding';
-      if (!signedIn) {
-        if (path == '/sign-in') return null;
-        return Uri(path: '/sign-in', queryParameters: {'next': state.uri.toString()}).toString();
+      // A link opened before onboarding or sign-in is carried through both
+      // as ?next= and opened once they're done.
+      String withNext(String to) {
+        final next = gate ? uri.queryParameters['next'] : uri.toString();
+        final keep = next != null && _isAppLink(next) && next != '/discover';
+        return Uri(path: to, queryParameters: keep ? {'next': next} : null).toString();
       }
-      if (path == '/onboarding' || path == '/sign-in') {
-        final next = state.uri.queryParameters['next'];
-        return next != null && next.startsWith('/') && !next.startsWith('/sign-in') ? next : '/discover';
+
+      String next() {
+        final next = uri.queryParameters['next'];
+        return next != null && _isAppLink(next) ? next : '/discover';
       }
+
+      if (!onboarded) return path == '/onboarding' ? null : withNext('/onboarding');
+      if (user == null) return path == '/sign-in' ? null : withNext('/sign-in');
+      // Guests can open sign-in from Profile to turn into a full account.
+      if (path == '/sign-in' && user.isGuest && uri.queryParameters['upgrade'] == '1') return null;
+      if (gate) return next();
       if (path == '/' || path.isEmpty) return '/discover';
       return null;
     },
@@ -94,7 +106,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         pageBuilder: (context, state) => _fadePage(state, const OnboardingScreen()),
       ),
-      GoRoute(path: '/sign-in', pageBuilder: (context, state) => _fadePage(state, const SignInScreen())),
+      GoRoute(
+        path: '/sign-in',
+        pageBuilder: (context, state) =>
+            _fadePage(state, SignInScreen(upgrade: state.uri.queryParameters['upgrade'] == '1')),
+      ),
       // Deep links: elsewhere://trip/kenya → the trip inside Discover.
       GoRoute(
         path: '/trip/:id',
@@ -204,6 +220,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+bool _isAppLink(String link) =>
+    link.startsWith('/') &&
+    !link.startsWith('//') &&
+    !link.startsWith('/sign-in') &&
+    !link.startsWith('/onboarding');
 
 CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage(
   key: state.pageKey,

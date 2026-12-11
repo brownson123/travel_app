@@ -33,6 +33,8 @@ abstract interface class AuthRepository {
 
 /// Demo-mode accounts. Everything stays on the device; any password of six
 /// or more characters works, and Google/Apple sign in to a sample profile.
+/// Signing in from a guest account keeps the guest's id, so whatever was
+/// saved or booked as a guest carries over (as linking does in Firebase).
 class DemoAuthRepository implements AuthRepository {
   DemoAuthRepository(this._prefs) : _user = _read(_prefs);
 
@@ -59,7 +61,13 @@ class DemoAuthRepository implements AuthRepository {
     return user ?? const AppUser(uid: '', name: '');
   }
 
-  String _newUid(String prefix) => '$prefix-${math.Random.secure().nextInt(1 << 32).toRadixString(36)}';
+  String _newUid(String prefix) =>
+      _guestUid ?? '$prefix-${math.Random.secure().nextInt(1 << 32).toRadixString(36)}';
+
+  String? get _guestUid => _user?.isGuest == true ? _user!.uid : null;
+
+  String _emailUid(String email) =>
+      _guestUid ?? 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}';
 
   @override
   AppUser? get currentUser => _user;
@@ -77,7 +85,7 @@ class DemoAuthRepository implements AuthRepository {
     final name = email.split('@').first.replaceAll(RegExp(r'[._-]+'), ' ').trim();
     return _set(
       AppUser(
-        uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
+        uid: _emailUid(email),
         name: _titleCase(name.isEmpty ? 'Traveller' : name),
         email: email.trim(),
         provider: 'password',
@@ -94,14 +102,7 @@ class DemoAuthRepository implements AuthRepository {
     _validate(email, password);
     if (name.trim().isEmpty) throw const AuthFailure('Add your name so we know what to call you.');
     await Future<void>.delayed(const Duration(milliseconds: 900));
-    return _set(
-      AppUser(
-        uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
-        name: name.trim(),
-        email: email.trim(),
-        provider: 'password',
-      ),
-    );
+    return _set(AppUser(uid: _emailUid(email), name: name.trim(), email: email.trim(), provider: 'password'));
   }
 
   @override
@@ -117,8 +118,15 @@ class DemoAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<AppUser> continueAsGuest() async =>
-      _set(AppUser(uid: _newUid('guest'), name: 'Guest', isGuest: true));
+  Future<AppUser> continueAsGuest() async => _user?.isGuest == true
+      ? _user!
+      : _set(
+          AppUser(
+            uid: 'guest-${math.Random.secure().nextInt(1 << 32).toRadixString(36)}',
+            name: 'Guest',
+            isGuest: true,
+          ),
+        );
 
   @override
   Future<void> updateName(String name) async {

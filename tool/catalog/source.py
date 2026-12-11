@@ -118,7 +118,7 @@ FOCUS = {
     "oia": (0.45, 0.5),
     "overwater_villas": (0.55, 0.5),
     "safari_jeep": (0.42, 0.5),
-    "cappadocia": (0.5, 0.45),
+    "cappadocia": (0.44, 0.45),
     "kasbah_oasis": (0.5, 0.65),
     "dubai_skyline": (0.32, 0.5),
     "bangkok_neon": (0.55, 0.55),

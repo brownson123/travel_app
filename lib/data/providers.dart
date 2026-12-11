@@ -104,6 +104,18 @@ class UserActions {
 
 final userActionsProvider = Provider<UserActions>(UserActions.new);
 
+/// Whether the signed-in user may publish the catalog. Only ever true with
+/// Firebase, for users listed in the `admins` collection.
+final isAdminProvider = FutureProvider<bool>((ref) async {
+  final uid = ref.watch(_uidProvider);
+  if (uid == null || ref.watch(backendModeProvider) != BackendMode.firebase) return false;
+  try {
+    return await isFirestoreAdmin(uid);
+  } catch (_) {
+    return false;
+  }
+});
+
 class SettingsController extends Notifier<AppSettings> {
   static const _key = 'settings';
 

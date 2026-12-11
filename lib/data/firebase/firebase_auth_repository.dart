@@ -5,7 +5,9 @@ import '../models/user.dart';
 import '../repositories/auth_repository.dart';
 
 /// Firebase Authentication: email/password, Google, Apple and anonymous
-/// guests. See README → "Connect Firebase" for the console set-up.
+/// guests. A guest who signs up or signs in with Google or Apple is linked
+/// rather than replaced, so their uid (and everything saved under it) stays.
+/// See README → "Connect Firebase" for the console set-up.
 class FirebaseAuthRepository implements AuthRepository {
   FirebaseAuthRepository({FirebaseAuth? auth}) : _auth = auth ?? FirebaseAuth.instance;
 
@@ -37,6 +39,25 @@ class FirebaseAuthRepository implements AuthRepository {
     }
   }
 
+  User? get _guest {
+    final user = _auth.currentUser;
+    return user != null && user.isAnonymous ? user : null;
+  }
+
+  /// Links [credential] to the guest account, or signs in with it. If it
+  /// already belongs to an account, signs in to that one instead: the
+  /// guest's data stays behind, which beats refusing the sign-in.
+  Future<UserCredential> _linkOrSignIn(AuthCredential credential) async {
+    final guest = _guest;
+    if (guest == null) return _auth.signInWithCredential(credential);
+    try {
+      return await guest.linkWithCredential(credential);
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'credential-already-in-use') rethrow;
+      return _auth.signInWithCredential(e.credential ?? credential);
+    }
+  }
+
   @override
   AppUser? get currentUser => _map(_auth.currentUser);
 
@@ -53,8 +74,11 @@ class FirebaseAuthRepository implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    final guest = _guest;
     final user = await _guard(
-      () => _auth.createUserWithEmailAndPassword(email: email.trim(), password: password),
+      () => guest != null
+          ? guest.linkWithCredential(EmailAuthProvider.credential(email: email.trim(), password: password))
+          : _auth.createUserWithEmailAndPassword(email: email.trim(), password: password),
     );
     await _auth.currentUser?.updateDisplayName(name.trim());
     await _auth.currentUser?.reload();
@@ -72,7 +96,7 @@ class FirebaseAuthRepository implements AuthRepository {
       final account = await google.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null) throw const AuthFailure('Google didn\'t return a sign-in token.');
-      return await _guard(() => _auth.signInWithCredential(GoogleAuthProvider.credential(idToken: idToken)));
+      return await _guard(() => _linkOrSignIn(GoogleAuthProvider.credential(idToken: idToken)));
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw const AuthFailure('Google sign-in was cancelled.');
@@ -86,11 +110,27 @@ class FirebaseAuthRepository implements AuthRepository {
     final provider = AppleAuthProvider()
       ..addScope('email')
       ..addScope('name');
-    return _guard(() => _auth.signInWithProvider(provider));
+    final guest = _guest;
+    if (guest == null) return _guard(() => _auth.signInWithProvider(provider));
+    return _guard(() async {
+      try {
+        return await guest.linkWithProvider(provider);
+      } on FirebaseAuthException catch (e) {
+        if (e.code != 'credential-already-in-use') rethrow;
+        final credential = e.credential;
+        return credential != null
+            ? _auth.signInWithCredential(credential)
+            : _auth.signInWithProvider(provider);
+      }
+    });
   }
 
   @override
-  Future<AppUser> continueAsGuest() => _guard(_auth.signInAnonymously);
+  Future<AppUser> continueAsGuest() async {
+    final user = _map(_auth.currentUser);
+    if (user != null && user.isGuest) return user;
+    return _guard(_auth.signInAnonymously);
+  }
 
   @override
   Future<void> updateName(String name) async {

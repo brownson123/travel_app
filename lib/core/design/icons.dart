@@ -71,6 +71,14 @@ abstract final class AppIcons {
   static const drop = PhosphorIconsRegular.drop;
   static const wind = PhosphorIconsRegular.wind;
   static const money = PhosphorIconsRegular.currencyCircleDollar;
+  static const edit = PhosphorIconsRegular.pencilSimple;
+  static const motion = PhosphorIconsRegular.waveSine;
+  static const ruler = PhosphorIconsRegular.ruler;
+  static const palette = PhosphorIconsRegular.palette;
+  static const licence = PhosphorIconsRegular.fileText;
+  static const cloudCheck = PhosphorIconsRegular.cloudCheck;
+  static const upload = PhosphorIconsRegular.uploadSimple;
+  static const reset = PhosphorIconsRegular.arrowCounterClockwise;
   static const google = PhosphorIconsBold.googleLogo;
   static const apple = PhosphorIconsFill.appleLogo;
   static const envelope = PhosphorIconsRegular.envelopeSimple;

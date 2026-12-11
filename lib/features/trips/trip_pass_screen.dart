@@ -194,11 +194,17 @@ class _Actions extends ConsumerWidget {
           ),
         ),
         Expanded(
-          child: _Action(
-            icon: booking.reminders ? AppIcons.bellOn : AppIcons.bell,
-            label: booking.reminders ? 'Reminders on' : 'Reminders',
-            active: booking.reminders,
-            onTap: () => setReminders(context, ref, booking, trip, !booking.reminders),
+          child: Consumer(
+            builder: (context, ref, _) {
+              // The Profile switch overrides each trip's own choice.
+              final on = booking.reminders && ref.watch(settingsProvider.select((s) => s.notifications));
+              return _Action(
+                icon: on ? AppIcons.bellOn : AppIcons.bell,
+                label: on ? 'Reminders on' : 'Reminders',
+                active: on,
+                onTap: () => setReminders(context, ref, booking, trip, !on),
+              );
+            },
           ),
         ),
         Expanded(

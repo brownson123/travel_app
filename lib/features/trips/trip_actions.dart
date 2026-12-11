@@ -73,10 +73,35 @@ Future<void> setReminders(BuildContext context, WidgetRef ref, Booking booking, 
       return;
     }
     _say(context, 'We’ll remind you a week before, and the day before.');
+    // Asking for one trip's reminders turns the Profile switch back on.
+    ref.read(settingsProvider.notifier).update((s) => s.copyWith(notifications: true));
   } else {
     await service.cancel(booking);
   }
   await actions.putBooking(booking.copyWith(reminders: on));
+}
+
+/// The Profile switch for every trip's reminders. Off cancels what's
+/// scheduled but remembers which trips wanted them, so on brings them back.
+Future<void> setAllReminders(BuildContext context, WidgetRef ref, bool on) async {
+  final service = ref.read(reminderServiceProvider);
+  final catalog = ref.read(catalogProvider);
+  Haptics.toggle(context, on: on);
+  ref.read(settingsProvider.notifier).update((s) => s.copyWith(notifications: on));
+  if (!service.supported) return;
+  final now = DateTime.now();
+  final wanted = (ref.read(bookingsProvider).value ?? const <Booking>[]).where(
+    (b) => b.reminders && b.isUpcoming(now),
+  );
+  for (final booking in wanted) {
+    final trip = catalog.trip(booking.tripId);
+    if (trip == null) continue;
+    if (on) {
+      await service.schedule(booking: booking, trip: trip);
+    } else {
+      await service.cancel(booking);
+    }
+  }
 }
 
 /// Asks first, cancels, then offers a few seconds to undo.

@@ -19,6 +19,9 @@ abstract interface class UserDataRepository {
   Stream<List<TripPlan>> watchPlans(String uid);
   Future<void> putPlan(String uid, TripPlan plan);
   Future<void> deletePlan(String uid, String planId);
+
+  /// Removes everything stored for [uid]: wishlist, bookings and plans.
+  Future<void> deleteAll(String uid);
 }
 
 /// Stores everything in SharedPreferences, as JSON, per user.
@@ -103,5 +106,13 @@ class LocalUserDataRepository implements UserDataRepository {
   Future<void> deletePlan(String uid, String planId) async {
     final key = _plansKey(uid);
     await _writeList(key, _readList(key).where((p) => p['id'] != planId).toList());
+  }
+
+  @override
+  Future<void> deleteAll(String uid) async {
+    for (final key in [_wishlistKey(uid), _bookingsKey(uid), _plansKey(uid)]) {
+      await _prefs.remove(key);
+      _changed.add(key);
+    }
   }
 }

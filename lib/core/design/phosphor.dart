@@ -8,6 +8,11 @@ import 'package:flutter/widgets.dart';
 abstract final class PhosphorIconsRegular {
   static const airplane = IconData(0xe002, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const airplaneTilt = IconData(0xe5d6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const arrowCounterClockwise = IconData(
+    0xe038,
+    fontFamily: 'PhosphorRegular',
+    matchTextDirection: true,
+  );
   static const arrowLeft = IconData(0xe058, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const arrowRight = IconData(0xe06c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const arrowUpRight = IconData(0xe092, fontFamily: 'PhosphorRegular', matchTextDirection: true);
@@ -26,6 +31,7 @@ abstract final class PhosphorIconsRegular {
   static const caretRight = IconData(0xe13a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const champagne = IconData(0xeaca, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const clock = IconData(0xe19a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const cloudCheck = IconData(0xe1b0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const compass = IconData(0xe1c8, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const cookingPot = IconData(0xe764, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular', matchTextDirection: true);
@@ -43,6 +49,7 @@ abstract final class PhosphorIconsRegular {
   static const export = IconData(0xeaf0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const eye = IconData(0xe220, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const eyeSlash = IconData(0xe224, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const fileText = IconData(0xe23a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const forkKnife = IconData(0xe262, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const gear = IconData(0xe270, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const globeHemisphereWest = IconData(
@@ -64,11 +71,14 @@ abstract final class PhosphorIconsRegular {
   static const minus = IconData(0xe32a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const moon = IconData(0xe330, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const mountains = IconData(0xe7ae, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const palette = IconData(0xe6c8, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const path = IconData(0xe39c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const pawPrint = IconData(0xe648, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const pencilSimple = IconData(0xe3b4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const personSimpleHike = IconData(0xed54, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const qrCode = IconData(0xe3e6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const ruler = IconData(0xe6b8, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const scissors = IconData(0xeae0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const shareNetwork = IconData(0xe408, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const shieldCheck = IconData(0xe40c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
@@ -85,10 +95,12 @@ abstract final class PhosphorIconsRegular {
   static const trash = IconData(0xe4a6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const tree = IconData(0xe6da, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const umbrellaSimple = IconData(0xe686, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const uploadSimple = IconData(0xe4c0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const user = IconData(0xe4c2, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const users = IconData(0xe4d6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const usersThree = IconData(0xe68e, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const warningCircle = IconData(0xe4e2, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const waveSine = IconData(0xea9a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const waves = IconData(0xe6de, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const wind = IconData(0xe5d2, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const x = IconData(0xe4f6, fontFamily: 'PhosphorRegular', matchTextDirection: true);

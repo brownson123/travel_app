@@ -109,4 +109,29 @@ class FirestoreUserDataRepository implements UserDataRepository {
 
   @override
   Future<void> deletePlan(String uid, String planId) => _user(uid).collection('plans').doc(planId).delete();
+
+  @override
+  Future<void> deleteAll(String uid) async {
+    final user = _user(uid);
+    for (final name in ['bookings', 'plans']) {
+      final docs = (await user.collection(name).get()).docs;
+      // A write batch takes at most 500 operations.
+      for (var i = 0; i < docs.length; i += 450) {
+        final batch = _db.batch();
+        for (final doc in docs.skip(i).take(450)) {
+          batch.delete(doc.reference);
+        }
+        await batch.commit();
+      }
+    }
+    await user.delete();
+  }
+}
+
+/// Whether [uid] may publish the catalog: true when `admins/{uid}` exists.
+/// The Firestore rules check the same document, so this only decides
+/// whether to show the button.
+Future<bool> isFirestoreAdmin(String uid, {FirebaseFirestore? db}) async {
+  final doc = await (db ?? FirebaseFirestore.instance).collection('admins').doc(uid).get();
+  return doc.exists;
 }
