@@ -164,7 +164,7 @@ class CameraAnimator {
   Future<void> to(LatLng center, double zoom, {Duration duration = Dur.cinematic}) async {
     _controller.stop();
     if (_listener != null) _controller.removeListener(_listener!);
-    if (duration == Duration.zero) {
+    if (duration <= Motion.instant) {
       map.move(center, zoom);
       return;
     }

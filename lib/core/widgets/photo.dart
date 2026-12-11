@@ -46,6 +46,11 @@ class Photo extends StatelessWidget {
   /// page was opened from), shown under the full-size image while it loads.
   final int? previewWidth;
 
+  /// Off in widget tests, which have no image cache to download into. Photos
+  /// then stop at their colour and BlurHash.
+  @visibleForTesting
+  static bool loadFromNetwork = true;
+
   static final Map<String, int> _shownWidths = {};
 
   /// The CDN width this photo was last shown at, if any.
@@ -81,7 +86,7 @@ class Photo extends StatelessWidget {
                 gaplessPlayback: true,
                 excludeFromSemantics: true,
               ),
-              if (preview != null)
+              if (preview != null && loadFromNetwork)
                 CachedNetworkImage(
                   imageUrl: photo.url(preview),
                   memCacheWidth: preview,
@@ -92,18 +97,19 @@ class Photo extends StatelessWidget {
                   placeholder: (_, _) => const SizedBox.expand(),
                   errorWidget: (_, _, _) => const SizedBox.expand(),
                 ),
-              CachedNetworkImage(
-                imageUrl: photo.url(width),
-                memCacheWidth: width,
-                fit: fit,
-                alignment: align,
-                fadeInDuration: fadeIn ? motion(const Duration(milliseconds: 420)) : Duration.zero,
-                fadeOutDuration: Duration.zero,
-                fadeInCurve: const Cubic(0.2, 0, 0, 1),
-                placeholder: (_, _) => const SizedBox.expand(),
-                errorWidget: (_, _, _) => const SizedBox.expand(),
-                filterQuality: FilterQuality.medium,
-              ),
+              if (loadFromNetwork)
+                CachedNetworkImage(
+                  imageUrl: photo.url(width),
+                  memCacheWidth: width,
+                  fit: fit,
+                  alignment: align,
+                  fadeInDuration: fadeIn ? motion(const Duration(milliseconds: 420)) : Duration.zero,
+                  fadeOutDuration: Duration.zero,
+                  fadeInCurve: const Cubic(0.2, 0, 0, 1),
+                  placeholder: (_, _) => const SizedBox.expand(),
+                  errorWidget: (_, _, _) => const SizedBox.expand(),
+                  filterQuality: FilterQuality.medium,
+                ),
             ],
           ),
         );
@@ -114,10 +120,11 @@ class Photo extends StatelessWidget {
 
 /// Warms the image cache so a photo is ready before its screen appears
 /// (the first onboarding page, a trip hero you're about to open).
-Future<void> precachePhoto(BuildContext context, PhotoRef photo, {required double width}) {
+Future<void> precachePhoto(BuildContext context, PhotoRef photo, {required double width}) async {
+  if (!Photo.loadFromNetwork) return;
   final dpr = MediaQuery.devicePixelRatioOf(context);
   final bucket = photo.bucketFor(width * dpr);
-  return precacheImage(
+  await precacheImage(
     CachedNetworkImageProvider(photo.url(bucket), maxWidth: bucket),
     context,
     onError: (_, _) {},

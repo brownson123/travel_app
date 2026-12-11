@@ -15,7 +15,12 @@ class Motion {
 
   static Motion of(BuildContext context) => Motion._(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
-  Duration call(Duration base) => reduced ? Duration.zero : base;
+  /// What every duration becomes when motion is reduced. Not zero: some
+  /// Flutter APIs assert on a zero duration (AnimatedSize, animateToPage),
+  /// and a millisecond is over by the next frame anyway.
+  static const instant = Duration(milliseconds: 1);
+
+  Duration call(Duration base) => reduced ? instant : base;
 
   Duration get quick => call(Dur.quick);
   Duration get medium => call(Dur.medium);
