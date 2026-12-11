@@ -6,7 +6,8 @@ import '../design/typography.dart';
 
 /// The Elsewhere mark: a low sun on a horizon, with its reflection
 /// breaking into two lines on the water. Drawn in code so it is crisp at any
-/// size and can animate (the sun rises on the splash and sign-in screens).
+/// size and can animate (the sun rises on the sign-in screen and while the
+/// planner composes a plan).
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 48, this.sunrise = 1, this.plain = false});
 
