@@ -74,6 +74,7 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final wide = context.windowClass.isAtLeastMedium;
     final overlay = context.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: overlay.copyWith(
@@ -90,7 +91,7 @@ class _AppShellState extends State<AppShell> {
                   Expanded(child: widget.shell),
                 ],
               )
-            : widget.shell,
+            : _NestedInset(onTabRoot: _onTabRoot, bottom: safeBottom, child: widget.shell),
         bottomNavigationBar: wide
             ? null
             : _AutoHide(
@@ -100,6 +101,26 @@ class _AppShellState extends State<AppShell> {
                     : _MaterialTabBar(currentIndex: widget.shell.currentIndex, onSelect: _select),
               ),
       ),
+    );
+  }
+}
+
+/// With `extendBody`, the Scaffold hands the body the tab bar's height as
+/// bottom padding. Detail pages hide the bar, so they get the device's real
+/// inset back. The tree shape never changes, so the navigators keep state.
+class _NestedInset extends StatelessWidget {
+  const _NestedInset({required this.onTabRoot, required this.bottom, required this.child});
+
+  final bool onTabRoot;
+  final double bottom;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final data = MediaQuery.of(context);
+    return MediaQuery(
+      data: onTabRoot ? data : data.copyWith(padding: data.padding.copyWith(bottom: bottom)),
+      child: child,
     );
   }
 }
@@ -155,6 +176,9 @@ class _FloatingTabBar extends ConsumerWidget {
             height: 64,
             child: Glass(
               padding: const EdgeInsets.all(5),
+              // Denser than other glass: the labels must stay readable over
+              // bright photos.
+              tint: c.bg.withValues(alpha: context.isDark ? 0.66 : 0.74),
               child: LayoutBuilder(builder: (context, constraints) {
                 final slot = constraints.maxWidth / _tabs.length;
                 return Stack(
@@ -216,7 +240,7 @@ class _TabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final color = selected ? c.accent : c.textMid;
+    final color = selected ? c.accent : c.textHigh.withValues(alpha: 0.74);
     Widget icon = Icon(selected ? tab.selectedIcon : tab.icon, size: 24, color: color);
     if (special && !selected) {
       icon = ShaderMask(

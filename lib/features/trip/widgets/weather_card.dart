@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import '../../../core/design/phosphor.dart';
 
 import '../../../core/design/icons.dart';
 import '../../../core/design/theme.dart';

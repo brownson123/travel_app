@@ -75,6 +75,7 @@ Stream<LicenseEntry> _fontLicenses() async* {
   for (final (family, file) in [
     ('Instrument Serif', 'InstrumentSerif-OFL.txt'),
     ('Geist', 'Geist-OFL.txt'),
+    ('Phosphor Icons', 'Phosphor-MIT.txt'),
   ]) {
     final text = await rootBundle.loadString('assets/fonts/licenses/$file');
     yield LicenseEntryWithLineBreaks([family], text);

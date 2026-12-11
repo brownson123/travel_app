@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'phosphor.dart';
 
 /// Icon vocabulary. Phosphor in two weights: Regular for UI chrome, Fill for
 /// selected/active states. Constants only, so release builds can tree-shake

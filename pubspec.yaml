@@ -30,7 +30,6 @@ dependencies:
   flutter_blurhash: ^0.9.1
   flutter_animate: ^4.5.2
   animations: ^3.0.0
-  phosphor_flutter: ^2.1.0
 
   # Maps and weather
   flutter_map: ^8.4.0
@@ -84,6 +83,15 @@ flutter:
           weight: 600
         - asset: assets/fonts/Geist-Bold.ttf
           weight: 700
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor-Regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/fonts/Phosphor-Bold.ttf
     - family: GeistMono
       fonts:
         - asset: assets/fonts/GeistMono-Regular.ttf
