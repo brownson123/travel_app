@@ -38,36 +38,24 @@ class _ChapterRow extends StatefulWidget {
 }
 
 class _ChapterRowState extends State<_ChapterRow> {
-  /// 0 before the chapter reaches the reading line, 1 once it has passed.
-  final _progress = ValueNotifier<double>(0);
-  ScrollPosition? _position;
+  ScrollableState? _scrollable;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final position = Scrollable.maybeOf(context)?.position;
-    if (position != _position) {
-      _position?.removeListener(_update);
-      _position = position?..addListener(_update);
-      WidgetsBinding.instance.addPostFrameCallback((_) => _update());
-    }
+    _scrollable = Scrollable.maybeOf(context);
   }
 
-  @override
-  void dispose() {
-    _position?.removeListener(_update);
-    _progress.dispose();
-    super.dispose();
-  }
-
-  void _update() {
-    if (!mounted) return;
+  /// 0 before the chapter reaches the reading line, 1 once it has passed.
+  /// Measured while painting (layout is done by then), like the parallax
+  /// photos, so it is right on the first frame and on every scroll.
+  double _progress() {
     final box = context.findRenderObject() as RenderBox?;
-    final viewport = Scrollable.maybeOf(context)?.context.findRenderObject() as RenderBox?;
-    if (box == null || viewport == null || !box.attached || !box.hasSize || !viewport.hasSize) return;
+    final viewport = _scrollable?.context.findRenderObject() as RenderBox?;
+    if (box == null || viewport == null || !box.attached || !box.hasSize || !viewport.hasSize) return 0;
     final top = box.localToGlobal(Offset.zero, ancestor: viewport).dy;
     final readingLine = viewport.size.height * 0.62;
-    _progress.value = ((readingLine - top) / box.size.height).clamp(0.0, 1.0);
+    return ((readingLine - top) / box.size.height).clamp(0.0, 1.0);
   }
 
   @override
@@ -86,6 +74,7 @@ class _ChapterRowState extends State<_ChapterRow> {
               child: CustomPaint(
                 painter: _RailPainter(
                   progress: _progress,
+                  repaint: _scrollable?.position,
                   track: c.surface3,
                   node: c.bg,
                   idle: c.textLow,
@@ -120,13 +109,14 @@ class _ChapterRowState extends State<_ChapterRow> {
 class _RailPainter extends CustomPainter {
   _RailPainter({
     required this.progress,
+    required super.repaint,
     required this.track,
     required this.node,
     required this.idle,
     required this.isLast,
-  }) : super(repaint: progress);
+  });
 
-  final ValueNotifier<double> progress;
+  final double Function() progress;
   final Color track;
   final Color node;
   final Color idle;
@@ -138,7 +128,7 @@ class _RailPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final x = size.width / 2;
-    final t = progress.value;
+    final t = progress();
     final lit = t > 0;
 
     if (!isLast) {
@@ -177,6 +167,5 @@ class _RailPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RailPainter old) =>
-      old.track != track || old.node != node || old.idle != idle || old.isLast != isLast;
+  bool shouldRepaint(_RailPainter old) => true;
 }

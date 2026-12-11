@@ -11,9 +11,10 @@ import '../design/tokens.dart';
 const _gibs = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
 
 /// The map's tile layers, bottom to top: NASA's Earth at night in dark mode
-/// (city lights against a black planet), Blue Marble shaded relief in light
-/// mode, then coastlines and place names. NASA imagery is public domain and
-/// needs no API key. Spread into a [FlutterMap]'s children.
+/// (city lights against a black planet) or Blue Marble shaded relief in
+/// light mode, then OpenStreetMap coastlines. NASA imagery is public domain
+/// and needs no API key. Place names come from the app's own pins and cards.
+/// Spread into a [FlutterMap]'s children.
 List<Widget> appTileLayers(BuildContext context) {
   final reduced = Motion.of(context).reduced;
   final display = reduced
@@ -35,12 +36,6 @@ List<Widget> appTileLayers(BuildContext context) {
       userAgentPackageName: agent,
       tileDisplay: display,
     ),
-    TileLayer(
-      urlTemplate: '$_gibs/Reference_Labels_15m/default/GoogleMapsCompatible_Level13/{z}/{y}/{x}.png',
-      maxNativeZoom: 13,
-      userAgentPackageName: agent,
-      tileDisplay: display,
-    ),
   ];
 }
 
@@ -48,7 +43,7 @@ List<Widget> appTileLayers(BuildContext context) {
 Color mapBackground(BuildContext context) =>
     context.isDark ? const Color(0xFF02040A) : const Color(0xFF0B2A4A);
 
-/// Credit for the imagery and labels. flutter_map's own attribution widgets
+/// Credit for the imagery and coastlines. flutter_map's own attribution widgets
 /// depend on the legacy Material library, so the app draws its own.
 class MapAttribution extends StatelessWidget {
   const MapAttribution({super.key});
@@ -59,7 +54,7 @@ class MapAttribution extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       link: true,
-      label: 'Imagery from NASA GIBS, labels from OpenStreetMap contributors. Opens the data source.',
+      label: 'Imagery from NASA GIBS, coastlines from OpenStreetMap contributors. Opens the data source.',
       excludeSemantics: true,
       child: GestureDetector(
         onTap: () => launchUrl(_gibsPage, mode: LaunchMode.externalApplication),

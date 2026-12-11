@@ -73,6 +73,7 @@ class _StillMap extends StatelessWidget {
           initialCenter: point,
           initialZoom: _previewZoom,
           backgroundColor: mapBackground(context),
+          backgroundGridOptions: null,
           interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
         ),
         children: [
@@ -168,7 +169,7 @@ class TripMapPage extends StatefulWidget {
   final Trip trip;
   final String heroTag;
 
-  /// The preview's map, reused for the flight so only one live map exists.
+  /// The preview's still map, which flies to full screen and back.
   final Widget preview;
 
   @override
@@ -178,14 +179,50 @@ class TripMapPage extends StatefulWidget {
 class _TripMapPageState extends State<TripMapPage> with SingleTickerProviderStateMixin {
   final _map = MapController();
   late final _camera = CameraAnimator(_map, this);
+  Animation<double>? _route;
+  bool _mapReady = false;
+  bool _landed = false;
+  bool _dived = false;
 
   LatLng get _point => LatLng(widget.trip.lat, widget.trip.lng);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context)?.animation;
+    if (route != _route) {
+      _route?.removeStatusListener(_onRouteStatus);
+      _route = route?..addStatusListener(_onRouteStatus);
+      if (route?.status == AnimationStatus.completed) _landed = true;
+    }
+  }
+
+  @override
   void dispose() {
+    _route?.removeStatusListener(_onRouteStatus);
     _camera.dispose();
     _map.dispose();
     super.dispose();
+  }
+
+  void _onRouteStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      _landed = true;
+      _dive();
+    }
+  }
+
+  void _onMapReady() {
+    _mapReady = true;
+    _dive();
+  }
+
+  /// The map opens at the preview's zoom, so the flying preview lands on an
+  /// identical view, then dives in towards the destination.
+  void _dive() {
+    if (!_mapReady || !_landed || _dived || !mounted) return;
+    _dived = true;
+    _camera.to(_point, _pageZoom, duration: Motion.of(context)(Dur.epic));
   }
 
   void _recenter() {
@@ -198,35 +235,46 @@ class _TripMapPageState extends State<TripMapPage> with SingleTickerProviderStat
     final trip = widget.trip;
     final padding = MediaQuery.paddingOf(context);
     final gutter = context.gutter;
+    // Both basemaps are dark at sea, so the status bar stays light.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: context.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: mapBackground(context),
         body: Stack(
           children: [
+            // The live map sits outside the Hero so the flight never tears
+            // it down: it loads under the flying preview and is revealed
+            // when the preview lands.
             Positioned.fill(
-              child: Hero(
-                tag: widget.heroTag,
-                flightShuttleBuilder: (_, animation, _, _, _) =>
-                    _ShuttleMap(animation: animation, child: widget.preview),
-                child: FlutterMap(
-                  mapController: _map,
-                  options: MapOptions(
-                    initialCenter: _point,
-                    initialZoom: _pageZoom,
-                    minZoom: 2,
-                    maxZoom: 10,
-                    backgroundColor: mapBackground(context),
-                    interactionOptions: const InteractionOptions(
-                      flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-                    ),
+              child: FlutterMap(
+                mapController: _map,
+                options: MapOptions(
+                  initialCenter: _point,
+                  initialZoom: _previewZoom,
+                  minZoom: 2,
+                  maxZoom: 10,
+                  backgroundColor: mapBackground(context),
+                  backgroundGridOptions: null,
+                  onMapReady: _onMapReady,
+                  interactionOptions: const InteractionOptions(
+                    flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
                   ),
-                  children: [
-                    ...appTileLayers(context),
-                    MarkerLayer(markers: [
-                      Marker(point: _point, width: 72, height: 72, child: const MapPin(size: 18)),
-                    ]),
-                  ],
+                ),
+                children: [
+                  ...appTileLayers(context),
+                  MarkerLayer(markers: [
+                    Marker(point: _point, width: 72, height: 72, child: const MapPin(size: 18)),
+                  ]),
+                ],
+              ),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Hero(
+                  tag: widget.heroTag,
+                  flightShuttleBuilder: (_, animation, _, _, _) =>
+                      _ShuttleMap(animation: animation, child: widget.preview),
+                  child: const SizedBox.expand(),
                 ),
               ),
             ),

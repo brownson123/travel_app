@@ -32,17 +32,29 @@ class TripFacts extends StatelessWidget {
       _Fact(AppIcons.calendar, '${trip.durationDays} days', '${trip.nights} nights'),
       _Fact(AppIcons.pace, trip.pace, 'Pace'),
       _Fact(AppIcons.group, 'Up to ${trip.groupSize}', 'Small group'),
-      _Fact(AppIcons.sun, Dates.monthSpans(trip.bestMonths), 'Best time'),
+      // One span per line: "Mar–May" / "Oct–Nov" never breaks mid-span.
+      _Fact(AppIcons.sun, Dates.monthSpans(trip.bestMonths).replaceAll(', ', '\n'), 'Best time'),
     ];
     return LayoutBuilder(builder: (context, constraints) {
       final columns = constraints.maxWidth >= 460 ? 4 : 2;
-      final width = (constraints.maxWidth - Space.xs * (columns - 1)) / columns;
-      return Wrap(
-        spacing: Space.xs,
-        runSpacing: Space.xs,
+      // Rows of equal-height tiles, so a two-line value doesn't leave its
+      // neighbours short.
+      return Column(
         children: [
-          for (var i = 0; i < facts.length; i++)
-            SizedBox(width: width, child: _FactTile(fact: facts[i]).entrance(context, index: i)),
+          for (var start = 0; start < facts.length; start += columns) ...[
+            if (start > 0) const SizedBox(height: Space.xs),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = start; i < start + columns && i < facts.length; i++) ...[
+                    if (i > start) const SizedBox(width: Space.xs),
+                    Expanded(child: _FactTile(fact: facts[i]).entrance(context, index: i)),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ],
       );
     });
@@ -83,9 +95,10 @@ class _FactTile extends StatelessWidget {
             Text(
               fact.value,
               style: context.text.titleMedium,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
+            const Spacer(),
             const SizedBox(height: 2),
             Text(fact.label, style: context.text.labelSmall!.copyWith(color: c.textLow)),
           ],
@@ -264,10 +277,14 @@ class BookBar extends ConsumerWidget {
                   ]),
                   maxLines: 1,
                 ),
-                Text(
-                  '${trip.durationDays} days · ${trip.nights} nights',
-                  style: context.text.labelSmall!.copyWith(color: soft),
-                ),
+                // Over the photo, the title block above already says how long.
+                if (!floating)
+                  Text(
+                    '${trip.durationDays} days · ${trip.nights} nights',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.labelSmall!.copyWith(color: soft),
+                  ),
               ],
             ),
           ),

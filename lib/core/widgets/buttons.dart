@@ -56,11 +56,13 @@ class SunsetButton extends StatelessWidget {
             ),
           ],
         ),
-        if (trailing != null)
+        if (trailing != null) ...[
+          const SizedBox(width: 12),
           DefaultTextStyle.merge(
             style: context.text.labelLarge!.copyWith(color: fg, fontSize: 16),
             child: trailing!,
           ),
+        ],
       ],
     );
 
