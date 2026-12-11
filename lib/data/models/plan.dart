@@ -59,20 +59,29 @@ class PlanPick {
   Map<String, dynamic> toJson() => {'tripId': tripId, 'why': why, 'match': match};
 }
 
+/// One stop in the day-by-day sketch. Most cover a single day; the offline
+/// planner follows the trip's own chapters, so its stops can span several.
 class PlanDay {
-  const PlanDay({required this.day, required this.title, required this.detail});
+  const PlanDay({required this.day, this.endDay, required this.title, required this.detail});
 
   factory PlanDay.fromJson(Map<String, dynamic> json) => PlanDay(
     day: (json['day'] as num).toInt(),
+    endDay: (json['endDay'] as num?)?.toInt(),
     title: json['title'] as String,
     detail: json['detail'] as String,
   );
 
   final int day;
+
+  /// Last day of a stop that spans several, otherwise null.
+  final int? endDay;
   final String title;
   final String detail;
 
-  Map<String, dynamic> toJson() => {'day': day, 'title': title, 'detail': detail};
+  /// "Day 5" or "Days 1–4".
+  String get label => endDay != null && endDay! > day ? 'Days $day–$endDay' : 'Day $day';
+
+  Map<String, dynamic> toJson() => {'day': day, 'endDay': ?endDay, 'title': title, 'detail': detail};
 }
 
 /// The planner's answer: a short pitch, the best-matching trips and a
@@ -113,8 +122,10 @@ class TripPlan {
   final List<PlanDay> days;
   final List<String> tips;
 
-  /// "gemini" when written by the model, "offline" for the built-in planner.
+  /// "claude" when written by the model, "offline" for the built-in planner.
   final String source;
+
+  bool get byClaude => source == 'claude';
 
   Map<String, dynamic> toJson() => {
     'id': id,

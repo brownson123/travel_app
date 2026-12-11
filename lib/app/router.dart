@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/models/plan.dart';
 import '../data/providers.dart';
 import '../features/auth/sign_in_screen.dart';
 import '../features/booking/booking_confirmed_screen.dart';
@@ -10,6 +11,7 @@ import '../features/collection/collection_screen.dart';
 import '../features/discover/discover_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/planner/composing_screen.dart';
 import '../features/planner/plan_result_screen.dart';
 import '../features/planner/planner_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -159,12 +161,25 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/plan',
-                pageBuilder: (context, state) => const NoTransitionPage(child: PlannerScreen()),
+                pageBuilder: (context, state) => NoTransitionPage(
+                  child: PlannerScreen(initialPrompt: state.uri.queryParameters['prompt']),
+                ),
                 routes: [
                   _tripRoute(),
+                  // The request travels as `extra`; without one (a reload or
+                  // a link) there's nothing to plan, so go back to the form.
+                  GoRoute(
+                    path: 'composing',
+                    redirect: (context, state) => state.extra is PlanRequest ? null : '/plan',
+                    pageBuilder: (context, state) =>
+                        _fadePage(state, ComposingScreen(request: state.extra! as PlanRequest)),
+                  ),
                   GoRoute(
                     path: 'result/:planId',
-                    builder: (context, state) => PlanResultScreen(planId: state.pathParameters['planId']!),
+                    builder: (context, state) => PlanResultScreen(
+                      planId: state.pathParameters['planId']!,
+                      initial: state.extra is TripPlan ? state.extra! as TripPlan : null,
+                    ),
                   ),
                 ],
               ),
