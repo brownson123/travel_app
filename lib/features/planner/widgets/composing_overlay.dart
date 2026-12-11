@@ -128,8 +128,12 @@ class _ComposingOverlayState extends State<ComposingOverlay> {
                   const SizedBox(height: Space.lg),
                   Semantics(
                     liveRegion: true,
+                    // One line leaves before the next arrives; overlapping
+                    // italic lines are hard to read.
                     child: AnimatedSwitcher(
-                      duration: motion.medium,
+                      duration: motion.slow,
+                      switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
+                      switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
                       transitionBuilder: (child, animation) => FadeTransition(
                         opacity: animation,
                         child: SlideTransition(
