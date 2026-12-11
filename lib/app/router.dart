@@ -1,0 +1,193 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/providers.dart';
+import '../features/auth/sign_in_screen.dart';
+import '../features/booking/booking_confirmed_screen.dart';
+import '../features/booking/booking_flow_screen.dart';
+import '../features/collection/collection_screen.dart';
+import '../features/discover/discover_screen.dart';
+import '../features/explore/explore_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/planner/plan_result_screen.dart';
+import '../features/planner/planner_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/saved/saved_screen.dart';
+import '../features/trip/trip_detail_screen.dart';
+import '../features/trips/trip_pass_screen.dart';
+import '../features/trips/trips_screen.dart';
+import 'shell.dart';
+
+final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Tab roots, in the order they appear in the navigation bar.
+const tabRoots = ['/discover', '/explore', '/plan', '/saved', '/trips'];
+
+/// Trip pages live inside whichever tab you opened them from, so the tab
+/// keeps its own back stack (and the hero photo can fly between pages).
+GoRoute _tripRoute() => GoRoute(
+      path: 'trip/:id',
+      builder: (context, state) => TripDetailScreen(
+        tripId: state.pathParameters['id']!,
+        heroTag: state.extra is String ? state.extra! as String : null,
+      ),
+    );
+
+/// Opens a trip on top of the current tab. Pass the [heroTag] of the photo
+/// that was tapped so it can fly into the trip's header.
+void openTrip(BuildContext context, String tripId, {String? heroTag}) {
+  final path = GoRouterState.of(context).uri.path;
+  final root = tabRoots.firstWhere((r) => path.startsWith(r), orElse: () => '/discover');
+  context.push('$root/trip/$tripId', extra: heroTag);
+}
+
+void openCollection(BuildContext context, String collectionId) =>
+    context.push('/discover/collection/$collectionId');
+
+/// Re-runs redirects when onboarding or sign-in state changes.
+class _RouterRefresh extends ChangeNotifier {
+  _RouterRefresh(Ref ref) {
+    ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => notifyListeners());
+    ref.listen(currentUserProvider.select((u) => u?.uid), (_, _) => notifyListeners());
+  }
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = _RouterRefresh(ref);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: '/discover',
+    refreshListenable: refresh,
+    debugLogDiagnostics: false,
+    redirect: (context, state) {
+      final path = state.uri.path;
+      final onboarded = ref.read(settingsProvider).onboarded;
+      final signedIn = ref.read(currentUserProvider) != null;
+
+      if (!onboarded) return path == '/onboarding' ? null : '/onboarding';
+      if (!signedIn) {
+        if (path == '/sign-in') return null;
+        return Uri(path: '/sign-in', queryParameters: {'next': state.uri.toString()}).toString();
+      }
+      if (path == '/onboarding' || path == '/sign-in') {
+        final next = state.uri.queryParameters['next'];
+        return next != null && next.startsWith('/') && !next.startsWith('/sign-in') ? next : '/discover';
+      }
+      if (path == '/' || path.isEmpty) return '/discover';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/onboarding',
+        pageBuilder: (context, state) => _fadePage(state, const OnboardingScreen()),
+      ),
+      GoRoute(
+        path: '/sign-in',
+        pageBuilder: (context, state) => _fadePage(state, const SignInScreen()),
+      ),
+      // Deep links: elsewhere://trip/kenya → the trip inside Discover.
+      GoRoute(path: '/trip/:id', redirect: (context, state) => '/discover/trip/${state.pathParameters['id']}'),
+      GoRoute(
+        path: '/booking/:ref',
+        redirect: (context, state) => '/trips/${state.pathParameters['ref']}',
+      ),
+      StatefulShellRoute(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        navigatorContainerBuilder: (context, shell, children) =>
+            FadeThroughBranches(index: shell.currentIndex, children: children),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/discover',
+              pageBuilder: (context, state) => const NoTransitionPage(child: DiscoverScreen()),
+              routes: [
+                _tripRoute(),
+                GoRoute(
+                  path: 'collection/:cid',
+                  builder: (context, state) =>
+                      CollectionScreen(collectionId: state.pathParameters['cid']!),
+                ),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/explore',
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ExploreScreen(initialCategory: state.uri.queryParameters['category']),
+              ),
+              routes: [_tripRoute()],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/plan',
+              pageBuilder: (context, state) => const NoTransitionPage(child: PlannerScreen()),
+              routes: [
+                _tripRoute(),
+                GoRoute(
+                  path: 'result/:planId',
+                  builder: (context, state) => PlanResultScreen(planId: state.pathParameters['planId']!),
+                ),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/saved',
+              pageBuilder: (context, state) => const NoTransitionPage(child: SavedScreen()),
+              routes: [_tripRoute()],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/trips',
+              pageBuilder: (context, state) => const NoTransitionPage(child: TripsScreen()),
+              routes: [
+                _tripRoute(),
+                GoRoute(
+                  path: ':bookingId',
+                  builder: (context, state) => TripPassScreen(bookingId: state.pathParameters['bookingId']!),
+                ),
+              ],
+            ),
+          ]),
+        ],
+      ),
+      GoRoute(
+        path: '/book/:tripId',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) => MaterialPage(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: BookingFlowScreen(tripId: state.pathParameters['tripId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/booked/:bookingId',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) =>
+            _fadePage(state, BookingConfirmedScreen(bookingId: state.pathParameters['bookingId']!)),
+      ),
+      GoRoute(
+        path: '/profile',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ProfileScreen(),
+      ),
+    ],
+  );
+});
+
+CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 450),
+      reverseTransitionDuration: const Duration(milliseconds: 300),
+      transitionsBuilder: (context, animation, secondary, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: const Cubic(0.2, 0, 0, 1)),
+        child: child,
+      ),
+    );

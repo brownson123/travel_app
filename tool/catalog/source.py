@@ -163,7 +163,7 @@ GLOBAL_EXTRAS = [
 
 TRIPS = [
     {
-        "id": "tokyo-kyoto",
+        "id": "tokyo-kyoto", "airport": "HND",
         "title": "Neon & Lanterns",
         "place": "Tokyo & Kyoto",
         "country": "Japan", "countryCode": "JP", "region": "Asia",
@@ -196,7 +196,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "bali",
+        "id": "bali", "airport": "DPS",
         "title": "Temples & Tides",
         "place": "Ubud & Uluwatu",
         "country": "Indonesia", "countryCode": "ID", "region": "Asia",
@@ -228,7 +228,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "maldives",
+        "id": "maldives", "airport": "MLE",
         "title": "Overwater Silence",
         "place": "Baa Atoll",
         "country": "Maldives", "countryCode": "MV", "region": "Asia",
@@ -260,7 +260,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "thailand",
+        "id": "thailand", "airport": "BKK",
         "title": "Bangkok & the Andaman",
         "place": "Bangkok & Krabi",
         "country": "Thailand", "countryCode": "TH", "region": "Asia",
@@ -292,7 +292,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "vietnam",
+        "id": "vietnam", "airport": "HAN",
         "title": "Ha Long & the Golden Bridge",
         "place": "Hanoi, Ha Long & Da Nang",
         "country": "Vietnam", "countryCode": "VN", "region": "Asia",
@@ -325,7 +325,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "nepal",
+        "id": "nepal", "airport": "KTM",
         "title": "Everest Base Camp",
         "place": "Khumbu Valley",
         "country": "Nepal", "countryCode": "NP", "region": "Asia",
@@ -358,7 +358,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "paris",
+        "id": "paris", "airport": "CDG",
         "title": "Paris After Dark",
         "place": "Paris",
         "country": "France", "countryCode": "FR", "region": "Europe",
@@ -391,7 +391,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "santorini",
+        "id": "santorini", "airport": "JTR",
         "title": "Caldera Light",
         "place": "Oia, Santorini",
         "country": "Greece", "countryCode": "GR", "region": "Europe",
@@ -423,7 +423,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "iceland",
+        "id": "iceland", "airport": "KEF",
         "title": "Fire, Ice & Aurora",
         "place": "South Coast & Reykjavík",
         "country": "Iceland", "countryCode": "IS", "region": "Europe",
@@ -456,7 +456,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "dolomites",
+        "id": "dolomites", "airport": "VCE",
         "title": "Alpine Lakes",
         "place": "South Tyrol",
         "country": "Italy", "countryCode": "IT", "region": "Europe",
@@ -489,7 +489,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "venice",
+        "id": "venice", "airport": "VCE",
         "title": "Venice by Water",
         "place": "Venice",
         "country": "Italy", "countryCode": "IT", "region": "Europe",
@@ -522,7 +522,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "rome-tuscany",
+        "id": "rome-tuscany", "airport": "FCO",
         "title": "La Dolce Vita",
         "place": "Rome & Tuscany",
         "country": "Italy", "countryCode": "IT", "region": "Europe",
@@ -554,7 +554,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "lisbon-porto",
+        "id": "lisbon-porto", "airport": "LIS",
         "title": "The Atlantic Edge",
         "place": "Lisbon & Porto",
         "country": "Portugal", "countryCode": "PT", "region": "Europe",
@@ -587,7 +587,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "istanbul-cappadocia",
+        "id": "istanbul-cappadocia", "airport": "IST",
         "title": "Domes & Balloons",
         "place": "Istanbul & Cappadocia",
         "country": "Türkiye", "countryCode": "TR", "region": "Europe",
@@ -620,7 +620,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "kenya",
+        "id": "kenya", "airport": "NBO",
         "title": "Masai Mara Safari",
         "place": "Masai Mara",
         "country": "Kenya", "countryCode": "KE", "region": "Africa",
@@ -653,7 +653,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "morocco",
+        "id": "morocco", "airport": "RAK",
         "title": "Sahara & the Souks",
         "place": "Marrakech & the Sahara",
         "country": "Morocco", "countryCode": "MA", "region": "Africa",
@@ -686,7 +686,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "dubai",
+        "id": "dubai", "airport": "DXB",
         "title": "Desert Skyline",
         "place": "Dubai",
         "country": "United Arab Emirates", "countryCode": "AE", "region": "Middle East",
@@ -719,7 +719,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "egypt-jordan",
+        "id": "egypt-jordan", "airport": "CAI",
         "title": "Pyramids & Petra",
         "place": "Cairo, the Nile & Petra",
         "country": "Egypt & Jordan", "countryCode": "EG", "region": "Middle East",
@@ -752,7 +752,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "cape-town",
+        "id": "cape-town", "airport": "CPT",
         "title": "Where Two Oceans Meet",
         "place": "Cape Town & the Winelands",
         "country": "South Africa", "countryCode": "ZA", "region": "Africa",
@@ -784,7 +784,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "peru",
+        "id": "peru", "airport": "LIM",
         "title": "City in the Clouds",
         "place": "Cusco & Machu Picchu",
         "country": "Peru", "countryCode": "PE", "region": "South America",
@@ -817,7 +817,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "new-york",
+        "id": "new-york", "airport": "JFK",
         "title": "The City That Never Sleeps",
         "place": "New York City",
         "country": "United States", "countryCode": "US", "region": "North America",
@@ -850,7 +850,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "rio",
+        "id": "rio", "airport": "GIG",
         "title": "Samba & Sugarloaf",
         "place": "Rio de Janeiro",
         "country": "Brazil", "countryCode": "BR", "region": "South America",
@@ -883,7 +883,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "banff",
+        "id": "banff", "airport": "YYC",
         "title": "Glacier Lakes of the Rockies",
         "place": "Banff & Jasper",
         "country": "Canada", "countryCode": "CA", "region": "North America",
@@ -916,7 +916,7 @@ TRIPS = [
         ],
     },
     {
-        "id": "new-zealand",
+        "id": "new-zealand", "airport": "ZQN",
         "title": "Southern Alps & Fjords",
         "place": "Queenstown & Fiordland",
         "country": "New Zealand", "countryCode": "NZ", "region": "Oceania",
