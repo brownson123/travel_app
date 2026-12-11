@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the Flutter UI, seen for a moment when a foldable opens or the
+         window resizes. Brand.paper. -->
+    <color name="window_background">#F6F1E9</color>
+</resources>

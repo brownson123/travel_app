@@ -1,0 +1,20 @@
+# Launch screens for Android, iOS and the web:
+# `dart run flutter_native_splash:create`. The images come from
+# tool/brand/generate_brand_assets.py; the colours are Brand.paper and
+# Brand.night, so the first Flutter frame follows without a flash.
+flutter_native_splash:
+  color: "#F6F1E9"
+  color_dark: "#07080B"
+  image: assets/brand/splash_logo.png
+  branding: assets/brand/splash_branding.png
+  branding_dark: assets/brand/splash_branding_dark.png
+  branding_bottom_padding: 32
+  android_12:
+    color: "#F6F1E9"
+    color_dark: "#07080B"
+    image: assets/brand/splash_android12.png
+    branding: assets/brand/splash_branding.png
+    branding_dark: assets/brand/splash_branding_dark.png
+  android_min_sdk: 24
+  web: true
+  web_image_mode: center

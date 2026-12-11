@@ -1,12 +1,11 @@
 {
-    "name": "travel_app",
-    "short_name": "travel_app",
+    "name": "Elsewhere",
+    "short_name": "Elsewhere",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#07080B",
+    "theme_color": "#07080B",
+    "description": "Cinematic trips, live weather and a trip planner. Go elsewhere.",
     "prefer_related_applications": false,
     "icons": [
         {

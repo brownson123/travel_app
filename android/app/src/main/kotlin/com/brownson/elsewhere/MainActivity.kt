@@ -1,4 +1,4 @@
-package com.example.travel_app
+package com.brownson.elsewhere
 
 import io.flutter.embedding.android.FlutterActivity
 

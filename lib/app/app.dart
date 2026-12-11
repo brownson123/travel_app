@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,7 @@ import '../core/design/theme.dart';
 import '../core/design/tokens.dart';
 import '../data/models/user.dart';
 import '../data/providers.dart';
+import '../data/services/reminder_service.dart';
 import 'router.dart';
 
 /// Preview the other platform's look anywhere (e.g. iOS styling in a web
@@ -18,11 +21,23 @@ TargetPlatform? get platformOverride => switch (_platformOverride) {
   _ => null,
 };
 
-class ElsewhereApp extends ConsumerWidget {
+class ElsewhereApp extends ConsumerStatefulWidget {
   const ElsewhereApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ElsewhereApp> createState() => _ElsewhereAppState();
+}
+
+class _ElsewhereAppState extends ConsumerState<ElsewhereApp> {
+  @override
+  void initState() {
+    super.initState();
+    // A tapped trip reminder opens that trip's pass.
+    unawaited(ref.read(reminderServiceProvider).listen((route) => ref.read(routerProvider).go(route)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     final platform = platformOverride;

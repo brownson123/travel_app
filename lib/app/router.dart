@@ -76,6 +76,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     debugLogDiagnostics: false,
     redirect: (context, state) {
+      // Links from outside arrive whole (elsewhere://trip/kenya). Turn them
+      // into app paths first, so the gates below can carry them through.
+      final outside = appLocationFor(state.uri);
+      if (outside != null) return outside;
+
       final uri = state.uri;
       final path = uri.path;
       final onboarded = ref.read(settingsProvider).onboarded;
@@ -235,6 +240,20 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+/// The custom URL scheme registered on Android and iOS.
+const appLinkScheme = 'elsewhere';
+
+/// Links opened from outside the app arrive with a scheme and host:
+/// `elsewhere://trip/kenya` (where "trip" is the host) or a web link. Returns
+/// the app location for one of those, or null if [uri] is already a path.
+String? appLocationFor(Uri uri) {
+  if (!uri.hasScheme && !uri.hasAuthority) return null;
+  final raw = uri.scheme == appLinkScheme ? '/${uri.host}/${uri.path}' : '/${uri.path}';
+  var path = raw.replaceAll(RegExp('/{2,}'), '/');
+  if (path.length > 1 && path.endsWith('/')) path = path.substring(0, path.length - 1);
+  return Uri(path: path, query: uri.hasQuery ? uri.query : null).toString();
+}
 
 bool _isAppLink(String link) =>
     link.startsWith('/') &&

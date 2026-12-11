@@ -5,6 +5,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/design/tokens.dart';
 import '../models/booking.dart';
 import '../models/trip.dart';
 
@@ -12,14 +13,55 @@ import '../models/trip.dart';
 /// before, both at 9am in the traveller's own time zone.
 class ReminderService {
   final _plugin = FlutterLocalNotificationsPlugin();
-  Future<void>? _ready;
+  Future<void>? _pluginReady;
+  Future<void>? _zonesReady;
+  void Function(String route)? _onOpen;
 
   /// Notifications are scheduled on phones and tablets only.
   bool get supported =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android);
 
-  Future<void> _init() => _ready ??= () async {
+  /// Calls [onOpen] with a reminder's route when it is tapped, including the
+  /// tap that launched the app. Asks for no permissions.
+  Future<void> listen(void Function(String route) onOpen) async {
+    if (!supported) return;
+    _onOpen = onOpen;
+    try {
+      await _initPlugin();
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      final route = launch?.notificationResponse?.payload;
+      if ((launch?.didNotificationLaunchApp ?? false) && route != null) _open(route);
+    } catch (e) {
+      // Reminders are a nicety; never let them stop the app starting.
+      debugPrint('Reminders unavailable: $e');
+    }
+  }
+
+  void _open(String route) {
+    if (route.startsWith('/')) _onOpen?.call(route);
+  }
+
+  Future<void> _initPlugin() => _pluginReady ??= _plugin.initialize(
+    settings: const InitializationSettings(
+      android: AndroidInitializationSettings('@drawable/ic_notification'),
+      // Permission is asked for when reminders are first turned on, not
+      // at launch.
+      iOS: DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      ),
+    ),
+    onDidReceiveNotificationResponse: (response) {
+      final route = response.payload;
+      if (route != null) _open(route);
+    },
+  );
+
+  /// The time zone database is only loaded when something is scheduled; it
+  /// takes a noticeable moment on older phones.
+  Future<void> _initZones() => _zonesReady ??= () async {
     tzdata.initializeTimeZones();
     try {
       final local = await FlutterTimezone.getLocalTimezone();
@@ -27,25 +69,13 @@ class ReminderService {
     } on Object {
       // Unknown zone: stay on UTC rather than fail to remind at all.
     }
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@drawable/ic_notification'),
-        // Permission is asked for when reminders are first turned on, not
-        // at launch.
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-    );
   }();
 
   /// Schedules the reminders, asking for permission first. Returns false if
   /// the platform can't schedule them or the traveller said no.
   Future<bool> schedule({required Booking booking, required Trip trip}) async {
     if (!supported) return false;
-    await _init();
+    await Future.wait([_initPlugin(), _initZones()]);
     if (!await _requestPermission()) return false;
 
     const details = NotificationDetails(
@@ -55,6 +85,7 @@ class ReminderService {
         channelDescription: 'Nudges in the week before a trip',
         importance: Importance.high,
         priority: Priority.high,
+        color: Brand.terracotta,
       ),
       iOS: DarwinNotificationDetails(),
     );
@@ -89,7 +120,7 @@ class ReminderService {
 
   Future<void> cancel(Booking booking) async {
     if (!supported) return;
-    await _init();
+    await _initPlugin();
     for (var i = 0; i < 2; i++) {
       await _plugin.cancel(id: _id(booking, i));
     }
