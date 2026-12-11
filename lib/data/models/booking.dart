@@ -55,11 +55,13 @@ abstract final class Pricing {
       lines.add(PriceLine('${tier.name} rooms', base * (tier.multiplier - 1)));
     }
     for (final extra in extras) {
-      lines.add(PriceLine(
-        extra.name,
-        extra.price * travellers,
-        detail: travellers > 1 ? 'for $travellers travellers' : null,
-      ));
+      lines.add(
+        PriceLine(
+          extra.name,
+          extra.price * travellers,
+          detail: travellers > 1 ? 'for $travellers travellers' : null,
+        ),
+      );
     }
     final subtotal = lines.fold<double>(0, (sum, l) => sum + l.amount);
     final taxes = (subtotal * taxRate).roundToDouble();
@@ -89,24 +91,24 @@ class Booking {
   });
 
   factory Booking.fromJson(Map<String, dynamic> json) => Booking(
-        id: json['id'] as String,
-        reference: json['reference'] as String,
-        tripId: json['tripId'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        start: DateTime.parse(json['start'] as String),
-        end: DateTime.parse(json['end'] as String),
-        adults: (json['adults'] as num).toInt(),
-        children: (json['children'] as num?)?.toInt() ?? 0,
-        roomTierId: json['roomTierId'] as String,
-        extraIds: (json['extraIds'] as List? ?? const []).cast<String>(),
-        total: (json['total'] as num).toDouble(),
-        leadName: json['leadName'] as String? ?? '',
-        email: json['email'] as String? ?? '',
-        status: BookingStatus.values.byName(json['status'] as String? ?? 'confirmed'),
-        packing: Map<String, bool>.from(json['packing'] as Map? ?? const {}),
-        reminders: json['reminders'] as bool? ?? false,
-        seat: json['seat'] as String?,
-      );
+    id: json['id'] as String,
+    reference: json['reference'] as String,
+    tripId: json['tripId'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    start: DateTime.parse(json['start'] as String),
+    end: DateTime.parse(json['end'] as String),
+    adults: (json['adults'] as num).toInt(),
+    children: (json['children'] as num?)?.toInt() ?? 0,
+    roomTierId: json['roomTierId'] as String,
+    extraIds: (json['extraIds'] as List? ?? const []).cast<String>(),
+    total: (json['total'] as num).toDouble(),
+    leadName: json['leadName'] as String? ?? '',
+    email: json['email'] as String? ?? '',
+    status: BookingStatus.values.byName(json['status'] as String? ?? 'confirmed'),
+    packing: Map<String, bool>.from(json['packing'] as Map? ?? const {}),
+    reminders: json['reminders'] as bool? ?? false,
+    seat: json['seat'] as String?,
+  );
 
   final String id;
 
@@ -137,50 +139,45 @@ class Booking {
 
   bool isUpcoming(DateTime now) => !isCancelled && end.isAfter(now);
 
-  Booking copyWith({
-    BookingStatus? status,
-    Map<String, bool>? packing,
-    bool? reminders,
-  }) =>
-      Booking(
-        id: id,
-        reference: reference,
-        tripId: tripId,
-        createdAt: createdAt,
-        start: start,
-        end: end,
-        adults: adults,
-        children: children,
-        roomTierId: roomTierId,
-        extraIds: extraIds,
-        total: total,
-        leadName: leadName,
-        email: email,
-        status: status ?? this.status,
-        packing: packing ?? this.packing,
-        reminders: reminders ?? this.reminders,
-        seat: seat,
-      );
+  Booking copyWith({BookingStatus? status, Map<String, bool>? packing, bool? reminders}) => Booking(
+    id: id,
+    reference: reference,
+    tripId: tripId,
+    createdAt: createdAt,
+    start: start,
+    end: end,
+    adults: adults,
+    children: children,
+    roomTierId: roomTierId,
+    extraIds: extraIds,
+    total: total,
+    leadName: leadName,
+    email: email,
+    status: status ?? this.status,
+    packing: packing ?? this.packing,
+    reminders: reminders ?? this.reminders,
+    seat: seat,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'reference': reference,
-        'tripId': tripId,
-        'createdAt': createdAt.toIso8601String(),
-        'start': start.toIso8601String(),
-        'end': end.toIso8601String(),
-        'adults': adults,
-        'children': children,
-        'roomTierId': roomTierId,
-        'extraIds': extraIds,
-        'total': total,
-        'leadName': leadName,
-        'email': email,
-        'status': status.name,
-        'packing': packing,
-        'reminders': reminders,
-        'seat': seat,
-      };
+    'id': id,
+    'reference': reference,
+    'tripId': tripId,
+    'createdAt': createdAt.toIso8601String(),
+    'start': start.toIso8601String(),
+    'end': end.toIso8601String(),
+    'adults': adults,
+    'children': children,
+    'roomTierId': roomTierId,
+    'extraIds': extraIds,
+    'total': total,
+    'leadName': leadName,
+    'email': email,
+    'status': status.name,
+    'packing': packing,
+    'reminders': reminders,
+    'seat': seat,
+  };
 
   /// Booking codes avoid look-alike characters (0/O, 1/I/L, 5/S, 8/B).
   static String newReference([math.Random? random]) {

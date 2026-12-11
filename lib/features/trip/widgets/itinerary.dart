@@ -90,11 +90,17 @@ class _ChapterRowState extends State<_ChapterRow> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 2),
-                    Text(chapter.days.toUpperCase(), style: context.text.labelSmall!.eyebrow.copyWith(color: c.accent)),
+                    Text(
+                      chapter.days.toUpperCase(),
+                      style: context.text.labelSmall!.eyebrow.copyWith(color: c.accent),
+                    ),
                     const SizedBox(height: 6),
                     Text(chapter.title, style: context.text.headlineSmall),
                     const SizedBox(height: Space.xs),
-                    Text(chapter.body, style: context.text.bodyMedium!.copyWith(color: c.textMid, height: 1.55)),
+                    Text(
+                      chapter.body,
+                      style: context.text.bodyMedium!.copyWith(color: c.textMid, height: 1.55),
+                    ),
                   ],
                 ),
               ),
@@ -147,7 +153,11 @@ class _RailPainter extends CustomPainter {
 
     final center = Offset(x, _nodeY);
     if (lit) {
-      canvas.drawCircle(center, _nodeRadius + 5, Paint()..color = Brand.amber.withValues(alpha: 0.18 * t.clamp(0, 1)));
+      canvas.drawCircle(
+        center,
+        _nodeRadius + 5,
+        Paint()..color = Brand.amber.withValues(alpha: 0.18 * t.clamp(0, 1)),
+      );
       canvas.drawCircle(
         center,
         _nodeRadius,

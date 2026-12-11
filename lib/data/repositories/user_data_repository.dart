@@ -69,23 +69,27 @@ class LocalUserDataRepository implements UserDataRepository {
   @override
   Stream<List<Booking>> watchBookings(String uid) {
     final key = _bookingsKey(uid);
-    return _watch(key, () => _readList(key).map(Booking.fromJson).toList()
-      ..sort((a, b) => a.start.compareTo(b.start)));
+    return _watch(
+      key,
+      () => _readList(key).map(Booking.fromJson).toList()..sort((a, b) => a.start.compareTo(b.start)),
+    );
   }
 
   @override
   Future<void> putBooking(String uid, Booking booking) async {
     final key = _bookingsKey(uid);
-    final items = _readList(key).where((b) => b['id'] != booking.id).toList()
-      ..add(booking.toJson());
+    final items = _readList(key).where((b) => b['id'] != booking.id).toList()..add(booking.toJson());
     await _writeList(key, items);
   }
 
   @override
   Stream<List<TripPlan>> watchPlans(String uid) {
     final key = _plansKey(uid);
-    return _watch(key, () => _readList(key).map(TripPlan.fromJson).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
+    return _watch(
+      key,
+      () =>
+          _readList(key).map(TripPlan.fromJson).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+    );
   }
 
   @override

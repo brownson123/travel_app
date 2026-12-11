@@ -21,11 +21,7 @@ abstract interface class AuthRepository {
   AppUser? get currentUser;
 
   Future<AppUser> signInWithEmail({required String email, required String password});
-  Future<AppUser> createAccount({
-    required String name,
-    required String email,
-    required String password,
-  });
+  Future<AppUser> createAccount({required String name, required String email, required String password});
   Future<AppUser> signInWithGoogle();
   Future<AppUser> signInWithApple();
   Future<AppUser> continueAsGuest();
@@ -63,8 +59,7 @@ class DemoAuthRepository implements AuthRepository {
     return user ?? const AppUser(uid: '', name: '');
   }
 
-  String _newUid(String prefix) =>
-      '$prefix-${math.Random.secure().nextInt(1 << 32).toRadixString(36)}';
+  String _newUid(String prefix) => '$prefix-${math.Random.secure().nextInt(1 << 32).toRadixString(36)}';
 
   @override
   AppUser? get currentUser => _user;
@@ -80,12 +75,14 @@ class DemoAuthRepository implements AuthRepository {
     _validate(email, password);
     await Future<void>.delayed(const Duration(milliseconds: 700));
     final name = email.split('@').first.replaceAll(RegExp(r'[._-]+'), ' ').trim();
-    return _set(AppUser(
-      uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
-      name: _titleCase(name.isEmpty ? 'Traveller' : name),
-      email: email.trim(),
-      provider: 'password',
-    ));
+    return _set(
+      AppUser(
+        uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
+        name: _titleCase(name.isEmpty ? 'Traveller' : name),
+        email: email.trim(),
+        provider: 'password',
+      ),
+    );
   }
 
   @override
@@ -97,12 +94,14 @@ class DemoAuthRepository implements AuthRepository {
     _validate(email, password);
     if (name.trim().isEmpty) throw const AuthFailure('Add your name so we know what to call you.');
     await Future<void>.delayed(const Duration(milliseconds: 900));
-    return _set(AppUser(
-      uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
-      name: name.trim(),
-      email: email.trim(),
-      provider: 'password',
-    ));
+    return _set(
+      AppUser(
+        uid: 'demo-${email.toLowerCase().hashCode.toUnsigned(32).toRadixString(36)}',
+        name: name.trim(),
+        email: email.trim(),
+        provider: 'password',
+      ),
+    );
   }
 
   @override
@@ -125,13 +124,15 @@ class DemoAuthRepository implements AuthRepository {
   Future<void> updateName(String name) async {
     final user = _user;
     if (user == null || name.trim().isEmpty) return;
-    await _set(AppUser(
-      uid: user.uid,
-      name: name.trim(),
-      email: user.email,
-      isGuest: user.isGuest,
-      provider: user.provider,
-    ));
+    await _set(
+      AppUser(
+        uid: user.uid,
+        name: name.trim(),
+        email: user.email,
+        isGuest: user.isGuest,
+        provider: user.provider,
+      ),
+    );
   }
 
   @override
@@ -155,9 +156,6 @@ class DemoAuthRepository implements AuthRepository {
     }
   }
 
-  static String _titleCase(String s) => s
-      .split(' ')
-      .where((w) => w.isNotEmpty)
-      .map((w) => w[0].toUpperCase() + w.substring(1))
-      .join(' ');
+  static String _titleCase(String s) =>
+      s.split(' ').where((w) => w.isNotEmpty).map((w) => w[0].toUpperCase() + w.substring(1)).join(' ');
 }

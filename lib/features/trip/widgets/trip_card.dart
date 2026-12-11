@@ -28,10 +28,8 @@ Widget tripHeroShuttle(
   final curve = CurvedAnimation(parent: animation, curve: Ease.emphasized);
   return AnimatedBuilder(
     animation: curve,
-    builder: (context, child) => ClipRRect(
-      borderRadius: BorderRadius.circular(Radii.lg * (1 - curve.value)),
-      child: child,
-    ),
+    builder: (context, child) =>
+        ClipRRect(borderRadius: BorderRadius.circular(Radii.lg * (1 - curve.value)), child: child),
     child: hero.child,
   );
 }
@@ -65,14 +63,14 @@ class TripCard extends StatelessWidget {
       TripCardStyle.portrait => context.text.headlineMedium,
       TripCardStyle.landscape => context.text.headlineLarge,
       TripCardStyle.compact => context.text.headlineSmall,
-    }!
-        .copyWith(color: Colors.white);
+    }!.copyWith(color: Colors.white);
     final pad = style == TripCardStyle.compact ? Space.md : Space.lg;
 
     return Pressable(
       onTap: () => openTrip(context, trip.id, heroTag: tag),
       borderRadius: Radii.cardRadius,
-      semanticLabel: '${trip.title}, ${trip.place}. ${trip.durationDays} days, '
+      semanticLabel:
+          '${trip.title}, ${trip.place}. ${trip.durationDays} days, '
           'rated ${trip.rating}. Opens the trip.',
       child: ClipRRect(
         borderRadius: Radii.cardRadius,
@@ -91,9 +89,14 @@ class TripCard extends StatelessWidget {
               right: Space.sm,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  if (trip.badge != null) PhotoTag(trip.badge!, icon: AppIcons.lightning),
-                  const Spacer(),
+                  // The badge gives way (ellipsis) before the save button does.
+                  if (trip.badge != null)
+                    Flexible(child: PhotoTag(trip.badge!, icon: AppIcons.lightning))
+                  else
+                    const Spacer(),
+                  if (trip.badge != null) const SizedBox(width: Space.xs),
                   SaveButton(tripId: trip.id, compact: style == TripCardStyle.compact),
                 ],
               ),

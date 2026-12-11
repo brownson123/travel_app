@@ -9,12 +9,12 @@ class AppUser {
   });
 
   factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
-        uid: json['uid'] as String,
-        name: json['name'] as String? ?? 'Traveller',
-        email: json['email'] as String?,
-        isGuest: json['isGuest'] as bool? ?? false,
-        provider: json['provider'] as String? ?? 'guest',
-      );
+    uid: json['uid'] as String,
+    name: json['name'] as String? ?? 'Traveller',
+    email: json['email'] as String?,
+    isGuest: json['isGuest'] as bool? ?? false,
+    provider: json['provider'] as String? ?? 'guest',
+  );
 
   final String uid;
   final String name;
@@ -34,12 +34,12 @@ class AppUser {
   }
 
   Map<String, dynamic> toJson() => {
-        'uid': uid,
-        'name': name,
-        'email': email,
-        'isGuest': isGuest,
-        'provider': provider,
-      };
+    'uid': uid,
+    'name': name,
+    'email': email,
+    'isGuest': isGuest,
+    'provider': provider,
+  };
 }
 
 extension on String {
@@ -77,13 +77,13 @@ class AppSettings {
   });
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
-        themeMode: AppThemeMode.values.asNameMap()[json['themeMode']] ?? AppThemeMode.dark,
-        currency: Currency.values.asNameMap()[json['currency']] ?? Currency.usd,
-        metric: json['metric'] as bool? ?? true,
-        notifications: json['notifications'] as bool? ?? true,
-        reduceMotion: json['reduceMotion'] as bool? ?? false,
-        onboarded: json['onboarded'] as bool? ?? false,
-      );
+    themeMode: AppThemeMode.values.asNameMap()[json['themeMode']] ?? AppThemeMode.dark,
+    currency: Currency.values.asNameMap()[json['currency']] ?? Currency.usd,
+    metric: json['metric'] as bool? ?? true,
+    notifications: json['notifications'] as bool? ?? true,
+    reduceMotion: json['reduceMotion'] as bool? ?? false,
+    onboarded: json['onboarded'] as bool? ?? false,
+  );
 
   final AppThemeMode themeMode;
   final Currency currency;
@@ -103,22 +103,21 @@ class AppSettings {
     bool? notifications,
     bool? reduceMotion,
     bool? onboarded,
-  }) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        currency: currency ?? this.currency,
-        metric: metric ?? this.metric,
-        notifications: notifications ?? this.notifications,
-        reduceMotion: reduceMotion ?? this.reduceMotion,
-        onboarded: onboarded ?? this.onboarded,
-      );
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    currency: currency ?? this.currency,
+    metric: metric ?? this.metric,
+    notifications: notifications ?? this.notifications,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    onboarded: onboarded ?? this.onboarded,
+  );
 
   Map<String, dynamic> toJson() => {
-        'themeMode': themeMode.name,
-        'currency': currency.name,
-        'metric': metric,
-        'notifications': notifications,
-        'reduceMotion': reduceMotion,
-        'onboarded': onboarded,
-      };
+    'themeMode': themeMode.name,
+    'currency': currency.name,
+    'metric': metric,
+    'notifications': notifications,
+    'reduceMotion': reduceMotion,
+    'onboarded': onboarded,
+  };
 }

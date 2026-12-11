@@ -41,9 +41,7 @@ final userDataRepositoryProvider = Provider<UserDataRepository>(
   },
 );
 
-final authStateProvider = StreamProvider<AppUser?>(
-  (ref) => ref.watch(authRepositoryProvider).watchUser(),
-);
+final authStateProvider = StreamProvider<AppUser?>((ref) => ref.watch(authRepositoryProvider).watchUser());
 
 /// The signed-in user, or null. Never "loading": falls back to the
 /// repository's cached user while the stream warms up.
@@ -127,17 +125,14 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(Setti
 final weatherServiceProvider = Provider<WeatherService>((ref) => WeatherService());
 
 /// Live weather for a trip's destination, cached for 20 minutes.
-final forecastProvider = FutureProvider.autoDispose.family<Forecast, String>(
-  (ref, tripId) async {
-    final trip = ref.watch(catalogProvider).trip(tripId);
-    if (trip == null) throw WeatherException('Unknown trip $tripId');
-    final link = ref.keepAlive();
-    final timer = Timer(const Duration(minutes: 20), link.close);
-    ref.onDispose(timer.cancel);
-    return ref.watch(weatherServiceProvider).forecast(trip.lat, trip.lng);
-  },
-  retry: (count, error) => count < 2 ? Duration(seconds: 2 << count) : null,
-);
+final forecastProvider = FutureProvider.autoDispose.family<Forecast, String>((ref, tripId) async {
+  final trip = ref.watch(catalogProvider).trip(tripId);
+  if (trip == null) throw WeatherException('Unknown trip $tripId');
+  final link = ref.keepAlive();
+  final timer = Timer(const Duration(minutes: 20), link.close);
+  ref.onDispose(timer.cancel);
+  return ref.watch(weatherServiceProvider).forecast(trip.lat, trip.lng);
+}, retry: (count, error) => count < 2 ? Duration(seconds: 2 << count) : null);
 
 /// Ticks every second, for countdowns and destination clocks.
 final clockProvider = StreamProvider.autoDispose<DateTime>((ref) async* {

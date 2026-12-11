@@ -8,8 +8,7 @@ import 'package:material_ui/material_ui.dart';
 extension PlatformContextX on BuildContext {
   TargetPlatform get platform => Theme.of(this).platform;
 
-  bool get isCupertino =>
-      platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+  bool get isCupertino => platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
 }
 
 /// Haptics tuned per platform. iOS users expect a tick on most selection
@@ -129,9 +128,7 @@ Widget _action(
   }
   return TextButton(
     onPressed: onPressed,
-    style: destructive
-        ? TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error)
-        : null,
+    style: destructive ? TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error) : null,
     child: Text(label),
   );
 }

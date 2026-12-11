@@ -13,10 +13,10 @@ import 'router.dart';
 const _platformOverride = String.fromEnvironment('PLATFORM');
 
 TargetPlatform? get platformOverride => switch (_platformOverride) {
-      'ios' => TargetPlatform.iOS,
-      'android' => TargetPlatform.android,
-      _ => null,
-    };
+  'ios' => TargetPlatform.iOS,
+  'android' => TargetPlatform.android,
+  _ => null,
+};
 
 class ElsewhereApp extends ConsumerWidget {
   const ElsewhereApp({super.key});
@@ -27,8 +27,7 @@ class ElsewhereApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final platform = platformOverride;
 
-    ThemeData withPlatform(ThemeData theme) =>
-        platform == null ? theme : theme.copyWith(platform: platform);
+    ThemeData withPlatform(ThemeData theme) => platform == null ? theme : theme.copyWith(platform: platform);
 
     return MaterialApp.router(
       title: 'Elsewhere',
@@ -67,9 +66,9 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
 
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-        PointerDeviceKind.stylus,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+  };
 }

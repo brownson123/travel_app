@@ -17,14 +17,14 @@ class PhotoRef {
   });
 
   factory PhotoRef.fromJson(Map<String, dynamic> json) => PhotoRef(
-        id: json['id'] as String,
-        width: (json['w'] as num).toInt(),
-        height: (json['h'] as num).toInt(),
-        blurHash: json['blurHash'] as String,
-        color: _parseHex(json['color'] as String),
-        focusX: (json['fx'] as num?)?.toDouble() ?? 0.5,
-        focusY: (json['fy'] as num?)?.toDouble() ?? 0.5,
-      );
+    id: json['id'] as String,
+    width: (json['w'] as num).toInt(),
+    height: (json['h'] as num).toInt(),
+    blurHash: json['blurHash'] as String,
+    color: _parseHex(json['color'] as String),
+    focusX: (json['fx'] as num?)?.toDouble() ?? 0.5,
+    focusY: (json['fy'] as num?)?.toDouble() ?? 0.5,
+  );
 
   /// Unsplash CDN id (the part after `photo-` in images.unsplash.com URLs).
   final String id;
@@ -66,14 +66,14 @@ class PhotoRef {
       'https://images.unsplash.com/photo-$id?w=$width&fm=webp&q=$quality&fit=max';
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'w': width,
-        'h': height,
-        'blurHash': blurHash,
-        'color': '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
-        'fx': focusX,
-        'fy': focusY,
-      };
+    'id': id,
+    'w': width,
+    'h': height,
+    'blurHash': blurHash,
+    'color': '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
+    'fx': focusX,
+    'fy': focusY,
+  };
 
   @override
   bool operator ==(Object other) => other is PhotoRef && other.id == id;

@@ -12,15 +12,14 @@ abstract final class AppType {
 
   static TextTheme textTheme({required Color high, required Color mid}) {
     TextStyle serifStyle(double size, double height, double tracking) => TextStyle(
-          fontFamily: serif,
-          fontSize: size,
-          height: height,
-          letterSpacing: tracking,
-          fontWeight: FontWeight.w400,
-          color: high,
-        );
-    TextStyle sansStyle(double size, FontWeight weight, double height, double tracking,
-            [Color? color]) =>
+      fontFamily: serif,
+      fontSize: size,
+      height: height,
+      letterSpacing: tracking,
+      fontWeight: FontWeight.w400,
+      color: high,
+    );
+    TextStyle sansStyle(double size, FontWeight weight, double height, double tracking, [Color? color]) =>
         TextStyle(
           fontFamily: sans,
           fontSize: size,

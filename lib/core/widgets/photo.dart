@@ -55,58 +55,60 @@ class Photo extends StatelessWidget {
   Widget build(BuildContext context) {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final motion = Motion.of(context);
-    return LayoutBuilder(builder: (context, constraints) {
-      final int width;
-      if (requestWidth != null) {
-        width = requestWidth!;
-      } else {
-        final pixels = photo.coverPixels(constraints.maxWidth, constraints.maxHeight, dpr) * overscan;
-        width = photo.bucketFor(pixels);
-        _shownWidths[photo.id] = width;
-      }
-      final preview = previewWidth != null && previewWidth! < width ? previewWidth : null;
-      final align = alignment ?? photo.focus;
-      return Semantics(
-        image: true,
-        label: semanticLabel,
-        excludeSemantics: true,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ColoredBox(color: photo.color),
-            Image(
-              image: BlurHashImage(photo.blurHash, decodingWidth: 32, decodingHeight: 32),
-              fit: BoxFit.cover,
-              gaplessPlayback: true,
-              excludeFromSemantics: true,
-            ),
-            if (preview != null)
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final int width;
+        if (requestWidth != null) {
+          width = requestWidth!;
+        } else {
+          final pixels = photo.coverPixels(constraints.maxWidth, constraints.maxHeight, dpr) * overscan;
+          width = photo.bucketFor(pixels);
+          _shownWidths[photo.id] = width;
+        }
+        final preview = previewWidth != null && previewWidth! < width ? previewWidth : null;
+        final align = alignment ?? photo.focus;
+        return Semantics(
+          image: true,
+          label: semanticLabel,
+          excludeSemantics: true,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(color: photo.color),
+              Image(
+                image: BlurHashImage(photo.blurHash, decodingWidth: 32, decodingHeight: 32),
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              ),
+              if (preview != null)
+                CachedNetworkImage(
+                  imageUrl: photo.url(preview),
+                  memCacheWidth: preview,
+                  fit: fit,
+                  alignment: align,
+                  fadeInDuration: Duration.zero,
+                  fadeOutDuration: Duration.zero,
+                  placeholder: (_, _) => const SizedBox.expand(),
+                  errorWidget: (_, _, _) => const SizedBox.expand(),
+                ),
               CachedNetworkImage(
-                imageUrl: photo.url(preview),
-                memCacheWidth: preview,
+                imageUrl: photo.url(width),
+                memCacheWidth: width,
                 fit: fit,
                 alignment: align,
-                fadeInDuration: Duration.zero,
+                fadeInDuration: fadeIn ? motion(const Duration(milliseconds: 420)) : Duration.zero,
                 fadeOutDuration: Duration.zero,
+                fadeInCurve: const Cubic(0.2, 0, 0, 1),
                 placeholder: (_, _) => const SizedBox.expand(),
                 errorWidget: (_, _, _) => const SizedBox.expand(),
+                filterQuality: FilterQuality.medium,
               ),
-            CachedNetworkImage(
-              imageUrl: photo.url(width),
-              memCacheWidth: width,
-              fit: fit,
-              alignment: align,
-              fadeInDuration: fadeIn ? motion(const Duration(milliseconds: 420)) : Duration.zero,
-              fadeOutDuration: Duration.zero,
-              fadeInCurve: const Cubic(0.2, 0, 0, 1),
-              placeholder: (_, _) => const SizedBox.expand(),
-              errorWidget: (_, _, _) => const SizedBox.expand(),
-              filterQuality: FilterQuality.medium,
-            ),
-          ],
-        ),
-      );
-    });
+            ],
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -137,11 +139,7 @@ class ParallaxPhoto extends StatelessWidget {
     final scrollable = Scrollable.maybeOf(context);
     if (scrollable == null || Motion.of(context).reduced) return Photo(photo);
     return Flow(
-      delegate: _ParallaxDelegate(
-        scrollable: scrollable,
-        itemContext: context,
-        depth: depth,
-      ),
+      delegate: _ParallaxDelegate(scrollable: scrollable, itemContext: context, depth: depth),
       clipBehavior: Clip.hardEdge,
       children: [Photo(photo, overscan: 1 + depth)],
     );
@@ -150,7 +148,7 @@ class ParallaxPhoto extends StatelessWidget {
 
 class _ParallaxDelegate extends FlowDelegate {
   _ParallaxDelegate({required this.scrollable, required this.itemContext, required this.depth})
-      : super(repaint: scrollable.position);
+    : super(repaint: scrollable.position);
 
   final ScrollableState scrollable;
   final BuildContext itemContext;

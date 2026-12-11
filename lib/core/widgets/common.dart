@@ -19,9 +19,9 @@ class Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: context.text.labelSmall!.eyebrow.copyWith(color: color ?? context.colors.accent),
-      );
+    text.toUpperCase(),
+    style: context.text.labelSmall!.eyebrow.copyWith(color: color ?? context.colors.accent),
+  );
 }
 
 class RatingLabel extends StatelessWidget {
@@ -35,7 +35,8 @@ class RatingLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = color ?? context.colors.textHigh;
     return Semantics(
-      label: 'Rated ${rating.toStringAsFixed(1)} out of 5'
+      label:
+          'Rated ${rating.toStringAsFixed(1)} out of 5'
           '${count == null ? '' : ' from $count reviews'}',
       excludeSemantics: true,
       child: Row(
@@ -59,8 +60,7 @@ class RatingLabel extends StatelessWidget {
     );
   }
 
-  static String _thousands(int n) =>
-      n >= 1000 ? '${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}k' : '$n';
+  static String _thousands(int n) => n >= 1000 ? '${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}k' : '$n';
 }
 
 /// "from $2,890" in the traveller's currency.
@@ -77,23 +77,23 @@ class PriceFrom extends ConsumerWidget {
     final money = ref.watch(moneyProvider);
     final fg = color ?? context.colors.textHigh;
     return Text.rich(
-      TextSpan(children: [
-        TextSpan(
-          text: 'from ',
-          style: context.text.labelMedium!.copyWith(color: fg.withValues(alpha: 0.72)),
-        ),
-        TextSpan(
-          text: money(usd),
-          style: (large ? context.text.titleLarge! : context.text.titleSmall!)
-              .copyWith(color: fg)
-              .tabular,
-        ),
-        if (suffix != null)
+      TextSpan(
+        children: [
           TextSpan(
-            text: ' $suffix',
+            text: 'from ',
             style: context.text.labelMedium!.copyWith(color: fg.withValues(alpha: 0.72)),
           ),
-      ]),
+          TextSpan(
+            text: money(usd),
+            style: (large ? context.text.titleLarge! : context.text.titleSmall!).copyWith(color: fg).tabular,
+          ),
+          if (suffix != null)
+            TextSpan(
+              text: ' $suffix',
+              style: context.text.labelMedium!.copyWith(color: fg.withValues(alpha: 0.72)),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -155,10 +155,7 @@ class SectionHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (eyebrow != null) ...[Eyebrow(eyebrow!), const SizedBox(height: 6)],
-                Semantics(
-                  header: true,
-                  child: Text(title, style: context.text.headlineMedium),
-                ),
+                Semantics(header: true, child: Text(title, style: context.text.headlineMedium)),
               ],
             ),
           ),
@@ -224,26 +221,27 @@ class PhotoTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.42),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.18), width: 0.8),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.42),
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(color: Colors.white.withValues(alpha: 0.18), width: 0.8),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[Icon(icon, size: 13, color: Colors.white), const SizedBox(width: 5)],
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.text.labelMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+          ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 13, color: Colors.white),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              text,
-              style: context.text.labelMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-      );
+      ],
+    ),
+  );
 }
 
 /// Full-width photo with a message, for empty lists.

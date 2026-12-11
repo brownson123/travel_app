@@ -15,8 +15,8 @@ import '../repositories/user_data_repository.dart';
 /// Falls back to the bundled catalog until the database has been seeded.
 class FirestoreCatalogRepository implements CatalogRepository {
   FirestoreCatalogRepository({FirebaseFirestore? db, CatalogRepository? fallback})
-      : _db = db ?? FirebaseFirestore.instance,
-        _fallback = fallback ?? const AssetCatalogRepository();
+    : _db = db ?? FirebaseFirestore.instance,
+      _fallback = fallback ?? const AssetCatalogRepository();
 
   final FirebaseFirestore _db;
   final CatalogRepository _fallback;
@@ -58,10 +58,7 @@ class FirestoreCatalogRepository implements CatalogRepository {
     }
     order = 0;
     for (final collection in catalog.collections) {
-      batch.set(
-        _db.collection('collections').doc(collection.id),
-        {...collection.toJson(), 'order': order++},
-      );
+      batch.set(_db.collection('collections').doc(collection.id), {...collection.toJson(), 'order': order++});
     }
     await batch.commit();
     return 1 + catalog.trips.length + catalog.collections.length;
@@ -79,14 +76,14 @@ class FirestoreUserDataRepository implements UserDataRepository {
 
   @override
   Stream<Set<String>> watchWishlist(String uid) => _user(uid).snapshots().map(
-        // arrayUnion appends, so reverse to list the newest save first.
-        (doc) => ((doc.data()?['wishlist'] as List?) ?? const []).cast<String>().reversed.toSet(),
-      );
+    // arrayUnion appends, so reverse to list the newest save first.
+    (doc) => ((doc.data()?['wishlist'] as List?) ?? const []).cast<String>().reversed.toSet(),
+  );
 
   @override
   Future<void> setSaved(String uid, String tripId, {required bool saved}) => _user(uid).set({
-        'wishlist': saved ? FieldValue.arrayUnion([tripId]) : FieldValue.arrayRemove([tripId]),
-      }, SetOptions(merge: true));
+    'wishlist': saved ? FieldValue.arrayUnion([tripId]) : FieldValue.arrayRemove([tripId]),
+  }, SetOptions(merge: true));
 
   @override
   Stream<List<Booking>> watchBookings(String uid) => _user(uid)
@@ -111,6 +108,5 @@ class FirestoreUserDataRepository implements UserDataRepository {
       _user(uid).collection('plans').doc(plan.id).set(plan.toJson());
 
   @override
-  Future<void> deletePlan(String uid, String planId) =>
-      _user(uid).collection('plans').doc(planId).delete();
+  Future<void> deletePlan(String uid, String planId) => _user(uid).collection('plans').doc(planId).delete();
 }

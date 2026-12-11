@@ -48,7 +48,9 @@ Color mapBackground(BuildContext context) =>
 class MapAttribution extends StatelessWidget {
   const MapAttribution({super.key});
 
-  static final _gibsPage = Uri.parse('https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api');
+  static final _gibsPage = Uri.parse(
+    'https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api',
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -27,11 +27,7 @@ class CollectionCard extends StatelessWidget {
           children: [
             Hero(tag: 'collection-${collection.id}', child: ParallaxPhoto(collection.cover)),
             const Scrim(bottom: 0.9, bottomStart: 0.3),
-            Positioned(
-              top: Space.md,
-              left: Space.md,
-              child: PhotoTag('${collection.tripIds.length} trips'),
-            ),
+            Positioned(top: Space.md, left: Space.md, child: PhotoTag('${collection.tripIds.length} trips')),
             Positioned(
               left: Space.lg,
               right: Space.lg,
@@ -39,10 +35,7 @@ class CollectionCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    collection.title,
-                    style: context.text.headlineLarge!.copyWith(color: Colors.white),
-                  ),
+                  Text(collection.title, style: context.text.headlineLarge!.copyWith(color: Colors.white)),
                   const SizedBox(height: 6),
                   Text(
                     collection.subtitle,

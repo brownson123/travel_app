@@ -45,10 +45,15 @@ class TripMapPreview extends StatelessWidget {
           children: [
             Hero(
               tag: tag,
-              flightShuttleBuilder: (_, animation, _, _, _) => _ShuttleMap(animation: animation, child: preview),
+              flightShuttleBuilder: (_, animation, _, _, _) =>
+                  _ShuttleMap(animation: animation, child: preview),
               child: ClipRRect(borderRadius: Radii.cardRadius, child: preview),
             ),
-            Positioned(left: Space.sm, bottom: Space.sm, child: _CoordinatesChip(trip: trip)),
+            Positioned(
+              left: Space.sm,
+              bottom: Space.sm,
+              child: _CoordinatesChip(trip: trip),
+            ),
             const Positioned(right: Space.sm, bottom: Space.sm, child: _ExpandHint()),
             const Positioned(top: Space.xs, right: Space.xs, child: MapAttribution()),
           ],
@@ -73,14 +78,13 @@ class _StillMap extends StatelessWidget {
           initialCenter: point,
           initialZoom: _previewZoom,
           backgroundColor: mapBackground(context),
-          backgroundGridOptions: null,
           interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
         ),
         children: [
           ...appTileLayers(context),
-          MarkerLayer(markers: [
-            Marker(point: point, width: 60, height: 60, child: const MapPin(size: 14)),
-          ]),
+          MarkerLayer(
+            markers: [Marker(point: point, width: 60, height: 60, child: const MapPin(size: 14))],
+          ),
         ],
       ),
     );
@@ -99,10 +103,8 @@ class _ShuttleMap extends StatelessWidget {
     final curve = CurvedAnimation(parent: animation, curve: Ease.emphasized);
     return AnimatedBuilder(
       animation: curve,
-      builder: (context, child) => ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.lg * (1 - curve.value)),
-        child: child,
-      ),
+      builder: (context, child) =>
+          ClipRRect(borderRadius: BorderRadius.circular(Radii.lg * (1 - curve.value)), child: child),
       child: child,
     );
   }
@@ -150,15 +152,18 @@ class _ExpandHint extends StatelessWidget {
 /// Fades the page's chrome in while the map flies to full screen.
 class _MapRoute extends PageRouteBuilder<void> {
   _MapRoute(Widget page)
-      : super(
-          transitionDuration: Dur.slow,
-          reverseTransitionDuration: Dur.medium,
-          pageBuilder: (_, _, _) => page,
-          transitionsBuilder: (context, animation, _, child) => FadeTransition(
-            opacity: CurvedAnimation(parent: animation, curve: const Interval(0.2, 1, curve: Curves.easeOut)),
-            child: child,
+    : super(
+        transitionDuration: Dur.slow,
+        reverseTransitionDuration: Dur.medium,
+        pageBuilder: (_, _, _) => page,
+        transitionsBuilder: (context, animation, _, child) => FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: const Interval(0.2, 1, curve: Curves.easeOut),
           ),
-        );
+          child: child,
+        ),
+      );
 }
 
 /// A full-screen, pannable map of the trip with a way out to the platform's
@@ -254,7 +259,6 @@ class _TripMapPageState extends State<TripMapPage> with SingleTickerProviderStat
                   minZoom: 2,
                   maxZoom: 10,
                   backgroundColor: mapBackground(context),
-                  backgroundGridOptions: null,
                   onMapReady: _onMapReady,
                   interactionOptions: const InteractionOptions(
                     flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
@@ -262,9 +266,9 @@ class _TripMapPageState extends State<TripMapPage> with SingleTickerProviderStat
                 ),
                 children: [
                   ...appTileLayers(context),
-                  MarkerLayer(markers: [
-                    Marker(point: _point, width: 72, height: 72, child: const MapPin(size: 18)),
-                  ]),
+                  MarkerLayer(
+                    markers: [Marker(point: _point, width: 72, height: 72, child: const MapPin(size: 18))],
+                  ),
                 ],
               ),
             ),

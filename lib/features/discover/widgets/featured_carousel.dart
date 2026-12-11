@@ -19,12 +19,7 @@ import '../../trip/widgets/trip_card.dart';
 /// parallax against each other as you swipe, and the whole block sinks and
 /// fades as the page scrolls. Auto-advances like stories; touch to pause.
 class FeaturedCarousel extends StatefulWidget {
-  const FeaturedCarousel({
-    super.key,
-    required this.trips,
-    required this.height,
-    required this.scroll,
-  });
+  const FeaturedCarousel({super.key, required this.trips, required this.height, required this.scroll});
 
   final List<Trip> trips;
   final double height;
@@ -138,13 +133,8 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> with TickerProvider
                   Haptics.selection(context);
                   _restart();
                 },
-                itemBuilder: (context, i) => _Slide(
-                  trip: trips[i],
-                  pages: _pages,
-                  index: i,
-                  kenBurns: _kenBurns,
-                  active: i == _index,
-                ),
+                itemBuilder: (context, i) =>
+                    _Slide(trip: trips[i], pages: _pages, index: i, kenBurns: _kenBurns, active: i == _index),
               ),
               Positioned(
                 left: context.gutter,
@@ -229,10 +219,7 @@ class _Slide extends StatelessWidget {
                   const SizedBox(height: Space.sm),
                   Text(
                     trip.title,
-                    style: context.text.displayMedium!.copyWith(
-                      color: Colors.white,
-                      fontSize: 50 * scale,
-                    ),
+                    style: context.text.displayMedium!.copyWith(color: Colors.white, fontSize: 50 * scale),
                   ),
                   const SizedBox(height: Space.sm),
                   Text(

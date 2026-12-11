@@ -7,16 +7,8 @@ import '../../data/providers.dart';
 /// Formats USD amounts in the traveller's chosen currency.
 class Money {
   Money(this.currency)
-      : _whole = NumberFormat.currency(
-          symbol: currency.symbol,
-          decimalDigits: 0,
-          locale: 'en_US',
-        ),
-        _compact = NumberFormat.compactCurrency(
-          symbol: currency.symbol,
-          decimalDigits: 1,
-          locale: 'en_US',
-        );
+    : _whole = NumberFormat.currency(symbol: currency.symbol, decimalDigits: 0, locale: 'en_US'),
+      _compact = NumberFormat.compactCurrency(symbol: currency.symbol, decimalDigits: 1, locale: 'en_US');
 
   final Currency currency;
   final NumberFormat _whole;
@@ -41,9 +33,7 @@ class Money {
   }
 }
 
-final moneyProvider = Provider<Money>(
-  (ref) => Money(ref.watch(settingsProvider.select((s) => s.currency))),
-);
+final moneyProvider = Provider<Money>((ref) => Money(ref.watch(settingsProvider.select((s) => s.currency))));
 
 /// Temperatures and distances in the traveller's units.
 class Units {
@@ -60,8 +50,9 @@ class Units {
 
   String wind(double kmh) => metric ? '${kmh.round()} km/h' : '${(kmh * 0.621371).round()} mph';
 
-  String distance(double km) =>
-      metric ? '${NumberFormat.decimalPattern().format(km.round())} km' : '${NumberFormat.decimalPattern().format((km * 0.621371).round())} mi';
+  String distance(double km) => metric
+      ? '${NumberFormat.decimalPattern().format(km.round())} km'
+      : '${NumberFormat.decimalPattern().format((km * 0.621371).round())} mi';
 }
 
 final unitsProvider = Provider<Units>(
@@ -122,5 +113,4 @@ abstract final class Dates {
   }
 }
 
-String plural(int count, String one, [String? many]) =>
-    '$count ${count == 1 ? one : (many ?? '${one}s')}';
+String plural(int count, String one, [String? many]) => '$count ${count == 1 ? one : (many ?? '${one}s')}';

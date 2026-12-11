@@ -123,9 +123,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
               ],
               SliverToBoxAdapter(child: _StatsBand(catalog: catalog)),
               const SliverToBoxAdapter(child: _Credits()),
-              SliverToBoxAdapter(
-                child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 110),
-              ),
+              SliverToBoxAdapter(child: SizedBox(height: MediaQuery.paddingOf(context).bottom + 110)),
             ],
           ),
           _TopBar(scroll: _scroll, fadeAfter: heroHeight - 140),
@@ -135,14 +133,14 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
   }
 
   Widget _section(BuildContext context, Widget header) => SliverToBoxAdapter(
-        child: MaxWidth(
-          maxWidth: double.infinity,
-          child: Padding(
-            padding: const EdgeInsets.only(top: Space.xxxl, bottom: Space.md),
-            child: header,
-          ),
-        ),
-      );
+    child: MaxWidth(
+      maxWidth: double.infinity,
+      child: Padding(
+        padding: const EdgeInsets.only(top: Space.xxxl, bottom: Space.md),
+        child: header,
+      ),
+    ),
+  );
 }
 
 /// Wordmark and profile button over the hero. Gains a glass backdrop once
@@ -219,17 +217,26 @@ class _Intro extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Consumer(builder: (context, ref, _) {
-                  final name = ref.watch(currentUserProvider.select((u) => u?.isGuest == false ? u?.firstName : null));
-                  return Eyebrow(name == null ? _greeting() : '${_greeting()}, $name');
-                }),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final name = ref.watch(
+                      currentUserProvider.select((u) => u?.isGuest == false ? u?.firstName : null),
+                    );
+                    return Eyebrow(name == null ? _greeting() : '${_greeting()}, $name');
+                  },
+                ),
                 const SizedBox(height: Space.sm),
                 Text.rich(
-                  TextSpan(children: [
-                    const TextSpan(text: 'Where to '),
-                    TextSpan(text: 'next', style: TextStyle(fontStyle: FontStyle.italic, color: c.accent)),
-                    const TextSpan(text: '?'),
-                  ]),
+                  TextSpan(
+                    children: [
+                      const TextSpan(text: 'Where to '),
+                      TextSpan(
+                        text: 'next',
+                        style: TextStyle(fontStyle: FontStyle.italic, color: c.accent),
+                      ),
+                      const TextSpan(text: '?'),
+                    ],
+                  ),
                   style: context.text.displaySmall!.copyWith(fontSize: 44 * context.displayScale),
                 ).entrance(context),
                 const SizedBox(height: Space.lg),
@@ -449,14 +456,14 @@ class _StatsBand extends StatelessWidget {
     final avg = catalog.trips.map((t) => t.rating).reduce((a, b) => a + b) / catalog.trips.length;
     final c = context.colors;
     Widget stat(String value, String label) => Expanded(
-          child: Column(
-            children: [
-              Text(value, style: context.text.displaySmall!.copyWith(color: c.accent)),
-              const SizedBox(height: 4),
-              Text(label, textAlign: TextAlign.center, style: context.text.bodySmall),
-            ],
-          ),
-        );
+      child: Column(
+        children: [
+          Text(value, style: context.text.displaySmall!.copyWith(color: c.accent)),
+          const SizedBox(height: 4),
+          Text(label, textAlign: TextAlign.center, style: context.text.bodySmall),
+        ],
+      ),
+    );
     return MaxWidth(
       maxWidth: 900,
       child: Padding(

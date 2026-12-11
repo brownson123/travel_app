@@ -10,13 +10,13 @@ class PlanRequest {
   });
 
   factory PlanRequest.fromJson(Map<String, dynamic> json) => PlanRequest(
-        prompt: json['prompt'] as String? ?? '',
-        month: (json['month'] as num?)?.toInt(),
-        days: (json['days'] as num?)?.toInt(),
-        budget: (json['budget'] as num?)?.toDouble(),
-        travellers: (json['travellers'] as num?)?.toInt() ?? 2,
-        interests: (json['interests'] as List? ?? const []).cast<String>(),
-      );
+    prompt: json['prompt'] as String? ?? '',
+    month: (json['month'] as num?)?.toInt(),
+    days: (json['days'] as num?)?.toInt(),
+    budget: (json['budget'] as num?)?.toDouble(),
+    travellers: (json['travellers'] as num?)?.toInt() ?? 2,
+    interests: (json['interests'] as List? ?? const []).cast<String>(),
+  );
 
   final String prompt;
 
@@ -32,23 +32,23 @@ class PlanRequest {
   final List<String> interests;
 
   Map<String, dynamic> toJson() => {
-        'prompt': prompt,
-        'month': month,
-        'days': days,
-        'budget': budget,
-        'travellers': travellers,
-        'interests': interests,
-      };
+    'prompt': prompt,
+    'month': month,
+    'days': days,
+    'budget': budget,
+    'travellers': travellers,
+    'interests': interests,
+  };
 }
 
 class PlanPick {
   const PlanPick({required this.tripId, required this.why, required this.match});
 
   factory PlanPick.fromJson(Map<String, dynamic> json) => PlanPick(
-        tripId: json['tripId'] as String,
-        why: json['why'] as String,
-        match: (json['match'] as num).toInt().clamp(0, 100),
-      );
+    tripId: json['tripId'] as String,
+    why: json['why'] as String,
+    match: (json['match'] as num).toInt().clamp(0, 100),
+  );
 
   final String tripId;
   final String why;
@@ -63,10 +63,10 @@ class PlanDay {
   const PlanDay({required this.day, required this.title, required this.detail});
 
   factory PlanDay.fromJson(Map<String, dynamic> json) => PlanDay(
-        day: (json['day'] as num).toInt(),
-        title: json['title'] as String,
-        detail: json['detail'] as String,
-      );
+    day: (json['day'] as num).toInt(),
+    title: json['title'] as String,
+    detail: json['detail'] as String,
+  );
 
   final int day;
   final String title;
@@ -91,20 +91,18 @@ class TripPlan {
   });
 
   factory TripPlan.fromJson(Map<String, dynamic> json) => TripPlan(
-        id: json['id'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        request: PlanRequest.fromJson(Map<String, dynamic>.from(json['request'] as Map)),
-        headline: json['headline'] as String,
-        summary: json['summary'] as String,
-        picks: (json['picks'] as List)
-            .map((e) => PlanPick.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        days: (json['days'] as List)
-            .map((e) => PlanDay.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        tips: (json['tips'] as List? ?? const []).cast<String>(),
-        source: json['source'] as String? ?? 'offline',
-      );
+    id: json['id'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    request: PlanRequest.fromJson(Map<String, dynamic>.from(json['request'] as Map)),
+    headline: json['headline'] as String,
+    summary: json['summary'] as String,
+    picks: (json['picks'] as List)
+        .map((e) => PlanPick.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    days: (json['days'] as List).map((e) => PlanDay.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
+    tips: (json['tips'] as List? ?? const []).cast<String>(),
+    source: json['source'] as String? ?? 'offline',
+  );
 
   final String id;
   final DateTime createdAt;
@@ -119,14 +117,14 @@ class TripPlan {
   final String source;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'createdAt': createdAt.toIso8601String(),
-        'request': request.toJson(),
-        'headline': headline,
-        'summary': summary,
-        'picks': picks.map((p) => p.toJson()).toList(),
-        'days': days.map((d) => d.toJson()).toList(),
-        'tips': tips,
-        'source': source,
-      };
+    'id': id,
+    'createdAt': createdAt.toIso8601String(),
+    'request': request.toJson(),
+    'headline': headline,
+    'summary': summary,
+    'picks': picks.map((p) => p.toJson()).toList(),
+    'days': days.map((d) => d.toJson()).toList(),
+    'tips': tips,
+    'source': source,
+  };
 }

@@ -32,7 +32,9 @@ dependencies:
   animations: ^3.0.0
 
   # Maps and weather
-  flutter_map: ^8.4.0
+  # Held below 8.4: flutter_map_marker_cluster 8.2.2 implements Marker and
+  # doesn't build against the field 8.4 added to it.
+  flutter_map: ">=8.2.2 <8.4.0"
   latlong2: ^0.9.1
   flutter_map_marker_cluster: ^8.2.2
   http: ^1.7.0

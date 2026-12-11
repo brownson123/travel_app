@@ -61,11 +61,8 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Backdrop blur sigma for glass. Lower in light mode, where blur reads as fog.
   final double blur;
 
-  LinearGradient get sunset => LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [accent, accentAlt],
-      );
+  LinearGradient get sunset =>
+      LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [accent, accentAlt]);
 
   static const dark = AppColors(
     bg: Brand.night,
@@ -111,25 +108,25 @@ class AppColors extends ThemeExtension<AppColors> {
 
   @override
   AppColors copyWith({Color? accent}) => AppColors(
-        bg: bg,
-        surface1: surface1,
-        surface2: surface2,
-        surface3: surface3,
-        glass: glass,
-        glassBorder: glassBorder,
-        textHigh: textHigh,
-        textMid: textMid,
-        textLow: textLow,
-        accent: accent ?? this.accent,
-        accentAlt: accentAlt,
-        lagoon: lagoon,
-        success: success,
-        danger: danger,
-        scrim: scrim,
-        shimmer: shimmer,
-        shadow: shadow,
-        blur: blur,
-      );
+    bg: bg,
+    surface1: surface1,
+    surface2: surface2,
+    surface3: surface3,
+    glass: glass,
+    glassBorder: glassBorder,
+    textHigh: textHigh,
+    textMid: textMid,
+    textLow: textLow,
+    accent: accent ?? this.accent,
+    accentAlt: accentAlt,
+    lagoon: lagoon,
+    success: success,
+    danger: danger,
+    scrim: scrim,
+    shimmer: shimmer,
+    shadow: shadow,
+    blur: blur,
+  );
 
   @override
   AppColors lerp(ThemeExtension<AppColors>? other, double t) {
@@ -244,15 +241,9 @@ abstract final class AppTheme {
         ),
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: c.accent,
-          shape: pill,
-          textStyle: text.labelLarge,
-        ),
+        style: TextButton.styleFrom(foregroundColor: c.accent, shape: pill, textStyle: text.labelLarge),
       ),
-      iconButtonTheme: IconButtonThemeData(
-        style: IconButton.styleFrom(foregroundColor: c.textHigh),
-      ),
+      iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: c.textHigh)),
       chipTheme: ChipThemeData(
         backgroundColor: c.surface2,
         selectedColor: c.accent,
@@ -368,10 +359,7 @@ abstract final class AppTheme {
         useIndicator: true,
       ),
       tooltipTheme: TooltipThemeData(
-        decoration: BoxDecoration(
-          color: c.textHigh,
-          borderRadius: BorderRadius.circular(Radii.xs),
-        ),
+        decoration: BoxDecoration(color: c.textHigh, borderRadius: BorderRadius.circular(Radii.xs)),
         textStyle: text.labelMedium!.copyWith(color: c.bg),
       ),
       textSelectionTheme: TextSelectionThemeData(

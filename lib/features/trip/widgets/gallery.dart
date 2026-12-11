@@ -29,10 +29,8 @@ Widget _galleryShuttle(
   final curve = CurvedAnimation(parent: animation, curve: Ease.emphasized);
   return AnimatedBuilder(
     animation: curve,
-    builder: (context, child) => ClipRRect(
-      borderRadius: BorderRadius.circular(Radii.md * (1 - curve.value)),
-      child: child,
-    ),
+    builder: (context, child) =>
+        ClipRRect(borderRadius: BorderRadius.circular(Radii.md * (1 - curve.value)), child: child),
     child: hero.child,
   );
 }
@@ -64,20 +62,12 @@ class GalleryStrip extends StatelessWidget {
             child: Pressable(
               borderRadius: BorderRadius.circular(Radii.md),
               semanticLabel: 'Photo ${i + 1} of ${photos.length} from ${trip.place}. Opens the gallery.',
-              onTap: () => openGallery(
-                context,
-                photos: photos,
-                initialIndex: i,
-                heroTag: _tag,
-                title: trip.place,
-              ),
+              onTap: () =>
+                  openGallery(context, photos: photos, initialIndex: i, heroTag: _tag, title: trip.place),
               child: Hero(
                 tag: _tag(i),
                 flightShuttleBuilder: _galleryShuttle,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Radii.md),
-                  child: Photo(photo),
-                ),
+                child: ClipRRect(borderRadius: BorderRadius.circular(Radii.md), child: Photo(photo)),
               ),
             ),
           ).entrance(context, index: i, dy: 0);
@@ -102,12 +92,8 @@ Future<void> openGallery(
       opaque: false,
       transitionDuration: Dur.slow,
       reverseTransitionDuration: Dur.medium,
-      pageBuilder: (_, _, _) => GalleryViewer(
-        photos: photos,
-        initialIndex: initialIndex,
-        heroTag: heroTag,
-        title: title,
-      ),
+      pageBuilder: (_, _, _) =>
+          GalleryViewer(photos: photos, initialIndex: initialIndex, heroTag: heroTag, title: title),
       // The viewer fades its own backdrop and chrome; the photo flies.
       transitionsBuilder: (_, _, _, child) => child,
     ),
@@ -382,8 +368,10 @@ class _ZoomablePhotoState extends State<_ZoomablePhoto> with SingleTickerProvide
         ..translateByDouble(-p.dx * (scale - 1), -p.dy * (scale - 1), 0, 1)
         ..scaleByDouble(scale, scale, 1, 1);
     }
-    _zoomAnimation = Matrix4Tween(begin: _transform.value, end: target)
-        .animate(CurvedAnimation(parent: _zoom, curve: Ease.emphasized));
+    _zoomAnimation = Matrix4Tween(
+      begin: _transform.value,
+      end: target,
+    ).animate(CurvedAnimation(parent: _zoom, curve: Ease.emphasized));
     _zoom
       ..duration = Motion.of(context).medium
       ..forward(from: 0);

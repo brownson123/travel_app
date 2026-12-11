@@ -141,11 +141,7 @@ class _AutoHide extends StatelessWidget {
         offset: visible ? Offset.zero : const Offset(0, 1.3),
         duration: motion(visible ? Dur.slow : Dur.medium),
         curve: visible ? Ease.emphasizedDecelerate : Ease.emphasizedAccelerate,
-        child: AnimatedOpacity(
-          opacity: visible ? 1 : 0,
-          duration: motion(Dur.medium),
-          child: child,
-        ),
+        child: AnimatedOpacity(opacity: visible ? 1 : 0, duration: motion(Dur.medium), child: child),
       ),
     );
   }
@@ -179,41 +175,43 @@ class _FloatingTabBar extends ConsumerWidget {
               // Denser than other glass: the labels must stay readable over
               // bright photos.
               tint: c.bg.withValues(alpha: context.isDark ? 0.66 : 0.74),
-              child: LayoutBuilder(builder: (context, constraints) {
-                final slot = constraints.maxWidth / _tabs.length;
-                return Stack(
-                  children: [
-                    AnimatedPositioned(
-                      duration: motion(Dur.slow),
-                      curve: Ease.softBack,
-                      left: slot * currentIndex,
-                      top: 0,
-                      bottom: 0,
-                      width: slot,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: c.textHigh.withValues(alpha: context.isDark ? 0.1 : 0.07),
-                          borderRadius: BorderRadius.circular(999),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final slot = constraints.maxWidth / _tabs.length;
+                  return Stack(
+                    children: [
+                      AnimatedPositioned(
+                        duration: motion(Dur.slow),
+                        curve: Ease.softBack,
+                        left: slot * currentIndex,
+                        top: 0,
+                        bottom: 0,
+                        width: slot,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: c.textHigh.withValues(alpha: context.isDark ? 0.1 : 0.07),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
                         ),
                       ),
-                    ),
-                    Row(
-                      children: [
-                        for (var i = 0; i < _tabs.length; i++)
-                          Expanded(
-                            child: _TabButton(
-                              tab: _tabs[i],
-                              selected: i == currentIndex,
-                              badge: i == 3 && saved > 0 ? '$saved' : null,
-                              special: i == 2,
-                              onTap: () => onSelect(i),
+                      Row(
+                        children: [
+                          for (var i = 0; i < _tabs.length; i++)
+                            Expanded(
+                              child: _TabButton(
+                                tab: _tabs[i],
+                                selected: i == currentIndex,
+                                badge: i == 3 && saved > 0 ? '$saved' : null,
+                                special: i == 2,
+                                onTap: () => onSelect(i),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ],
-                );
-              }),
+                        ],
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -317,10 +315,7 @@ class _MaterialTabBar extends ConsumerWidget {
             ),
           ),
           iconTheme: WidgetStateProperty.resolveWith(
-            (s) => IconThemeData(
-              color: s.contains(WidgetState.selected) ? c.accent : c.textMid,
-              size: 24,
-            ),
+            (s) => IconThemeData(color: s.contains(WidgetState.selected) ? c.accent : c.textMid, size: 24),
           ),
         ),
         child: NavigationBar(
@@ -372,11 +367,7 @@ class _Rail extends ConsumerWidget {
           const BrandMark(size: 40),
           const SizedBox(height: 36),
           for (var i = 0; i < _tabs.length; i++) ...[
-            _RailItem(
-              tab: _tabs[i],
-              selected: i == currentIndex,
-              onTap: () => onSelect(i),
-            ),
+            _RailItem(tab: _tabs[i], selected: i == currentIndex, onTap: () => onSelect(i)),
             const SizedBox(height: 10),
           ],
           const Spacer(),
@@ -471,11 +462,15 @@ class _FadeThroughBranchesState extends State<FadeThroughBranches> with SingleTi
     curve: const Interval(0.25, 1, curve: Curves.easeOut),
   );
   late final Animation<double> _fadeOut = ReverseAnimation(
-    CurvedAnimation(parent: _controller, curve: const Interval(0, 0.3, curve: Curves.easeIn)),
+    CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0, 0.3, curve: Curves.easeIn),
+    ),
   );
-  late final Animation<double> _scaleIn = Tween<double>(begin: 0.985, end: 1).animate(
-    CurvedAnimation(parent: _controller, curve: Ease.emphasizedDecelerate),
-  );
+  late final Animation<double> _scaleIn = Tween<double>(
+    begin: 0.985,
+    end: 1,
+  ).animate(CurvedAnimation(parent: _controller, curve: Ease.emphasizedDecelerate));
 
   @override
   void didUpdateWidget(FadeThroughBranches oldWidget) {

@@ -16,6 +16,8 @@ import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/glass.dart';
 import '../../core/widgets/photo.dart';
+import '../../core/widgets/scroll_header.dart';
+import '../../app/router.dart';
 import '../../data/models/trip.dart';
 import '../../data/providers.dart';
 import 'widgets/climate_chart.dart';
@@ -80,14 +82,6 @@ List<Trip> _similarTrips(Catalog catalog, Trip trip) {
   return others.take(6).toList();
 }
 
-void _back(BuildContext context) {
-  if (context.canPop()) {
-    context.pop();
-  } else {
-    context.go('/discover');
-  }
-}
-
 Future<void> _share(BuildContext context, WidgetRef ref, Trip trip) async {
   final money = ref.read(moneyProvider);
   final box = context.findRenderObject() as RenderBox?;
@@ -96,7 +90,8 @@ Future<void> _share(BuildContext context, WidgetRef ref, Trip trip) async {
     ShareParams(
       title: trip.title,
       subject: '${trip.title} · ${trip.place}',
-      text: '${trip.title}: ${trip.durationDays} days in ${trip.place}, ${trip.country}, '
+      text:
+          '${trip.title}: ${trip.durationDays} days in ${trip.place}, ${trip.country}, '
           'from ${money(trip.priceFrom)} per person.\nelsewhere://trip/${trip.id}',
       sharePositionOrigin: box != null && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null,
     ),
@@ -137,9 +132,7 @@ class _StackedLayout extends StatelessWidget {
             SliverToBoxAdapter(
               child: _Header(trip: trip, heroTag: heroTag, height: headerHeight, scroll: scroll),
             ),
-            SliverList.list(
-              children: _sections(context, trip, similar, contentWidth: 760),
-            ),
+            SliverList.list(children: _sections(context, trip, similar, contentWidth: 760)),
             SliverToBoxAdapter(child: SizedBox(height: 120 + bottom)),
           ],
         ),
@@ -162,84 +155,25 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final reduced = Motion.of(context).reduced;
     // A fixed request width keeps the image stable while the hero flies.
     final requestWidth = trip.hero.bucketFor(trip.hero.coverPixels(width, height, dpr) * 1.1);
 
-    final photo = Hero(
-      tag: heroTag,
-      flightShuttleBuilder: tripHeroShuttle,
-      child: Photo(
-        trip.hero,
-        requestWidth: requestWidth,
-        previewWidth: Photo.shownWidth(trip.hero),
-        semanticLabel: '${trip.place}, ${trip.country}',
-      ),
-    );
-
-    return SizedBox(
+    return ParallaxHeader(
       height: height,
-      child: ClipRect(
-        clipper: const _OpenTopClipper(),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Parallax down as you scroll; stretch up when you pull past the top.
-            AnimatedBuilder(
-              animation: scroll,
-              builder: (context, child) {
-                final offset = scroll.hasClients ? scroll.offset : 0.0;
-                if (reduced) return child!;
-                if (offset < 0) {
-                  return Transform.scale(
-                    scale: (height - offset) / height,
-                    alignment: Alignment.bottomCenter,
-                    child: child,
-                  );
-                }
-                return Transform.translate(offset: Offset(0, offset * 0.42), child: child);
-              },
-              child: photo,
-            ),
-            const IgnorePointer(child: Scrim(top: 0.32, bottom: 0.92, bottomStart: 0.3)),
-            Positioned(
-              left: context.gutter,
-              right: context.gutter,
-              bottom: Space.xxl,
-              child: AnimatedBuilder(
-                animation: scroll,
-                builder: (context, child) {
-                  final offset = scroll.hasClients ? math.max(0.0, scroll.offset) : 0.0;
-                  final fade = (1 - offset / (height * 0.5)).clamp(0.0, 1.0);
-                  return Opacity(
-                    opacity: fade,
-                    child: Transform.translate(offset: Offset(0, -offset * 0.12), child: child),
-                  );
-                },
-                child: MaxWidth(
-                  maxWidth: 760,
-                  alignment: Alignment.bottomLeft,
-                  child: _TitleBlock(trip: trip),
-                ),
-              ),
-            ),
-          ],
+      scroll: scroll,
+      photo: Hero(
+        tag: heroTag,
+        flightShuttleBuilder: tripHeroShuttle,
+        child: Photo(
+          trip.hero,
+          requestWidth: requestWidth,
+          previewWidth: Photo.shownWidth(trip.hero),
+          semanticLabel: '${trip.place}, ${trip.country}',
         ),
       ),
+      title: _TitleBlock(trip: trip),
     );
   }
-}
-
-/// Clips the bottom edge only, so the stretched photo can grow upward over
-/// the overscroll gap but parallax never shows below the header.
-class _OpenTopClipper extends CustomClipper<Rect> {
-  const _OpenTopClipper();
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTRB(0, -10000, size.width, size.height);
-
-  @override
-  bool shouldReclip(_OpenTopClipper oldClipper) => false;
 }
 
 class _TitleBlock extends StatelessWidget {
@@ -262,9 +196,7 @@ class _TitleBlock extends StatelessWidget {
               PhotoTag(trip.badge!, icon: AppIcons.lightning),
               const SizedBox(width: Space.xs),
             ],
-            Flexible(
-              child: Eyebrow('${trip.place} · ${trip.country}', color: white.withValues(alpha: 0.86)),
-            ),
+            Flexible(child: Eyebrow('${trip.place} · ${trip.country}', color: white.withValues(alpha: 0.86))),
           ],
         ).entrance(context, delay: delay),
         const SizedBox(height: Space.xs),
@@ -293,7 +225,11 @@ class _TitleBlock extends StatelessWidget {
           children: [
             RatingLabel(rating: trip.rating, count: trip.reviewCount, color: white),
             IconLabel(AppIcons.calendar, '${trip.durationDays} days', color: white),
-            IconLabel(AppIcons.plane, trip.airport.isEmpty ? trip.region : 'Arrive ${trip.airport}', color: white),
+            IconLabel(
+              AppIcons.plane,
+              trip.airport.isEmpty ? trip.region : 'Arrive ${trip.airport}',
+              color: white,
+            ),
           ],
         ).entrance(context, delay: delay + const Duration(milliseconds: 180)),
       ],
@@ -312,77 +248,23 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final top = MediaQuery.paddingOf(context).top;
-    const barHeight = 56.0;
-    return Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      child: AnimatedBuilder(
-        animation: scroll,
-        builder: (context, _) {
-          final offset = scroll.hasClients ? scroll.offset : 0.0;
-          final t = ((offset - collapseAt) / 56).clamp(0.0, 1.0);
-          final onPhoto = t < 0.5;
-          final overlay = onPhoto || context.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: overlay,
-            child: Stack(
-              children: [
-                if (t > 0)
-                  Positioned.fill(
-                    child: Opacity(
-                      opacity: t,
-                      child: Glass(
-                        borderRadius: BorderRadius.zero,
-                        tint: context.colors.bg.withValues(alpha: 0.72),
-                        child: const SizedBox.expand(),
-                      ),
-                    ),
-                  ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(context.gutter - 6, top + 6, context.gutter - 6, 6),
-                  child: SizedBox(
-                    height: barHeight - 12,
-                    child: Row(
-                      children: [
-                        GlassIconButton(
-                          icon: context.isCupertino ? AppIcons.back : AppIcons.backAndroid,
-                          tooltip: 'Back',
-                          onPhoto: onPhoto,
-                          onPressed: () => _back(context),
-                        ),
-                        Expanded(
-                          child: Opacity(
-                            opacity: t,
-                            child: Text(
-                              trip.title,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.titleMedium,
-                            ),
-                          ),
-                        ),
-                        Builder(
-                          builder: (buttonContext) => GlassIconButton(
-                            icon: context.isCupertino ? AppIcons.shareIos : AppIcons.share,
-                            tooltip: 'Share trip',
-                            onPhoto: onPhoto,
-                            onPressed: () => _share(buttonContext, ref, trip),
-                          ),
-                        ),
-                        const SizedBox(width: Space.xs),
-                        SaveButton(tripId: trip.id, onPhoto: onPhoto),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
+    return CollapsingTopBar(
+      title: trip.title,
+      scroll: scroll,
+      collapseAt: collapseAt,
+      onBack: () => goBack(context),
+      actions: (context, onPhoto) => [
+        Builder(
+          builder: (buttonContext) => GlassIconButton(
+            icon: context.isCupertino ? AppIcons.shareIos : AppIcons.share,
+            tooltip: 'Share trip',
+            onPhoto: onPhoto,
+            onPressed: () => _share(buttonContext, ref, trip),
+          ),
+        ),
+        const SizedBox(width: Space.xs),
+        SaveButton(tripId: trip.id, onPhoto: onPhoto),
+      ],
     );
   }
 }
@@ -392,12 +274,7 @@ class _TopBar extends ConsumerWidget {
 // ---------------------------------------------------------------------------
 
 class _WideLayout extends ConsumerWidget {
-  const _WideLayout({
-    required this.trip,
-    required this.heroTag,
-    required this.scroll,
-    required this.similar,
-  });
+  const _WideLayout({required this.trip, required this.heroTag, required this.scroll, required this.similar});
 
   final Trip trip;
   final String heroTag;
@@ -434,67 +311,71 @@ class _PhotoPane extends ConsumerWidget {
     final padding = MediaQuery.paddingOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: LayoutBuilder(builder: (context, constraints) {
-        final dpr = MediaQuery.devicePixelRatioOf(context);
-        final requestWidth = trip.hero.bucketFor(
-          trip.hero.coverPixels(constraints.maxWidth, constraints.maxHeight, dpr),
-        );
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Hero(
-              tag: heroTag,
-              flightShuttleBuilder: tripHeroShuttle,
-              child: Photo(
-                trip.hero,
-                requestWidth: requestWidth,
-                previewWidth: Photo.shownWidth(trip.hero),
-                semanticLabel: '${trip.place}, ${trip.country}',
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final dpr = MediaQuery.devicePixelRatioOf(context);
+          final requestWidth = trip.hero.bucketFor(
+            trip.hero.coverPixels(constraints.maxWidth, constraints.maxHeight, dpr),
+          );
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Hero(
+                tag: heroTag,
+                flightShuttleBuilder: tripHeroShuttle,
+                child: Photo(
+                  trip.hero,
+                  requestWidth: requestWidth,
+                  previewWidth: Photo.shownWidth(trip.hero),
+                  semanticLabel: '${trip.place}, ${trip.country}',
+                ),
               ),
-            ),
-            const IgnorePointer(child: Scrim(top: 0.3, bottom: 0.94, bottomStart: 0.28)),
-            Positioned(
-              top: padding.top + Space.sm,
-              left: Space.xl,
-              right: Space.xl,
-              child: Row(
-                children: [
-                  GlassIconButton(
-                    icon: context.isCupertino ? AppIcons.back : AppIcons.backAndroid,
-                    tooltip: 'Back',
-                    onPressed: () => _back(context),
-                  ),
-                  const Spacer(),
-                  Builder(
-                    builder: (buttonContext) => GlassIconButton(
-                      icon: context.isCupertino ? AppIcons.shareIos : AppIcons.share,
-                      tooltip: 'Share trip',
-                      onPressed: () => _share(buttonContext, ref, trip),
+              const IgnorePointer(child: Scrim(top: 0.3, bottom: 0.94, bottomStart: 0.28)),
+              Positioned(
+                top: padding.top + Space.sm,
+                left: Space.xl,
+                right: Space.xl,
+                child: Row(
+                  children: [
+                    GlassIconButton(
+                      icon: context.isCupertino ? AppIcons.back : AppIcons.backAndroid,
+                      tooltip: 'Back',
+                      onPressed: () => goBack(context),
                     ),
-                  ),
-                  const SizedBox(width: Space.xs),
-                  SaveButton(tripId: trip.id, onPhoto: true),
-                ],
+                    const Spacer(),
+                    Builder(
+                      builder: (buttonContext) => GlassIconButton(
+                        icon: context.isCupertino ? AppIcons.shareIos : AppIcons.share,
+                        tooltip: 'Share trip',
+                        onPressed: () => _share(buttonContext, ref, trip),
+                      ),
+                    ),
+                    const SizedBox(width: Space.xs),
+                    SaveButton(tripId: trip.id, onPhoto: true),
+                  ],
+                ),
               ),
-            ),
-            Positioned(
-              left: Space.xxl,
-              right: Space.xxl,
-              bottom: padding.bottom + Space.xl,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _TitleBlock(trip: trip),
-                  const SizedBox(height: Space.xl),
-                  BookBar(trip: trip, floating: true)
-                      .entrance(context, delay: const Duration(milliseconds: 420)),
-                ],
+              Positioned(
+                left: Space.xxl,
+                right: Space.xxl,
+                bottom: padding.bottom + Space.xl,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _TitleBlock(trip: trip),
+                    const SizedBox(height: Space.xl),
+                    BookBar(
+                      trip: trip,
+                      floating: true,
+                    ).entrance(context, delay: const Duration(milliseconds: 420)),
+                  ],
+                ),
               ),
-            ),
-          ],
-        );
-      }),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -508,9 +389,9 @@ List<Widget> _sections(BuildContext context, Trip trip, List<Trip> similar, {req
   final gap = context.windowClass.isCompact ? Space.huge : Space.giant;
 
   Widget padded(Widget child) => Padding(
-        padding: EdgeInsets.symmetric(horizontal: gutter),
-        child: MaxWidth(maxWidth: contentWidth, alignment: Alignment.topLeft, child: child),
-      );
+    padding: EdgeInsets.symmetric(horizontal: gutter),
+    child: MaxWidth(maxWidth: contentWidth, alignment: Alignment.topLeft, child: child),
+  );
 
   Widget header(String eyebrow, String title) =>
       padded(SectionHeader(eyebrow: eyebrow, title: title).entrance(context));
@@ -552,7 +433,7 @@ List<Widget> _sections(BuildContext context, Trip trip, List<Trip> similar, {req
     padded(ClimateChart(trip: trip)),
 
     SizedBox(height: gap),
-    header('Where you\'ll be', '${trip.region}, ${trip.country}'),
+    header('Where you\'ll be', trip.country),
     const SizedBox(height: Space.lg),
     padded(TripMapPreview(trip: trip)),
 

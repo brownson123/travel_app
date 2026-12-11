@@ -109,7 +109,9 @@ class GlassIconButton extends StatelessWidget {
               child: InkWell(
                 onTap: onPressed,
                 customBorder: const CircleBorder(),
-                child: Center(child: Icon(icon, size: size * 0.45, color: color)),
+                child: Center(
+                  child: Icon(icon, size: size * 0.45, color: color),
+                ),
               ),
             ),
           ),

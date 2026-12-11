@@ -39,10 +39,7 @@ class SunsetButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (loading)
-              SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2.2, color: fg),
-              )
+              SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: fg))
             else if (icon != null)
               Icon(icon, size: 20, color: fg),
             if (loading || icon != null) const SizedBox(width: 10),
@@ -117,28 +114,28 @@ class PillButton extends StatelessWidget {
     final bg = selected
         ? c.textHigh
         : onPhoto
-            ? Colors.black.withValues(alpha: 0.35)
-            : c.surface2;
+        ? Colors.black.withValues(alpha: 0.35)
+        : c.surface2;
     final fg = selected ? c.bg : (onPhoto ? Colors.white : c.textHigh);
-    return Pressable(
-      onTap: onPressed,
-      borderRadius: BorderRadius.circular(999),
-      semanticLabel: label,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: const Cubic(0.2, 0, 0, 1),
-        padding: EdgeInsets.fromLTRB(icon == null ? 16 : 12, 10, 16, 10),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-        child: ExcludeSemantics(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 18, color: fg),
-                const SizedBox(width: 6),
+    return Semantics(
+      selected: selected,
+      child: Pressable(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(999),
+        semanticLabel: label,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: const Cubic(0.2, 0, 0, 1),
+          padding: EdgeInsets.fromLTRB(icon == null ? 16 : 12, 10, 16, 10),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 6)],
+                Text(label, style: context.text.labelLarge!.copyWith(fontSize: 14, color: fg)),
               ],
-              Text(label, style: context.text.labelLarge!.copyWith(fontSize: 14, color: fg)),
-            ],
+            ),
           ),
         ),
       ),

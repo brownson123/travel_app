@@ -112,25 +112,25 @@ class _ClimateChartState extends ConsumerState<ClimateChart> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        Dates.month(_month),
-                        style: context.text.labelLarge!.copyWith(color: c.textMid),
-                      ),
+                      Text(Dates.month(_month), style: context.text.labelLarge!.copyWith(color: c.textMid)),
                       const SizedBox(height: 4),
                       Text.rich(
-                        TextSpan(children: [
-                          TextSpan(text: units.temp(climate.high[i])),
-                          TextSpan(
-                            text: ' / ${units.temp(climate.low[i])}',
-                            style: TextStyle(color: c.textMid),
-                          ),
-                        ]),
-                        style: context.text.headlineLarge!.copyWith(fontFamily: AppType.sans, fontWeight: FontWeight.w600, fontSize: 28),
+                        TextSpan(
+                          children: [
+                            TextSpan(text: units.temp(climate.high[i])),
+                            TextSpan(
+                              text: ' / ${units.temp(climate.low[i])}',
+                              style: TextStyle(color: c.textMid),
+                            ),
+                          ],
+                        ),
+                        style: context.text.headlineLarge!.copyWith(
+                          fontFamily: AppType.sans,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 28,
+                        ),
                       ),
-                      Text(
-                        '${units.rain(climate.rain[i])} of rain',
-                        style: context.text.bodyMedium,
-                      ),
+                      Text('${units.rain(climate.rain[i])} of rain', style: context.text.bodyMedium),
                     ],
                   ),
                 ),
@@ -156,7 +156,8 @@ class _ClimateChartState extends ConsumerState<ClimateChart> {
               values: [for (var m = 0; m < 12; m++) (temp(climate.low[m]), temp(climate.high[m]))],
               ticks: _ticks(temp(climate.low.reduce(math.min)), temp(climate.high.reduce(math.max)), 10),
               tickLabel: (v) => '${v.round()}°',
-              semanticsFor: (m) => '${Dates.month(m + 1)}: high ${units.temp(climate.high[m])}, '
+              semanticsFor: (m) =>
+                  '${Dates.month(m + 1)}: high ${units.temp(climate.high[m])}, '
                   'low ${units.temp(climate.low[m])}${best.contains(m + 1) ? ', best time to go' : ''}',
             ),
             const SizedBox(height: Space.lg),
@@ -169,7 +170,11 @@ class _ClimateChartState extends ConsumerState<ClimateChart> {
               selected: _month,
               onSelect: _select,
               values: [for (var m = 0; m < 12; m++) (0.0, rain(climate.rain[m]))],
-              ticks: _ticks(0, rain(maxRain), units.metric ? (maxRain > 200 ? 100 : 50) : (maxRain > 200 ? 4 : 2)),
+              ticks: _ticks(
+                0,
+                rain(maxRain),
+                units.metric ? (maxRain > 200 ? 100 : 50) : (maxRain > 200 ? 4 : 2),
+              ),
               tickLabel: (v) => '${v.round()}',
               tickUnit: units.metric ? 'mm' : 'in',
               semanticsFor: (m) => '${Dates.month(m + 1)}: ${units.rain(climate.rain[m])} of rain',
@@ -221,13 +226,17 @@ class _BestBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(width: 10, height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
-          const SizedBox(width: 6),
-          Text('Best time to go', style: context.text.labelLarge!.copyWith(fontSize: 13)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+      ),
+      const SizedBox(width: 6),
+      Text('Best time to go', style: context.text.labelLarge!.copyWith(fontSize: 13)),
+    ],
+  );
 }
 
 class _LegendKey extends StatelessWidget {
@@ -238,13 +247,17 @@ class _LegendKey extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(width: 10, height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
-          const SizedBox(width: 6),
-          Text(label, style: context.text.labelMedium!.copyWith(color: context.colors.textMid)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+      ),
+      const SizedBox(width: 6),
+      Text(label, style: context.text.labelMedium!.copyWith(color: context.colors.textMid)),
+    ],
+  );
 }
 
 /// Twelve columns on a hairline grid. Each column spans (from, to); a
@@ -282,68 +295,67 @@ class _MonthChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = context.text.labelSmall!.copyWith(
-      color: ink.text,
-      letterSpacing: 0,
-      fontWeight: FontWeight.w500,
-      fontSize: 10.5,
-    ).tabular;
+    final labelStyle = context.text.labelSmall!
+        .copyWith(color: ink.text, letterSpacing: 0, fontWeight: FontWeight.w500, fontSize: 10.5)
+        .tabular;
     final total = height + (showMonths ? _monthBand : 0);
 
     return SizedBox(
       height: total,
-      child: LayoutBuilder(builder: (context, constraints) {
-        final plotWidth = constraints.maxWidth - _axisWidth;
-        final slot = plotWidth / 12;
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final plotWidth = constraints.maxWidth - _axisWidth;
+          final slot = plotWidth / 12;
 
-        int monthAt(double dx) => ((dx - _axisWidth) / slot).floor().clamp(0, 11) + 1;
+          int monthAt(double dx) => ((dx - _axisWidth) / slot).floor().clamp(0, 11) + 1;
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: (d) => onSelect(monthAt(d.localPosition.dx)),
-          onHorizontalDragUpdate: (d) => onSelect(monthAt(d.localPosition.dx)),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _MonthChartPainter(
-                    ink: ink,
-                    best: best,
-                    selected: selected,
-                    values: values,
-                    ticks: ticks,
-                    tickLabel: tickLabel,
-                    tickUnit: tickUnit,
-                    labelStyle: labelStyle,
-                    monthStyle: labelStyle,
-                    monthStrong: labelStyle.copyWith(color: ink.textStrong, fontWeight: FontWeight.w700),
-                    plotHeight: height,
-                    axisWidth: _axisWidth,
-                    showMonths: showMonths,
-                    textDirection: Directionality.of(context),
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: (d) => onSelect(monthAt(d.localPosition.dx)),
+            onHorizontalDragUpdate: (d) => onSelect(monthAt(d.localPosition.dx)),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _MonthChartPainter(
+                      ink: ink,
+                      best: best,
+                      selected: selected,
+                      values: values,
+                      ticks: ticks,
+                      tickLabel: tickLabel,
+                      tickUnit: tickUnit,
+                      labelStyle: labelStyle,
+                      monthStyle: labelStyle,
+                      monthStrong: labelStyle.copyWith(color: ink.textStrong, fontWeight: FontWeight.w700),
+                      plotHeight: height,
+                      axisWidth: _axisWidth,
+                      showMonths: showMonths,
+                      textDirection: Directionality.of(context),
+                    ),
                   ),
                 ),
-              ),
-              // One accessible node per month, so screen readers and
-              // keyboard users get every value without dragging.
-              for (var m = 0; m < 12; m++)
-                Positioned(
-                  left: _axisWidth + slot * m,
-                  width: slot,
-                  top: 0,
-                  bottom: 0,
-                  child: Semantics(
-                    button: true,
-                    selected: m + 1 == selected,
-                    label: semanticsFor(m),
-                    onTap: () => onSelect(m + 1),
-                    child: const SizedBox.expand(),
+                // One accessible node per month, so screen readers and
+                // keyboard users get every value without dragging.
+                for (var m = 0; m < 12; m++)
+                  Positioned(
+                    left: _axisWidth + slot * m,
+                    width: slot,
+                    top: 0,
+                    bottom: 0,
+                    child: Semantics(
+                      button: true,
+                      selected: m + 1 == selected,
+                      label: semanticsFor(m),
+                      onTap: () => onSelect(m + 1),
+                      child: const SizedBox.expand(),
+                    ),
                   ),
-                ),
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -409,7 +421,13 @@ class _MonthChartPainter extends CustomPainter {
       final ty = y(t).roundToDouble() + 0.5;
       canvas.drawLine(Offset(axisWidth, ty), Offset(size.width, ty), grid);
       final isTop = t == ticks.last && tickUnit != null;
-      _text(canvas, isTop ? '${tickLabel(t)} $tickUnit' : tickLabel(t), labelStyle, Offset(0, ty - 7), axisWidth - 6);
+      _text(
+        canvas,
+        isTop ? '${tickLabel(t)} $tickUnit' : tickLabel(t),
+        labelStyle,
+        Offset(0, ty - 7),
+        axisWidth - 6,
+      );
     }
 
     // Columns.
@@ -446,8 +464,14 @@ class _MonthChartPainter extends CustomPainter {
     }
   }
 
-  void _text(Canvas canvas, String text, TextStyle style, Offset at, double width,
-      {TextAlign align = TextAlign.right}) {
+  void _text(
+    Canvas canvas,
+    String text,
+    TextStyle style,
+    Offset at,
+    double width, {
+    TextAlign align = TextAlign.right,
+  }) {
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       textAlign: align,
@@ -477,33 +501,30 @@ class _ClimateTable extends StatelessWidget {
     final head = context.text.labelMedium!.copyWith(color: c.textMid);
     final cell = context.text.bodyMedium!.copyWith(color: c.textHigh).tabular;
     TableRow row(List<String> cells, {TextStyle? style, bool strong = false}) => TableRow(
-          decoration: strong ? BoxDecoration(color: c.surface3, borderRadius: BorderRadius.circular(6)) : null,
-          children: [
-            for (var k = 0; k < cells.length; k++)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
-                child: Text(
-                  cells[k],
-                  textAlign: k == 0 ? TextAlign.left : TextAlign.right,
-                  style: (style ?? cell).copyWith(fontWeight: strong ? FontWeight.w600 : null),
-                ),
-              ),
-          ],
-        );
+      decoration: strong ? BoxDecoration(color: c.surface3, borderRadius: BorderRadius.circular(6)) : null,
+      children: [
+        for (var k = 0; k < cells.length; k++)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+            child: Text(
+              cells[k],
+              textAlign: k == 0 ? TextAlign.left : TextAlign.right,
+              style: (style ?? cell).copyWith(fontWeight: strong ? FontWeight.w600 : null),
+            ),
+          ),
+      ],
+    );
     return Table(
       columnWidths: const {0: FlexColumnWidth(1.4)},
       children: [
         row(['Month', 'High', 'Low', 'Rain'], style: head),
         for (var m = 0; m < 12; m++)
-          row(
-            [
-              '${Dates.monthShort(m + 1)}${trip.bestMonths.contains(m + 1) ? ' ★' : ''}',
-              units.temp(trip.climate.high[m]),
-              units.temp(trip.climate.low[m]),
-              units.rain(trip.climate.rain[m]),
-            ],
-            strong: m + 1 == selected,
-          ),
+          row([
+            '${Dates.monthShort(m + 1)}${trip.bestMonths.contains(m + 1) ? ' ★' : ''}',
+            units.temp(trip.climate.high[m]),
+            units.temp(trip.climate.low[m]),
+            units.rain(trip.climate.rain[m]),
+          ], strong: m + 1 == selected),
       ],
     );
   }

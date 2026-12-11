@@ -35,8 +35,8 @@ class Stars extends StatelessWidget {
               halves >= (i + 1) * 2
                   ? PhosphorIconsFill.star
                   : halves == i * 2 + 1
-                      ? PhosphorIconsFill.starHalf
-                      : PhosphorIconsRegular.star,
+                  ? PhosphorIconsFill.starHalf
+                  : PhosphorIconsRegular.star,
               size: size,
               color: fg,
             ),
@@ -83,21 +83,23 @@ class ReviewsSection extends StatelessWidget {
         else
           Padding(
             padding: EdgeInsets.symmetric(horizontal: gutter),
-            child: LayoutBuilder(builder: (context, constraints) {
-              final columns = constraints.maxWidth > 900 ? 3 : 2;
-              final width = (constraints.maxWidth - Space.sm * (columns - 1)) / columns;
-              return Wrap(
-                spacing: Space.sm,
-                runSpacing: Space.sm,
-                children: [
-                  for (var i = 0; i < reviews.length; i++)
-                    SizedBox(
-                      width: width,
-                      child: _ReviewCard(review: reviews[i]).entrance(context, index: i),
-                    ),
-                ],
-              );
-            }),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth > 900 ? 3 : 2;
+                final width = (constraints.maxWidth - Space.sm * (columns - 1)) / columns;
+                return Wrap(
+                  spacing: Space.sm,
+                  runSpacing: Space.sm,
+                  children: [
+                    for (var i = 0; i < reviews.length; i++)
+                      SizedBox(
+                        width: width,
+                        child: _ReviewCard(review: reviews[i]).entrance(context, index: i),
+                      ),
+                  ],
+                );
+              },
+            ),
           ),
       ],
     );
@@ -159,7 +161,8 @@ class _ReviewCard extends StatelessWidget {
         .join();
     return Semantics(
       container: true,
-      label: '${review.author} from ${review.from}, ${review.rating.round()} stars, '
+      label:
+          '${review.author} from ${review.from}, ${review.rating.round()} stars, '
           '${_reviewDate.format(review.date)}. ${review.text}',
       excludeSemantics: true,
       child: Container(
@@ -202,7 +205,12 @@ class _ReviewCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(review.author, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(
+                        review.author,
+                        style: context.text.titleSmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       Text(
                         '${review.from} · ${_reviewDate.format(review.date)}',
                         style: context.text.bodySmall!.copyWith(color: c.textMid),

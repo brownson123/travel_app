@@ -43,16 +43,18 @@ class _SaveButtonState extends ConsumerState<SaveButton> with SingleTickerProvid
     final trip = ref.read(catalogProvider).trip(widget.tripId);
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(saved ? 'Saved ${trip?.title ?? 'trip'}' : 'Removed from Saved'),
-        duration: const Duration(seconds: 2),
-        action: saved
-            ? null
-            : SnackBarAction(
-                label: 'Undo',
-                onPressed: () => ref.read(userActionsProvider).toggleSaved(widget.tripId),
-              ),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(saved ? 'Saved ${trip?.title ?? 'trip'}' : 'Removed from Saved'),
+          duration: const Duration(seconds: 2),
+          action: saved
+              ? null
+              : SnackBarAction(
+                  label: 'Undo',
+                  onPressed: () => ref.read(userActionsProvider).toggleSaved(widget.tripId),
+                ),
+        ),
+      );
   }
 
   @override
@@ -61,8 +63,14 @@ class _SaveButtonState extends ConsumerState<SaveButton> with SingleTickerProvid
     final c = context.colors;
     final size = widget.compact ? 36.0 : 42.0;
     final scale = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween<double>(begin: 1, end: 1.35).chain(CurveTween(curve: Curves.easeOut)), weight: 30),
-      TweenSequenceItem(tween: Tween<double>(begin: 1.35, end: 1).chain(CurveTween(curve: Ease.softBack)), weight: 70),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 1, end: 1.35).chain(CurveTween(curve: Curves.easeOut)),
+        weight: 30,
+      ),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 1.35, end: 1).chain(CurveTween(curve: Ease.softBack)),
+        weight: 70,
+      ),
     ]).animate(_pop);
 
     return Semantics(

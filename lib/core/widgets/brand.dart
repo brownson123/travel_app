@@ -25,7 +25,9 @@ class BrandMark extends StatelessWidget {
       image: true,
       child: SizedBox.square(
         dimension: size,
-        child: CustomPaint(painter: _MarkPainter(sunrise: sunrise, plain: plain)),
+        child: CustomPaint(
+          painter: _MarkPainter(sunrise: sunrise, plain: plain),
+        ),
       ),
     );
   }
@@ -42,10 +44,7 @@ class _MarkPainter extends CustomPainter {
     final s = size.width;
     final tile = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(s * 0.28));
     if (!plain) {
-      canvas.drawRRect(
-        tile,
-        Paint()..shader = Brand.sunset.createShader(Offset.zero & size),
-      );
+      canvas.drawRRect(tile, Paint()..shader = Brand.sunset.createShader(Offset.zero & size));
     }
     canvas.save();
     canvas.clipRRect(tile);
@@ -99,10 +98,7 @@ class Wordmark extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (showMark) ...[
-          BrandMark(size: size * 1.05),
-          SizedBox(width: size * 0.32),
-        ],
+        if (showMark) ...[BrandMark(size: size * 1.05), SizedBox(width: size * 0.32)],
         Text(
           'Elsewhere',
           style: TextStyle(

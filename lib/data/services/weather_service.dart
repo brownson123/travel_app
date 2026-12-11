@@ -17,16 +17,16 @@ enum Sky {
   final String label;
 
   static Sky fromCode(int code) => switch (code) {
-        0 || 1 => clear,
-        2 => partly,
-        3 => cloudy,
-        45 || 48 => fog,
-        51 || 53 || 55 || 56 || 57 => drizzle,
-        61 || 63 || 65 || 66 || 67 || 80 || 81 || 82 => rain,
-        71 || 73 || 75 || 77 || 85 || 86 => snow,
-        95 || 96 || 99 => storm,
-        _ => cloudy,
-      };
+    0 || 1 => clear,
+    2 => partly,
+    3 => cloudy,
+    45 || 48 => fog,
+    51 || 53 || 55 || 56 || 57 => drizzle,
+    61 || 63 || 65 || 66 || 67 || 80 || 81 || 82 => rain,
+    71 || 73 || 75 || 77 || 85 || 86 => snow,
+    95 || 96 || 99 => storm,
+    _ => cloudy,
+  };
 }
 
 class WeatherNow {
@@ -87,9 +87,11 @@ class WeatherService {
     final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
       'latitude': lat.toStringAsFixed(4),
       'longitude': lng.toStringAsFixed(4),
-      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,'
+      'current':
+          'temperature_2m,apparent_temperature,weather_code,is_day,'
           'wind_speed_10m,relative_humidity_2m',
-      'daily': 'weather_code,temperature_2m_max,temperature_2m_min,'
+      'daily':
+          'weather_code,temperature_2m_max,temperature_2m_min,'
           'precipitation_probability_max',
       'timezone': 'auto',
       'forecast_days': '7',

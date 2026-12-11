@@ -14,14 +14,14 @@ import '../../../data/providers.dart';
 import '../../../data/services/weather_service.dart';
 
 IconData skyIcon(Sky sky, {bool day = true}) => switch (sky) {
-      Sky.clear => day ? PhosphorIconsFill.sun : PhosphorIconsFill.moon,
-      Sky.partly => day ? PhosphorIconsFill.cloudSun : PhosphorIconsFill.cloudMoon,
-      Sky.cloudy => PhosphorIconsFill.cloud,
-      Sky.fog => PhosphorIconsFill.cloudFog,
-      Sky.drizzle || Sky.rain => PhosphorIconsFill.cloudRain,
-      Sky.snow => PhosphorIconsFill.cloudSnow,
-      Sky.storm => PhosphorIconsFill.cloudLightning,
-    };
+  Sky.clear => day ? PhosphorIconsFill.sun : PhosphorIconsFill.moon,
+  Sky.partly => day ? PhosphorIconsFill.cloudSun : PhosphorIconsFill.cloudMoon,
+  Sky.cloudy => PhosphorIconsFill.cloud,
+  Sky.fog => PhosphorIconsFill.cloudFog,
+  Sky.drizzle || Sky.rain => PhosphorIconsFill.cloudRain,
+  Sky.snow => PhosphorIconsFill.cloudSnow,
+  Sky.storm => PhosphorIconsFill.cloudLightning,
+};
 
 Color skyTint(BuildContext context, Sky sky, {bool day = true}) {
   final c = context.colors;
@@ -94,7 +94,11 @@ class _Loaded extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(skyIcon(now.sky, day: now.isDay), size: 54, color: skyTint(context, now.sky, day: now.isDay)),
+            Icon(
+              skyIcon(now.sky, day: now.isDay),
+              size: 54,
+              color: skyTint(context, now.sky, day: now.isDay),
+            ),
             const SizedBox(width: Space.md),
             Text(
               units.temp(now.temperature),
@@ -136,7 +140,9 @@ class _Loaded extends ConsumerWidget {
           child: Row(
             children: [
               for (final day in forecast.days.take(7))
-                Expanded(child: _Day(day: day, units: units)),
+                Expanded(
+                  child: _Day(day: day, units: units),
+                ),
             ],
           ),
         ),
@@ -156,7 +162,8 @@ class _Day extends StatelessWidget {
     final c = context.colors;
     final label = DateFormat('E').format(day.date).substring(0, 2);
     return Semantics(
-      label: '${DateFormat('EEEE').format(day.date)}: ${day.sky.label}, '
+      label:
+          '${DateFormat('EEEE').format(day.date)}: ${day.sky.label}, '
           'high ${units.temp(day.high)}, low ${units.temp(day.low)}, ${day.rainChance}% chance of rain',
       excludeSemantics: true,
       child: Column(
@@ -202,19 +209,21 @@ class _Loading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Skeleton(width: 140, height: 12),
+      SizedBox(height: Space.lg),
+      Row(
         children: [
-          Skeleton(width: 140, height: 12),
-          SizedBox(height: Space.lg),
-          Row(children: [
-            Skeleton(width: 54, height: 54, radius: 27),
-            SizedBox(width: Space.md),
-            Skeleton(width: 90, height: 44),
-          ]),
-          SizedBox(height: Space.lg),
-          Skeleton(height: 80, radius: 12),
+          Skeleton(width: 54, height: 54, radius: 27),
+          SizedBox(width: Space.md),
+          Skeleton(width: 90, height: 44),
         ],
-      );
+      ),
+      SizedBox(height: Space.lg),
+      Skeleton(height: 80, radius: 12),
+    ],
+  );
 }
 
 class _Failed extends StatelessWidget {
@@ -224,13 +233,11 @@ class _Failed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
-          Icon(AppIcons.warning, color: context.colors.textMid),
-          const SizedBox(width: Space.sm),
-          Expanded(
-            child: Text('Live weather isn\'t available right now.', style: context.text.bodyMedium),
-          ),
-          TextButton(onPressed: onRetry, child: const Text('Retry')),
-        ],
-      );
+    children: [
+      Icon(AppIcons.warning, color: context.colors.textMid),
+      const SizedBox(width: Space.sm),
+      Expanded(child: Text('Live weather isn\'t available right now.', style: context.text.bodyMedium)),
+      TextButton(onPressed: onRetry, child: const Text('Retry')),
+    ],
+  );
 }

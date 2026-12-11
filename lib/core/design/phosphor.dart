@@ -31,7 +31,11 @@ abstract final class PhosphorIconsRegular {
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const crosshair = IconData(0xe1d6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const crown = IconData(0xe614, fontFamily: 'PhosphorRegular', matchTextDirection: true);
-  static const currencyCircleDollar = IconData(0xe54c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const currencyCircleDollar = IconData(
+    0xe54c,
+    fontFamily: 'PhosphorRegular',
+    matchTextDirection: true,
+  );
   static const database = IconData(0xe1de, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const deviceMobile = IconData(0xe1e0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const drop = IconData(0xe210, fontFamily: 'PhosphorRegular', matchTextDirection: true);
@@ -41,7 +45,11 @@ abstract final class PhosphorIconsRegular {
   static const eyeSlash = IconData(0xe224, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const forkKnife = IconData(0xe262, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const gear = IconData(0xe270, fontFamily: 'PhosphorRegular', matchTextDirection: true);
-  static const globeHemisphereWest = IconData(0xe28c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const globeHemisphereWest = IconData(
+    0xe28c,
+    fontFamily: 'PhosphorRegular',
+    matchTextDirection: true,
+  );
   static const heart = IconData(0xe2a8, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const images = IconData(0xe836, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const info = IconData(0xe2ce, fontFamily: 'PhosphorRegular', matchTextDirection: true);

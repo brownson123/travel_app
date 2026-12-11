@@ -72,9 +72,7 @@ class FirebaseAuthRepository implements AuthRepository {
       final account = await google.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null) throw const AuthFailure('Google didn\'t return a sign-in token.');
-      return await _guard(
-        () => _auth.signInWithCredential(GoogleAuthProvider.credential(idToken: idToken)),
-      );
+      return await _guard(() => _auth.signInWithCredential(GoogleAuthProvider.credential(idToken: idToken)));
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw const AuthFailure('Google sign-in was cancelled.');
@@ -128,15 +126,16 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   static String _message(FirebaseAuthException e) => switch (e.code) {
-        'invalid-email' => 'That email address doesn\'t look right.',
-        'user-disabled' => 'This account has been disabled.',
-        'user-not-found' || 'wrong-password' || 'invalid-credential' =>
-          'That email and password don\'t match an account.',
-        'email-already-in-use' => 'There\'s already an account with that email. Try signing in.',
-        'weak-password' => 'Choose a stronger password (at least 6 characters).',
-        'too-many-requests' => 'Too many attempts. Wait a minute and try again.',
-        'network-request-failed' => 'You seem to be offline.',
-        'operation-not-allowed' => 'This sign-in method isn\'t enabled in Firebase yet.',
-        _ => e.message ?? 'Something went wrong signing you in.',
-      };
+    'invalid-email' => 'That email address doesn\'t look right.',
+    'user-disabled' => 'This account has been disabled.',
+    'user-not-found' ||
+    'wrong-password' ||
+    'invalid-credential' => 'That email and password don\'t match an account.',
+    'email-already-in-use' => 'There\'s already an account with that email. Try signing in.',
+    'weak-password' => 'Choose a stronger password (at least 6 characters).',
+    'too-many-requests' => 'Too many attempts. Wait a minute and try again.',
+    'network-request-failed' => 'You seem to be offline.',
+    'operation-not-allowed' => 'This sign-in method isn\'t enabled in Firebase yet.',
+    _ => e.message ?? 'Something went wrong signing you in.',
+  };
 }

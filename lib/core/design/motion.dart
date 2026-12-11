@@ -13,8 +13,7 @@ class Motion {
 
   final bool reduced;
 
-  static Motion of(BuildContext context) =>
-      Motion._(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+  static Motion of(BuildContext context) => Motion._(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
   Duration call(Duration base) => reduced ? Duration.zero : base;
 
@@ -29,12 +28,7 @@ extension EntranceX on Widget {
   ///
   /// Use [index] to stagger siblings in a list (capped so long lists don't
   /// wait for ages before the last items appear).
-  Widget entrance(
-    BuildContext context, {
-    int index = 0,
-    Duration delay = Duration.zero,
-    double dy = 0.06,
-  }) {
+  Widget entrance(BuildContext context, {int index = 0, Duration delay = Duration.zero, double dy = 0.06}) {
     if (Motion.of(context).reduced) return this;
     final stagger = Duration(milliseconds: 55 * index.clamp(0, 8));
     return animate(delay: delay + stagger)
@@ -45,8 +39,8 @@ extension EntranceX on Widget {
   /// A gentle scale-in for things that pop into place (badges, pins, stamps).
   Widget popIn(BuildContext context, {Duration delay = Duration.zero}) {
     if (Motion.of(context).reduced) return this;
-    return animate(delay: delay)
-        .fadeIn(duration: Dur.quick)
-        .scaleXY(begin: 0.85, end: 1, duration: Dur.slow, curve: Ease.softBack);
+    return animate(
+      delay: delay,
+    ).fadeIn(duration: Dur.quick).scaleXY(begin: 0.85, end: 1, duration: Dur.slow, curve: Ease.softBack);
   }
 }

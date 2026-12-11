@@ -35,29 +35,33 @@ class TripFacts extends StatelessWidget {
       // One span per line: "Mar–May" / "Oct–Nov" never breaks mid-span.
       _Fact(AppIcons.sun, Dates.monthSpans(trip.bestMonths).replaceAll(', ', '\n'), 'Best time'),
     ];
-    return LayoutBuilder(builder: (context, constraints) {
-      final columns = constraints.maxWidth >= 460 ? 4 : 2;
-      // Rows of equal-height tiles, so a two-line value doesn't leave its
-      // neighbours short.
-      return Column(
-        children: [
-          for (var start = 0; start < facts.length; start += columns) ...[
-            if (start > 0) const SizedBox(height: Space.xs),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = start; i < start + columns && i < facts.length; i++) ...[
-                    if (i > start) const SizedBox(width: Space.xs),
-                    Expanded(child: _FactTile(fact: facts[i]).entrance(context, index: i)),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 460 ? 4 : 2;
+        // Rows of equal-height tiles, so a two-line value doesn't leave its
+        // neighbours short.
+        return Column(
+          children: [
+            for (var start = 0; start < facts.length; start += columns) ...[
+              if (start > 0) const SizedBox(height: Space.xs),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = start; i < start + columns && i < facts.length; i++) ...[
+                      if (i > start) const SizedBox(width: Space.xs),
+                      Expanded(
+                        child: _FactTile(fact: facts[i]).entrance(context, index: i),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
+            ],
           ],
-        ],
-      );
-    });
+        );
+      },
+    );
   }
 }
 
@@ -92,12 +96,7 @@ class _FactTile extends StatelessWidget {
           children: [
             Icon(fact.icon, size: 20, color: c.accent),
             const SizedBox(height: Space.sm),
-            Text(
-              fact.value,
-              style: context.text.titleMedium,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(fact.value, style: context.text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
             const Spacer(),
             const SizedBox(height: 2),
             Text(fact.label, style: context.text.labelSmall!.copyWith(color: c.textLow)),
@@ -154,33 +153,38 @@ class IncludedList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return LayoutBuilder(builder: (context, constraints) {
-      final columns = constraints.maxWidth >= 560 ? 2 : 1;
-      final width = (constraints.maxWidth - Space.lg * (columns - 1)) / columns;
-      return Wrap(
-        spacing: Space.lg,
-        runSpacing: Space.sm,
-        children: [
-          for (final item in trip.included)
-            SizedBox(
-              width: width,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 2),
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(color: c.lagoon.withValues(alpha: 0.16), shape: BoxShape.circle),
-                    child: Icon(AppIcons.check, size: 12, color: c.lagoon),
-                  ),
-                  const SizedBox(width: Space.sm),
-                  Expanded(child: Text(item, style: context.text.bodyMedium!.copyWith(height: 1.45))),
-                ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth >= 560 ? 2 : 1;
+        final width = (constraints.maxWidth - Space.lg * (columns - 1)) / columns;
+        return Wrap(
+          spacing: Space.lg,
+          runSpacing: Space.sm,
+          children: [
+            for (final item in trip.included)
+              SizedBox(
+                width: width,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 2),
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: c.lagoon.withValues(alpha: 0.16),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(AppIcons.check, size: 12, color: c.lagoon),
+                    ),
+                    const SizedBox(width: Space.sm),
+                    Expanded(child: Text(item, style: context.text.bodyMedium!.copyWith(height: 1.45))),
+                  ],
+                ),
               ),
-            ),
-        ],
-      );
-    });
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -196,24 +200,21 @@ class SignatureExtraCard extends ConsumerWidget {
     final c = context.colors;
     final extra = trip.signatureExtra;
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Radii.lg),
-        gradient: Brand.sunset,
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Radii.lg), gradient: Brand.sunset),
       padding: const EdgeInsets.all(1.2),
       child: Container(
         padding: const EdgeInsets.all(Space.lg),
-        decoration: BoxDecoration(
-          color: c.surface1,
-          borderRadius: BorderRadius.circular(Radii.lg - 1.2),
-        ),
+        decoration: BoxDecoration(color: c.surface1, borderRadius: BorderRadius.circular(Radii.lg - 1.2)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(gradient: Brand.sunset, borderRadius: BorderRadius.circular(Radii.sm)),
+              decoration: BoxDecoration(
+                gradient: Brand.sunset,
+                borderRadius: BorderRadius.circular(Radii.sm),
+              ),
               child: Icon(AppIcons.extra(extra.icon), color: Colors.white, size: 24),
             ),
             const SizedBox(width: Space.md),
@@ -225,7 +226,10 @@ class SignatureExtraCard extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Text(extra.name, style: context.text.headlineSmall),
                   const SizedBox(height: 6),
-                  Text(extra.description, style: context.text.bodyMedium!.copyWith(color: c.textMid, height: 1.45)),
+                  Text(
+                    extra.description,
+                    style: context.text.bodyMedium!.copyWith(color: c.textMid, height: 1.45),
+                  ),
                   const SizedBox(height: Space.sm),
                   Text(
                     '+${money(extra.price)} per traveller · add it when you book',
@@ -268,13 +272,20 @@ class BookBar extends ConsumerWidget {
               children: [
                 Text('From', style: context.text.labelSmall!.copyWith(color: soft)),
                 Text.rich(
-                  TextSpan(children: [
-                    TextSpan(
-                      text: money(trip.priceFrom),
-                      style: context.text.titleLarge!.copyWith(color: fg, fontWeight: FontWeight.w600).tabular,
-                    ),
-                    TextSpan(text: ' / person', style: context.text.bodySmall!.copyWith(color: soft)),
-                  ]),
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: money(trip.priceFrom),
+                        style: context.text.titleLarge!
+                            .copyWith(color: fg, fontWeight: FontWeight.w600)
+                            .tabular,
+                      ),
+                      TextSpan(
+                        text: ' / person',
+                        style: context.text.bodySmall!.copyWith(color: soft),
+                      ),
+                    ],
+                  ),
                   maxLines: 1,
                 ),
                 // Over the photo, the title block above already says how long.
