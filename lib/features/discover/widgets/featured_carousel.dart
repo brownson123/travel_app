@@ -13,7 +13,6 @@ import '../../../core/widgets/common.dart';
 import '../../../core/widgets/photo.dart';
 import '../../../data/models/trip.dart';
 import '../../trip/widgets/save_button.dart';
-import '../../trip/widgets/trip_card.dart';
 
 /// Full-bleed featured trips. Each slide drifts slowly (Ken Burns), slides
 /// parallax against each other as you swipe, and the whole block sinks and
@@ -60,6 +59,20 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> with TickerProvider
     _progress.dispose();
     _kenBurns.dispose();
     super.dispose();
+  }
+
+  /// Muted tickers keep counting time, so a trip page left open would
+  /// finish the slide underneath it. Pause while another page covers us.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!TickerMode.valuesOf(context).enabled) {
+      _progress.stop();
+      _kenBurns.stop();
+    } else if (_kenBurns.value > 0 && !_kenBurns.isAnimating) {
+      _kenBurns.forward();
+      _onScroll();
+    }
   }
 
   bool get _autoplay => mounted && !Motion.of(context).reduced && widget.trips.length > 1;
@@ -167,7 +180,6 @@ class _Slide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tag = tripHeroTag(trip.id, 'featured');
     final scale = context.displayScale;
     final width = MediaQuery.sizeOf(context).width;
 
@@ -190,11 +202,10 @@ class _Slide extends StatelessWidget {
                     alignment: trip.hero.focus,
                     child: photo,
                   ),
-                  child: Hero(
-                    tag: tag,
-                    flightShuttleBuilder: tripHeroShuttle,
-                    child: Photo(trip.hero, overscan: 1.12),
-                  ),
+                  // No Hero here: the slide is already the full-bleed photo the
+                  // trip page opens on, and a flight back would hide this
+                  // slide's text and land on a zoomed Ken Burns frame.
+                  child: Photo(trip.hero, overscan: 1.12),
                 ),
               ),
             ),
@@ -247,7 +258,7 @@ class _Slide extends StatelessWidget {
                           label: 'Explore trip',
                           expand: false,
                           trailing: PriceFrom(trip.priceFrom, color: context.scheme.onPrimary),
-                          onPressed: () => openTrip(context, trip.id, heroTag: tag),
+                          onPressed: () => openTrip(context, trip.id),
                         ),
                       ),
                       const SizedBox(width: Space.sm),

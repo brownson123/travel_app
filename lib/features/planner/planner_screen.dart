@@ -268,7 +268,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
               Text(
                 claude
                     ? 'Say it like you’d tell a friend. Claude reads all ${catalog.trips.length} trips and picks the ones that fit.'
-                    : 'Say it like you’d tell a friend. In demo mode, plans are worked out on this device.',
+                    : 'Say it like you’d tell a friend. We’ll match it to the best of our ${catalog.trips.length} trips, right on your phone.',
                 style: context.text.bodyLarge!.copyWith(color: c.textMid, height: 1.4),
               ).entrance(context, index: 1),
               const SizedBox(height: Space.lg),
@@ -421,7 +421,7 @@ class _EngineBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Tooltip(
-      message: claude ? 'Plans are written by Claude' : 'Plans are worked out on this device',
+      message: claude ? 'Plans are written by Claude' : 'Plans are made on your phone, so they work offline',
       child: Container(
         height: 28,
         padding: const EdgeInsets.symmetric(horizontal: 10),
