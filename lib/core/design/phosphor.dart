@@ -49,6 +49,7 @@ abstract final class PhosphorIconsRegular {
   static const export = IconData(0xeaf0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const eye = IconData(0xe220, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const eyeSlash = IconData(0xe224, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const facebookLogo = IconData(0xe226, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const fileText = IconData(0xe23a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const forkKnife = IconData(0xe262, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const gear = IconData(0xe270, fontFamily: 'PhosphorRegular', matchTextDirection: true);
@@ -78,6 +79,7 @@ abstract final class PhosphorIconsRegular {
   static const personSimpleHike = IconData(0xed54, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const qrCode = IconData(0xe3e6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const redditLogo = IconData(0xe59c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const ruler = IconData(0xe6b8, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const scissors = IconData(0xeae0, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const shareNetwork = IconData(0xe408, fontFamily: 'PhosphorRegular', matchTextDirection: true);

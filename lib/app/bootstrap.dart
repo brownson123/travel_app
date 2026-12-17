@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -64,10 +65,28 @@ Future<BackendMode> _connectFirebase() async {
   if (_forceDemo) return BackendMode.demo;
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    return BackendMode.firebase;
   } catch (e) {
     debugPrint('Elsewhere is running in demo mode: $e');
     return BackendMode.demo;
+  }
+  await _activateAppCheck();
+  return BackendMode.firebase;
+}
+
+/// Proves to Firebase that Gemini requests come from this app, so nobody else
+/// can use up its quota. Debug builds print a token to register in Firebase.
+Future<void> _activateAppCheck() async {
+  // shortcut: no Gemini on the web, add a reCAPTCHA key when the web app ships.
+  if (kIsWeb) return;
+  try {
+    await FirebaseAppCheck.instance.activate(
+      providerApple: kDebugMode
+          ? const AppleDebugProvider()
+          : const AppleAppAttestWithDeviceCheckFallbackProvider(),
+      providerAndroid: kDebugMode ? const AndroidDebugProvider() : const AndroidPlayIntegrityProvider(),
+    );
+  } catch (e) {
+    debugPrint('App Check: $e');
   }
 }
 

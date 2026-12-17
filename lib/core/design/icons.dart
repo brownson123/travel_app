@@ -81,6 +81,8 @@ abstract final class AppIcons {
   static const reset = PhosphorIconsRegular.arrowCounterClockwise;
   static const google = PhosphorIconsBold.googleLogo;
   static const apple = PhosphorIconsFill.appleLogo;
+  static const reddit = PhosphorIconsRegular.redditLogo;
+  static const facebook = PhosphorIconsRegular.facebookLogo;
   static const envelope = PhosphorIconsRegular.envelopeSimple;
   static const lock = PhosphorIconsRegular.lockSimple;
   static const eye = PhosphorIconsRegular.eye;

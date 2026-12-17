@@ -20,6 +20,7 @@ import '../../data/models/booking.dart';
 import '../../data/models/trip.dart';
 import '../../data/providers.dart';
 import '../trip/widgets/trip_card.dart';
+import 'widgets/ai_pick.dart';
 import 'widgets/collection_card.dart';
 import 'widgets/featured_carousel.dart';
 
@@ -68,6 +69,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
                 ),
               ),
               const SliverToBoxAdapter(child: _UpcomingBanner()),
+              const SliverToBoxAdapter(child: AiPick()),
               _section(
                 context,
                 SectionHeader(

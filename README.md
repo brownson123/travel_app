@@ -12,6 +12,7 @@ The app is connected to the `elsewhere-travel-app` Firebase project: accounts ru
 - Explore searches by place, country or mood, filters by kind of trip, and switches to a clustered map. On a tablet the list and the map sit side by side.
 - Each trip page has a parallax photo header, the highlights, the route day by day, a full-screen gallery, reviews, a map, live weather, and a chart of what every month is like there.
 - Booking goes through dates, travellers, a room tier and extras, and you hold a button to book. The confirmation prints a ticket with a QR code, which becomes your trip pass. You can add it to your calendar, share it, and get reminders a week before and the day before.
+- A trip suggested by Gemini on Discover, with a reason and links to what people say about the place on Reddit and Facebook. It needs Firebase, so demo mode and the web leave it out.
 - A trip planner, described below.
 - Saved trips, upcoming and past bookings, and a profile with theme, currency (USD, EUR, GBP, NGN, JPY, CAD, AUD), units, reminders and an in-app Reduce Motion switch.
 - Onboarding, then sign-in with email, Google or Apple, or carry on as a guest. A guest who signs up later keeps what they saved and booked.
@@ -76,6 +77,15 @@ These steps connect a project of your own. `elsewhere-travel-app` already has st
 4. For Apple sign-in, add the Sign in with Apple capability to the Runner target in Xcode.
 5. Deploy the security rules with `firebase deploy --only firestore`.
 6. Make yourself an admin by creating a document at `admins/{your uid}` in the Firestore console (it can be empty). Then open Profile in the app and use Publish catalog to copy the bundled trips and collections into Firestore. Until you do, the app uses the copy it ships with.
+
+### Gemini suggestions
+
+Discover asks Gemini for a suggestion through Firebase AI Logic. It works on the free Spark plan, and Firebase holds the key, so there is none in the app. Turn on AI Logic in the Firebase console. The request holds the catalog, the month and the titles of the traveller's saved trips.
+
+App Check makes sure the requests come from this app:
+
+- Debug builds print a debug token in the device log. Register it under App Check in the Firebase console, once per simulator or test phone. Keep it out of the repository.
+- Release builds use App Attest (or DeviceCheck) on iOS and Play Integrity on Android. Set those up in App Check before you ship.
 
 ### The planner function
 
