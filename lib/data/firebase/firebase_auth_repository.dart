@@ -158,13 +158,25 @@ class FirebaseAuthRepository implements AuthRepository {
     await _auth.signOut();
   }
 
+  static const _signInAgain = AuthFailure('For your security, sign in again, then delete your account.');
+
+  /// Firebase refuses to delete an account signed in more than 5 minutes ago.
+  /// The spare minute covers deleting the user's data first.
+  @override
+  void checkCanDelete() {
+    final signedIn = _auth.currentUser?.metadata.lastSignInTime;
+    if (signedIn == null || DateTime.now().difference(signedIn) > const Duration(minutes: 4)) {
+      throw _signInAgain;
+    }
+  }
+
   @override
   Future<void> deleteAccount() async {
     try {
       await _auth.currentUser?.delete();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'requires-recent-login') {
-        throw const AuthFailure('For your security, sign in again, then delete your account.');
+        throw _signInAgain;
       }
       throw AuthFailure(_message(e));
     }

@@ -156,6 +156,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (!ok) return;
     Haptics.heavy();
     await _busy(() async {
+      ref.read(authRepositoryProvider).checkCanDelete();
       await _cancelReminders();
       await ref.read(userDataRepositoryProvider).deleteAll(user.uid);
       await ref.read(authRepositoryProvider).deleteAccount();

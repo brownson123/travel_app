@@ -28,6 +28,10 @@ abstract interface class AuthRepository {
   Future<void> updateName(String name);
   Future<void> sendPasswordReset(String email);
   Future<void> signOut();
+
+  /// Throws [AuthFailure] if [deleteAccount] would be refused. Call it before
+  /// deleting the user's data, which can't be put back.
+  void checkCanDelete();
   Future<void> deleteAccount();
 }
 
@@ -151,6 +155,9 @@ class DemoAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() => _set(null);
+
+  @override
+  void checkCanDelete() {}
 
   @override
   Future<void> deleteAccount() => _set(null);
