@@ -12,7 +12,12 @@
           "package_name": "com.brownson.elsewhere"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "838276894814-2m1lcq043c1b0ogudqumdchnbva0mf1c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAp-0KXigsVz9bkBEAqq0Apz1hqal4Q0xY"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "838276894814-2m1lcq043c1b0ogudqumdchnbva0mf1c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "838276894814-ucug17lhb89rsqrhfketkvuon0r91ntm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.brownson.elsewhere"
+              }
+            }
+          ]
         }
       }
     }

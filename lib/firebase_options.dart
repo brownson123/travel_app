@@ -62,13 +62,13 @@ class DefaultFirebaseOptions {
     projectId: 'elsewhere-travel-app',
     storageBucket: 'elsewhere-travel-app.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDaf7Qfdh06jZAtHYOMFMhsrDoTA-bqB7I',
     appId: '1:838276894814:ios:9cb20d444dfe06172724cf',
     messagingSenderId: '838276894814',
     projectId: 'elsewhere-travel-app',
     storageBucket: 'elsewhere-travel-app.firebasestorage.app',
+    iosClientId: '838276894814-ucug17lhb89rsqrhfketkvuon0r91ntm.apps.googleusercontent.com',
     iosBundleId: 'com.brownson.elsewhere',
   );
 }

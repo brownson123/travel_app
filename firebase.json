@@ -2,7 +2,14 @@
   "auth": {
     "providers": {
       "anonymous": true,
-      "emailPassword": true
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Elsewhere",
+        "supportEmail": "omotoyeabrownson@gmail.com",
+        "authorizedRedirectUris": [
+          "https://elsewhere-travel-app.firebaseapp.com/__/auth/handler"
+        ]
+      }
     }
   },
   "firestore": {
