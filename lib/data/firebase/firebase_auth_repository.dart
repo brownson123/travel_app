@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../models/user.dart';
@@ -87,6 +88,10 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<AppUser> signInWithGoogle() async {
+    // Without a client ID the iOS Google SDK crashes the app instead of throwing.
+    if (defaultTargetPlatform == TargetPlatform.iOS && _auth.app.options.iosClientId == null) {
+      throw const AuthFailure('Google sign-in isn\'t set up yet. Use email for now.');
+    }
     final google = GoogleSignIn.instance;
     if (!_googleReady) {
       await google.initialize();
