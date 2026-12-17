@@ -15,9 +15,12 @@ final promptParserProvider = Provider<PromptParser>((ref) => PromptParser(ref.wa
 
 final offlinePlannerProvider = Provider<OfflinePlanner>((ref) => OfflinePlanner(ref.watch(catalogProvider)));
 
-/// Claude, through the planTrip function, once Firebase is connected.
+/// Build with `--dart-define=CLAUDE_PLANNER=true` once planTrip is deployed.
+const _claudePlanner = bool.fromEnvironment('CLAUDE_PLANNER');
+
+/// Claude, through the planTrip function. Null plans on the device.
 final cloudPlannerProvider = Provider<CloudPlanner?>(
-  (ref) => ref.watch(backendModeProvider) == BackendMode.firebase
+  (ref) => _claudePlanner && ref.watch(backendModeProvider) == BackendMode.firebase
       ? CloudPlanner(ref.watch(catalogProvider))
       : null,
 );

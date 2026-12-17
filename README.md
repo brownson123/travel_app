@@ -93,6 +93,8 @@ firebase functions:secrets:set ANTHROPIC_API_KEY
 npm run deploy
 ```
 
+Then build the app with `--dart-define=CLAUDE_PLANNER=true`. Without it, plans are made on the device.
+
 `npm run serve` runs it in the emulators. `npm run logs` shows its logs, including how much of each prompt was read from the cache.
 
 ## Deep links
