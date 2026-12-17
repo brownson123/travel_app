@@ -2,9 +2,9 @@
 
 ![Discover, a trip page, a plan from the trip planner, the booking review and the trip pass](docs/images/hero.jpg)
 
-Elsewhere is a travel app I built in Flutter to find out how far one codebase can go on motion, layout and platform feel. You browse 24 trips, check the weather and the best months to go, book one, and keep a trip pass on your phone. You can also describe a trip in your own words ("two weeks of street food and beaches in March, under $4k for the two of us") and the planner picks the trips that fit and sketches the days.
+Elsewhere is a travel app I built in Flutter to find out how far one codebase can go on motion, layout and platform feel. You browse 24 trips, check the weather and the best months to go, book one, and keep a trip pass on your phone. You can also describe a trip in your own words ("two weeks of street food and beaches in March, under $4k for the two of us") and the planner picks the trips that fit and sketches the days. Or let Gemini suggest a trip and say why you'd like it.
 
-The app is connected to the `elsewhere-travel-app` Firebase project: accounts run on Firebase Auth, and saved trips, bookings and plans sync through Firestore. A Cloud Function that asks Claude to write the plans is included but not deployed yet, so plans are made on the device for now. Demo mode needs no backend and keeps everything on the device.
+The app is connected to the `elsewhere-travel-app` Firebase project: accounts run on Firebase Auth, and saved trips, bookings and plans sync through Firestore. A Cloud Function that asks Claude to write the plans is included but not deployed yet, so plans are made on the device for now. Gemini suggestions go through Firebase AI Logic on the free plan. Demo mode needs no backend and keeps everything on the device.
 
 ## What's in it
 
@@ -136,7 +136,7 @@ flutter analyze && flutter test
 cd functions && npm test
 ```
 
-The widget tests in `test/app_flow_test.dart` run the whole app in demo mode with its real fonts and Reduce Motion on. One follows a deep link through onboarding and sign-in; the other types a trip into the planner and checks that a plan is saved and shown. The rest cover the prompt parser, the on-device planner and link handling, and in `functions/` the input checks, the prompts and how replies are cleaned up.
+The widget tests in `test/app_flow_test.dart` run the whole app in demo mode with its real fonts and Reduce Motion on. One follows a deep link through onboarding and sign-in; the other types a trip into the planner and checks that a plan is saved and shown. The rest cover the prompt parser, the on-device planner, link handling and how Gemini's suggestions are checked, and in `functions/` the input checks, the prompts and how replies are cleaned up.
 
 ## Project layout
 
@@ -144,7 +144,7 @@ The widget tests in `test/app_flow_test.dart` run the whole app in demo mode wit
 lib/
   app/        startup, router, the tab bar and rail
   core/       design tokens, theme, motion, breakpoints, shared widgets
-  data/       models, demo and Firebase repositories, weather, reminders, planner
+  data/       models, demo and Firebase repositories, Gemini, weather, reminders, planner
   features/   one folder per area: discover, explore, trip, booking, planner...
 functions/    the planTrip Cloud Function (TypeScript)
 tool/         generators for the catalog, icons and brand assets
