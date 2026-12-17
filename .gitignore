@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Catalog builder cache
+tool/catalog/.cache.json
+tool/catalog/__pycache__/

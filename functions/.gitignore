@@ -1,0 +1,6 @@
+node_modules/
+lib/
+# Written by `npm run catalog` from assets/data/catalog.json.
+src/catalog.json
+*.local
+firebase-debug.log*

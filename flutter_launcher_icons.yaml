@@ -1,0 +1,19 @@
+# App icons for Android, iOS and the web: `dart run flutter_launcher_icons`.
+# The source images come from tool/brand/generate_brand_assets.py.
+flutter_launcher_icons:
+  image_path: assets/brand/app_icon.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#E2725B"
+  image_path_ios_dark_transparent: assets/brand/app_icon_ios_dark.png
+  image_path_ios_tinted_grayscale: assets/brand/app_icon_ios_tinted.png
+  adaptive_icon_background: assets/brand/app_icon_background.png
+  adaptive_icon_foreground: assets/brand/app_icon_foreground.png
+  adaptive_icon_monochrome: assets/brand/app_icon_foreground.png
+  min_sdk_android: 24
+  web:
+    generate: true
+    image_path: assets/brand/app_icon.png
+    background_color: "#07080B"
+    theme_color: "#07080B"

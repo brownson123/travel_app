@@ -1,204 +1,174 @@
-# Flutter Travel Booking App
+# Elsewhere
 
-*A premium, cross-platform mobile application built with Flutter*
+![Discover, a trip page, a plan from the trip planner, the booking review and the trip pass](docs/images/hero.jpg)
 
-**Flutter 3.x** | **Provider** | **Shared Preferences**
+Elsewhere is a travel app I built in Flutter to find out how far one codebase can go on motion, layout and platform feel. You browse 24 trips, check the weather and the best months to go, book one, and keep a trip pass on your phone. You can also describe a trip in your own words ("two weeks of street food and beaches in March, under $4k for the two of us") and the planner picks the trips that fit and sketches the days. Or let Gemini suggest a trip and say why you'd like it.
 
+The app is connected to the `elsewhere-travel-app` Firebase project: accounts run on Firebase Auth, and saved trips, bookings and plans sync through Firestore. A Cloud Function that asks Claude to write the plans is included but not deployed yet, so plans are made on the device for now. Gemini suggestions go through Firebase AI Logic on the free plan. Demo mode needs no backend and keeps everything on the device.
 
+## What's in it
 
----
+- Discover opens on a featured carousel, then "Trending now", the trips at their best this month, and collections like Golden Hour and City Lights.
+- Explore searches by place, country or mood, filters by kind of trip, and switches to a clustered map. On a tablet the list and the map sit side by side.
+- Each trip page has a parallax photo header, the highlights, the route day by day, a full-screen gallery, reviews, a map, live weather, and a chart of what every month is like there.
+- Booking goes through dates, travellers, a room tier and extras, and you hold a button to book. The confirmation prints a ticket with a QR code, which becomes your trip pass. You can add it to your calendar, share it, and get reminders a week before and the day before.
+- A trip suggested by Gemini on Discover, with a reason and links to what people say about the place on Reddit and Facebook. It needs Firebase, so demo mode and the web leave it out.
+- A trip planner, described below.
+- Saved trips, upcoming and past bookings, and a profile with theme, currency (USD, EUR, GBP, NGN, JPY, CAD, AUD), units, reminders and an in-app Reduce Motion switch.
+- Onboarding, then sign-in with email, Google or Apple, or carry on as a guest. A guest who signs up later keeps what they saved and booked.
 
-A premium, cross-platform mobile application built with Flutter that allows users to browse travel destinations, customize trip packages, and manage bookings. This project demonstrates complex UI/UX patterns, state management with **Provider**, and local data persistence.
+![Onboarding, sign-in and profile](docs/images/onboarding.jpg)
 
-## Features
+## The trip planner
 
-### Core Functionality
-* **Browse Destinations:** Horizontal scrolling list of curated trip packages with high-quality imagery.
-* **Smart Search:** Real-time filtering of trips by title or destination (e.g., "Japan", "Safari").
-* **Detailed Trip View:** Immersive parallax headers, trip descriptions, and pricing details.
-* **Favorites System:** "Heart" trips to save them to a Wishlist without booking.
+![Typing a request, the composing screen and the finished plan](docs/images/planner.jpg)
 
-### Advanced Booking Engine
-* **Customization:** Users can select:
-    * **Start Date:** Integrated calendar picker.
-    * **Guest Count:** Dynamic price calculation based on the number of people.
-    * **VIP Treatment:** Toggle specific upgrades (adds a surcharge).
-* **Dynamic Pricing:** Total price updates instantly as options are changed.
-* **Validation:** "Confirm" button remains disabled until Terms & Conditions are accepted and a date is picked.
+You type what you're after. While you type, the app picks out the month, length, budget, group size and interests it understood and lists them under the text, so you can see what it heard before you send it. The chips below the text override any of it.
 
-### Data Persistence
-* **Local Storage:** All bookings and favorites are saved permanently to the device using `shared_preferences`.
-* **Cross-Platform:** Works on iOS, Android, and Web (using LocalStorage).
-* **Robust Error Handling:** "Crash-proof" loading logic handles empty or corrupt data gracefully.
+With Firebase set up, the request goes to `planTrip`, a callable Cloud Function in `functions/`. It sends Claude a system prompt holding a digest of the whole catalog, which is cached between calls because it never changes, and it constrains the reply to a JSON schema in which trip ids can only be real catalog trips. The app checks the reply again and drops anything it doesn't recognise. Each signed-in user gets 20 plans a day.
 
-###  UI/UX Polish
-* **Hero Animations:** Seamless image transitions between the Home and Details screens.
-* **Swipe-to-Dismiss:** Intuitive gesture to cancel bookings in the "My Trips" list.
-* **Adaptive Feedback:** Snackbars and visual cues (Green/Red icons) confirm user actions.
+In demo mode, or when the function can't be reached or the day's plans are used up, the app plans on the device instead. That planner scores every trip against the request (interests, season, length, budget and any place you named) and builds the days from the trip's own itinerary. Each plan says which of the two wrote it.
 
----
+## One app, native on each platform
 
-##  Tech Stack
+![The same screen on iOS and Android](docs/images/ios-android.jpg)
 
-* **Framework:** [Flutter](https://flutter.dev/) (Dart)
-* **State Management:** [Provider](https://pub.dev/packages/provider) (MVVM Architecture)
-* **Persistence:** [Shared Preferences](https://pub.dev/packages/shared_preferences) & JSON Serialization
-* **Formatting:** [Intl](https://pub.dev/packages/intl) (Currency and Date formatting)
+The brand and layouts are shared. Controls, page transitions, haptics and scroll physics follow the platform: an iOS tab bar and edge swipe back on iPhone, Material navigation and predictive back on Android. On wider screens (tablets, unfolded foldables, desktop browsers) the tab bar becomes a side rail, and screens like the planner and trip pages split into two panes.
 
----
+![Trip page and explore map on iPad](docs/images/tablet.jpg)
 
-## Project Structure & Components
+A few details I cared about:
 
-The codebase is organized for scalability and readability.
+- Photos paint their average colour first, then a BlurHash, then fade in the real image from the CDN at the size the box needs. Widths snap to a few sizes, so a photo shown as a card and then as a header is only downloaded once.
+- Motion is saved for a few moments: a photo flying from its card into the trip page, the sun rising on the sign-in screen, the planner composing a plan. With Reduce Motion on, in the system settings or in the app, the decorative motion stops (entrances, drifting photos, the planner's slideshow) and the animations built on the motion tokens finish in a frame.
+- Android phones run at their full refresh rate, and iPhones with ProMotion at 120 Hz.
 
-### 1. Data Layer (`/lib`)
-* **`models.dart`**:
-    * **`Trip`**: Immutable class defining destination data (ID, title, price, image).
-    * **`Booking`**: Complex class that stores transaction details (User ID, selected date, guest count, VIP status, total price). Includes `fromJson` and `toJson` logic for storage.
-* **`storage_service.dart`**:
-    * Abstracts the file system/local storage logic.
-    * Handles writing/reading JSON strings to disk.
-    * Includes debug logs to track saving success/failure.
+## Run it
 
-### 2. State Management
-* **`booking_provider.dart`**:
-    * The "Brain" of the app.
-    * Holds the list of `_bookings` and `_favorites`.
-    * **`addBooking()`**: Calculates totals, adds to memory, triggers a save.
-    * **`loadBookings()`**: Asynchronously fetches data on app launch to prevent race conditions.
-    * **`toggleFavorite()`**: Manages the wishlist state.
+You need Flutter 3.44 or newer.
 
-### 3. UI Layer (`/lib`)
-* **`home_screen.dart`**:
-    * **StatefulWidget** to handle the Search Bar input.
-    * Displays the "Deals" list using `ListView.builder`.
-    * Implements `Hero` widgets for the transition to details.
-* **`details_screen.dart`**:
-    * Uses `SliverAppBar` for the collapsing header effect.
-    * Contains the **`BookingModal`** widget: A sophisticated bottom sheet handling the entire form logic (Date Picker, Switches, Checkboxes).
-* **`my_trips_screen.dart`**:
-    * Displays the user's itinerary.
-    * Uses `Dismissible` widgets to allow users to swipe-left to cancel a trip.
-    * Shows "VIP" badges and formatted dates.
-
----
-
-##  Screenshots
-
-<div align="center">
-
-| Home Screen | Details Screen | Booking Modal |
-|-------------|----------------|---------------|
-| ![Home Screen](docs/images/screenshot-home.png) | ![Details Screen](docs/images/screenshot-details.png) | ![Booking Modal ](docs/images/screenshot-booking.png) |
-| Browse destinations with search | View trip details & pricing | Select dates, guests & VIP options |
-
-| My Trips Screen | Empty State |
-|-----------------|-------------|
-| ![My Trips](docs/images/screenshot-my-trips.png) | ![Empty State](docs/images/screenshot-empty.png) |
-| View & manage bookings | Swipe to cancel trips |
-
-</div>
-
-## How to Run
-
-1.  **Prerequisites:** Ensure you have the Flutter SDK installed.
-2.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/brownson123/travel_app.git](https://github.com/brownson123/travel_app.git)
-    cd travel_app
-    ```
-3.  **Install Dependencies:**
-    ```bash
-    flutter pub get
-    ```
-4.  **Run the App:**
-    * **Mobile (Simulator/Device):**
-        ```bash
-        flutter run
-        ```
-    * **Web (Chrome):**
-        ```bash
-        flutter run -d chrome
-        ```
-
----
-
-## Key Code Snippets
-
-### The Booking Logic (Provider)
-We ensure data safety by waiting for the load to finish before allowing new writes.
-```dart
-Future<void> addBooking(...) async {
-  if (_isLoading) await loadBookings(); // Prevent race condition
-
-  _bookings.add(Booking(
-    tripDate: selectedDate,
-    isVip: isVip,
-    totalPrice: calculatedTotal,
-    // ... other fields
-  ));
-  
-  notifyListeners(); // Update UI instantly
-  await _saveBookings(); // Persist to disk
-}
+```bash
+flutter pub get
 ```
 
----
-
-## Dependencies
-
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `flutter` | ^3.0.0 | SDK |
-| `provider` | ^6.0.5 | State management |
-| `shared_preferences` | ^2.2.2 | Local data persistence |
-| `intl` | ^0.18.1 | Currency & date formatting |
-| `flutter_test` | sdk | Testing framework |
-
----
-
-## Future Enhancements
-
-- [ ] User authentication (Firebase/Auth0)
-- [ ] Cloud sync across devices
-- [ ] Push notifications for trip reminders
-- [ ] In-app payment processing (Stripe)
-- [ ] Travel agent chat support
-- [ ] Multi-language support (i18n)
-- [ ] Dark mode theme
-- [ ] Travel reviews & ratings system
-- [ ] Share trips with friends
-- [ ] Offline mode with cached destinations
-
----
-
-## Troubleshooting
-
-### App won't start
 ```bash
-# Clean and rebuild
-flutter clean
-flutter pub get
 flutter run
 ```
 
-### Shared Preferences not persisting (Web)
-- Web browsers require HTTPS for Shared Preferences to work properly
-- Use `flutter run -d chrome` with a secure context
+That runs on Firebase. For demo mode:
 
-### Hot reload not working
-- Ensure you're running `flutter run` (not `flutter build`)
-- Check that you're in the correct project directory
-- Try "Hot Restart" (r in terminal) instead of Hot Reload
-
-### Icons not showing
 ```bash
-flutter pub get
-flutter clean
+flutter run --dart-define=DEMO_MODE=true
 ```
 
----
+In demo mode, sign in with any email and a password of six or more characters. Google and Apple sign in to a sample profile, and guest mode works too.
 
-## Support
+Another build flag helps with screenshots and testing:
 
-If you encounter any issues or have questions, please contact me @omotoyebrownson@yahoo.com
+- `--dart-define=PLATFORM=ios` (or `android`) renders the other platform's look, for example iOS styling in a web build.
+
+## Connect Firebase
+
+These steps connect a project of your own. `elsewhere-travel-app` already has steps 1 to 3 done for iOS (except Apple sign-in), and step 5.
+
+1. Create a Firebase project. In Authentication, turn on Email/Password, Google, Apple and Anonymous (guests are anonymous users).
+2. Run `flutterfire configure`. It replaces the placeholder `lib/firebase_options.dart` and adds the platform config files. The app id is `com.brownson.elsewhere` on both platforms.
+3. For Google sign-in, add your Android signing SHA-1 and SHA-256 fingerprints in the Firebase console. On iOS, add the `REVERSED_CLIENT_ID` from `GoogleService-Info.plist` as a second URL scheme in `ios/Runner/Info.plist`, next to `elsewhere`.
+4. For Apple sign-in, add the Sign in with Apple capability to the Runner target in Xcode.
+5. Deploy the security rules with `firebase deploy --only firestore`.
+6. Make yourself an admin by creating a document at `admins/{your uid}` in the Firestore console (it can be empty). Then open Profile in the app and use Publish catalog to copy the bundled trips and collections into Firestore. Until you do, the app uses the copy it ships with.
+
+### Gemini suggestions
+
+Discover asks Gemini for a suggestion through Firebase AI Logic. It works on the free Spark plan, and Firebase holds the key, so there is none in the app. Turn on AI Logic in the Firebase console. The request holds the catalog, the month and the titles of the traveller's saved trips.
+
+App Check makes sure the requests come from this app:
+
+- Debug builds print a debug token in the device log. Register it under App Check in the Firebase console, once per simulator or test phone. Keep it out of the repository.
+- Release builds use App Attest (or DeviceCheck) on iOS and Play Integrity on Android. Set those up in App Check before you ship.
+
+### The planner function
+
+The function needs the Blaze plan, Node 22 and an Anthropic API key. The key lives in Secret Manager and never reaches the app.
+
+```bash
+cd functions && npm ci
+```
+
+```bash
+firebase functions:secrets:set ANTHROPIC_API_KEY
+```
+
+```bash
+npm run deploy
+```
+
+Then build the app with `--dart-define=CLAUDE_PLANNER=true`. Without it, plans are made on the device.
+
+`npm run serve` runs it in the emulators. `npm run logs` shows its logs, including how much of each prompt was read from the cache.
+
+## Deep links
+
+The app registers the `elsewhere://` scheme on Android and iOS:
+
+- `elsewhere://trip/tokyo-kyoto`
+- `elsewhere://collection/golden-hour`
+- `elsewhere://booking/<reference>`
+- `elsewhere://plan?prompt=Japan%20in%20May`
+
+A link opened before onboarding or sign-in waits until they're done, then opens. To try one:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d "elsewhere://trip/tokyo-kyoto"
+```
+
+```bash
+xcrun simctl openurl booted "elsewhere://trip/tokyo-kyoto"
+```
+
+## Tests
+
+```bash
+flutter analyze && flutter test
+```
+
+```bash
+cd functions && npm test
+```
+
+The widget tests in `test/app_flow_test.dart` run the whole app in demo mode with its real fonts and Reduce Motion on. One follows a deep link through onboarding and sign-in; the other types a trip into the planner and checks that a plan is saved and shown. The rest cover the prompt parser, the on-device planner, link handling and how Gemini's suggestions are checked, and in `functions/` the input checks, the prompts and how replies are cleaned up.
+
+## Project layout
+
+```
+lib/
+  app/        startup, router, the tab bar and rail
+  core/       design tokens, theme, motion, breakpoints, shared widgets
+  data/       models, demo and Firebase repositories, Gemini, weather, reminders, planner
+  features/   one folder per area: discover, explore, trip, booking, planner...
+functions/    the planTrip Cloud Function (TypeScript)
+tool/         generators for the catalog, icons and brand assets
+```
+
+Some files are generated. To rebuild them:
+
+- `assets/data/catalog.json`: run `python3 tool/catalog/build_catalog.py`. It reads `tool/catalog/source.py`, fetches photo sizes and BlurHashes from Unsplash and five years of daily weather per trip from the Open-Meteo archive, and caches what it fetched.
+- `lib/core/design/phosphor.dart`: run `python3 tool/icons/generate_icons.py` after using a new Phosphor icon.
+- App icons and launch screens: run `python3 tool/brand/generate_brand_assets.py`, then `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`. The splash tool rewrites `web/index.html` and `ios/Runner/Info.plist`, so check the diff.
+
+## Brand
+
+The mark is a low sun resting on the horizon, with its reflection breaking up on the water. The tagline is "Go elsewhere." Headlines are set in Instrument Serif and the interface in Geist, and the accent is a golden-hour gradient from amber to terracotta.
+
+![Elsewhere brand board](docs/images/brand-board.jpg)
+
+## Credits
+
+- Photos from [Unsplash](https://unsplash.com/), credited in the gallery and under Profile > Credits.
+- Weather forecasts and climate data from [Open-Meteo](https://open-meteo.com/).
+- Map imagery from [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Instrument Serif and Geist are under the SIL Open Font License, and Phosphor Icons under MIT. Their licences ship in `assets/fonts/licenses` and appear on the app's licences page.
+
+## Contact
+
+If you run into a problem or have a question, email me at omotoyebrownson@yahoo.com.

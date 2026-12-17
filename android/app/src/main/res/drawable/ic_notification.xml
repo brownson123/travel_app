@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Elsewhere mark for the status bar: a low sun on the horizon and its
+     reflection. Android paints small icons in one colour, so only the shape
+     counts. Same geometry as BrandMark (lib/core/widgets/brand.dart). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6.017,10.5A6,6 0,1 1,17.983 10.5Z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:pathData="M3.6,11.55L20.4,11.55M7.2,15.45L16.8,15.45M9.9,18.9L14.1,18.9" />
+</vector>

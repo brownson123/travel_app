@@ -1,0 +1,4426 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "beaches",
+   "label": "Beaches"
+  },
+  {
+   "id": "cities",
+   "label": "Cities"
+  },
+  {
+   "id": "culture",
+   "label": "Culture"
+  },
+  {
+   "id": "adventure",
+   "label": "Adventure"
+  },
+  {
+   "id": "wildlife",
+   "label": "Wildlife"
+  },
+  {
+   "id": "mountains",
+   "label": "Mountains"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "romance",
+   "label": "Romance"
+  },
+  {
+   "id": "nightlife",
+   "label": "Nightlife"
+  },
+  {
+   "id": "winter",
+   "label": "Winter"
+  }
+ ],
+ "roomTiers": [
+  {
+   "id": "classic",
+   "name": "Classic",
+   "description": "Well-located rooms we'd happily stay in ourselves.",
+   "multiplier": 1.0
+  },
+  {
+   "id": "signature",
+   "name": "Signature",
+   "description": "Bigger rooms with the better view, and a later checkout.",
+   "multiplier": 1.18
+  },
+  {
+   "id": "suite",
+   "name": "Suite",
+   "description": "Suites throughout, with a separate living area.",
+   "multiplier": 1.4
+  }
+ ],
+ "globalExtras": [
+  {
+   "id": "concierge",
+   "name": "Concierge",
+   "description": "Priority check-in, lounge access and a personal concierge on WhatsApp for the whole trip.",
+   "price": 200,
+   "icon": "crown"
+  },
+  {
+   "id": "insurance",
+   "name": "Travel insurance",
+   "description": "Cancellation, medical and baggage cover from booking until you're home.",
+   "price": 69,
+   "icon": "shield"
+  },
+  {
+   "id": "fast_track",
+   "name": "Airport fast track",
+   "description": "Skip the security and passport queues on the way out and back.",
+   "price": 45,
+   "icon": "lightning"
+  }
+ ],
+ "trips": [
+  {
+   "id": "tokyo-kyoto",
+   "airport": "HND",
+   "title": "Neon & Lanterns",
+   "place": "Tokyo & Kyoto",
+   "country": "Japan",
+   "countryCode": "JP",
+   "region": "Asia",
+   "lat": 35.0116,
+   "lng": 135.7681,
+   "timezone": "Asia/Tokyo",
+   "tagline": "From Shinjuku's glow to Gion's quiet lanes.",
+   "description": "Start in Tokyo, where the trains run to the second and the side streets of Shinjuku stay lit until dawn. Eat yakitori under the tracks in Omoide Yokocho, then watch the city switch on from a rooftop.\n\nThe bullet train gets you to Kyoto in just over two hours, and the pace drops. You'll walk the torii tunnels of Fushimi Inari before the crowds arrive, share tea with a host in Gion, and spend an evening on the Higashiyama slopes as the lanterns come on.",
+   "categories": [
+    "cities",
+    "culture",
+    "food",
+    "nightlife"
+   ],
+   "durationDays": 9,
+   "priceFrom": 2890,
+   "rating": 4.9,
+   "reviewCount": 1284,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": true,
+   "badge": "Trending",
+   "hero": {
+    "id": "1493976040374-85c8e12f0c0e",
+    "blurHash": "LHB:BSw[9Fo3.TxWM{R+6AW-xtS3",
+    "color": "#5a4947",
+    "h": 4912,
+    "w": 7360,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1528360983277-13d401cdc186",
+     "blurHash": "LH9=,j|3$mKO]n,Hw|NtAAK5X9r?",
+     "color": "#2f1e40",
+     "h": 4000,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1503899036084-c55cdd92da26",
+     "blurHash": "LMDd3C%3?Fo~4mkYt8o$Mcr;M{n#",
+     "color": "#556c79",
+     "h": 4492,
+     "w": 2995,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1478436127897-769e1b3f0f36",
+     "blurHash": "LVJz_V1J#QNb[VwcF{s.F{j[NGR*",
+     "color": "#9d3c2d",
+     "h": 2624,
+     "w": 3936,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1509023464722-18d996393ca8",
+     "blurHash": "LF9Qy}%LIARj~qxuM{WBxuozWBay",
+     "color": "#444846",
+     "h": 2002,
+     "w": 3000,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1554797589-7241bb691973",
+     "blurHash": "LGCY:fEg4:Sh^iNbIpW;0#xFtQjZ",
+     "color": "#58544d",
+     "h": 4329,
+     "w": 3247,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1545569341-9eb8b30979d9",
+     "blurHash": "LjE{b7=yjskC?wxGjsofEgRPn%oL",
+     "color": "#706b71",
+     "h": 3941,
+     "w": 5911,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1540959733332-eab4deabeeaf",
+     "blurHash": "LIEDPF$$vPM{^QrXn+xC3UjKo[r^",
+     "color": "#648190",
+     "h": 5039,
+     "w": 7767,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "An early walk through Fushimi Inari's 10,000 gates",
+    "Green Car seats on the Shinkansen to Kyoto",
+    "Tea ceremony with a host in Gion",
+    "Night food tour of Shinjuku's alleys"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–4",
+     "title": "Tokyo",
+     "body": "Land, ride the Yamanote line and get lost in Shibuya, Harajuku and Shinjuku. A local guide takes you through the izakaya alleys after dark."
+    },
+    {
+     "days": "Day 5",
+     "title": "Mount Fuji",
+     "body": "A day at Lake Kawaguchiko under the mountain, with a soak in a ryokan onsen if the sky is clear."
+    },
+    {
+     "days": "Days 6–8",
+     "title": "Kyoto",
+     "body": "Shinkansen west. Temples in the morning, Nishiki market at lunch, Gion's wooden teahouses at dusk."
+    },
+    {
+     "days": "Day 9",
+     "title": "Home",
+     "body": "Fly out of Osaka Kansai, an hour from Kyoto on the Haruka express."
+    }
+   ],
+   "included": [
+    "8 nights in boutique hotels",
+    "7-day Japan Rail Pass",
+    "Daily breakfast",
+    "Private guide in Tokyo and Kyoto",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "signatureExtra": {
+    "id": "sumo",
+    "name": "Sumo morning practice",
+    "description": "Watch wrestlers train at a stable in Ryōgoku, then share their chanko stew.",
+    "price": 140,
+    "icon": "sparkle"
+   },
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "from": "Toronto",
+     "rating": 5,
+     "date": "2026-10-04",
+     "text": "The Fushimi Inari walk at 6am was worth the alarm. We had the gates almost to ourselves until about 7:30."
+    },
+    {
+     "author": "Daniel K.",
+     "from": "Berlin",
+     "rating": 5,
+     "date": "2026-04-18",
+     "text": "Our Tokyo guide found us an eight-seat bar I'd never have walked into on my own. Best meal of the trip."
+    }
+   ],
+   "climate": {
+    "high": [
+     8.2,
+     9.1,
+     14.1,
+     19.5,
+     22.8,
+     27.0,
+     31.8,
+     32.6,
+     29.5,
+     22.6,
+     16.8,
+     10.7
+    ],
+    "low": [
+     -1.2,
+     -0.3,
+     3.4,
+     8.5,
+     12.6,
+     17.9,
+     23.2,
+     24.2,
+     21.3,
+     13.6,
+     7.0,
+     1.1
+    ],
+    "rain": [
+     47.1,
+     62.2,
+     129.5,
+     155.9,
+     223.1,
+     247.2,
+     230.6,
+     213.1,
+     161.9,
+     118.0,
+     85.9,
+     49.5
+    ]
+   }
+  },
+  {
+   "id": "bali",
+   "airport": "DPS",
+   "title": "Temples & Tides",
+   "place": "Ubud & Uluwatu",
+   "country": "Indonesia",
+   "countryCode": "ID",
+   "region": "Asia",
+   "lat": -8.5069,
+   "lng": 115.2625,
+   "timezone": "Asia/Makassar",
+   "tagline": "Rice terraces at dawn, clifftop sunsets by night.",
+   "description": "Spend the first half in Ubud, in a villa looking over the rice fields. Mornings are for the Tegallalang terraces and the lake temple at Ulun Danu Beratan. Afternoons are slow, with long lunches and a massage you won't want to end.\n\nThen head south to Uluwatu, where the cliffs drop straight into the Indian Ocean. Watch the Kecak fire dance at sunset, surf or learn to, and end the trip with grilled fish on the sand at Jimbaran.",
+   "categories": [
+    "beaches",
+    "culture",
+    "romance",
+    "adventure"
+   ],
+   "durationDays": 8,
+   "priceFrom": 1690,
+   "rating": 4.8,
+   "reviewCount": 2140,
+   "pace": "Easy",
+   "groupSize": 10,
+   "featured": false,
+   "badge": "Trending",
+   "hero": {
+    "id": "1537996194471-e657df975ab4",
+    "blurHash": "L,MZ{*WBxtof%ga}R*a#~Woeofoe",
+    "color": "#a69f91",
+    "h": 3951,
+    "w": 2977,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1518548419970-58e3b4079ab2",
+     "blurHash": "LSEyum~Bs,IoPDIVRjt70i9aRkxu",
+     "color": "#6f7a7f",
+     "h": 2304,
+     "w": 3456,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1540541338287-41700207dee6",
+     "blurHash": "LrEqR5%LaKX9pyNIt7s-yEs-axjZ",
+     "color": "#6597a2",
+     "h": 5304,
+     "w": 7952,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1502680390469-be75c86b636f",
+     "blurHash": "LfIP^;~DW=tR_NxHR*azWrNGRjaz",
+     "color": "#8ebfbf",
+     "h": 2828,
+     "w": 4242,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Sunrise at the Ulun Danu Beratan lake temple",
+    "Kecak fire dance on the Uluwatu cliffs",
+    "A private pool villa in Ubud",
+    "Seafood dinner on Jimbaran beach"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–4",
+     "title": "Ubud",
+     "body": "Rice terraces, a cooking class in a family compound, and the spring-water temple at Tirta Empul."
+    },
+    {
+     "days": "Day 5",
+     "title": "The highlands",
+     "body": "Drive north to Lake Bratan and Ulun Danu Beratan, stopping at a coffee farm on the way."
+    },
+    {
+     "days": "Days 6–8",
+     "title": "Uluwatu",
+     "body": "A clifftop hotel, beach clubs, surf lessons and the Kecak dance at sunset."
+    }
+   ],
+   "included": [
+    "7 nights (pool villa + clifftop hotel)",
+    "Daily breakfast",
+    "Private driver for 4 days",
+    "Balinese cooking class",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "signatureExtra": {
+    "id": "batur",
+    "name": "Mount Batur sunrise trek",
+    "description": "A 2am start and a two-hour climb to watch the sun come up over the caldera.",
+    "price": 85,
+    "icon": "mountains"
+   },
+   "reviews": [
+    {
+     "author": "Priya S.",
+     "from": "London",
+     "rating": 5,
+     "date": "2026-07-22",
+     "text": "The villa in Ubud looked exactly like the photos, which never happens. Wake up, coffee, rice fields."
+    },
+    {
+     "author": "Tom H.",
+     "from": "Melbourne",
+     "rating": 4,
+     "date": "2026-05-09",
+     "text": "Uluwatu beach clubs were busier than I expected, but the Kecak dance at sunset made up for it."
+    }
+   ],
+   "climate": {
+    "high": [
+     28.9,
+     29.1,
+     29.5,
+     29.2,
+     29.0,
+     28.4,
+     27.0,
+     27.4,
+     28.2,
+     29.4,
+     29.5,
+     29.3
+    ],
+    "low": [
+     22.5,
+     22.4,
+     22.4,
+     22.0,
+     22.2,
+     21.7,
+     21.0,
+     20.7,
+     21.1,
+     21.7,
+     22.2,
+     22.5
+    ],
+    "rain": [
+     347.6,
+     304.1,
+     245.6,
+     151.1,
+     135.9,
+     89.8,
+     135.1,
+     114.3,
+     129.7,
+     134.9,
+     286.0,
+     282.8
+    ]
+   }
+  },
+  {
+   "id": "maldives",
+   "airport": "MLE",
+   "title": "Overwater Silence",
+   "place": "Baa Atoll",
+   "country": "Maldives",
+   "countryCode": "MV",
+   "region": "Asia",
+   "lat": 5.2,
+   "lng": 73.0,
+   "timezone": "Indian/Maldives",
+   "tagline": "A seaplane, a villa on stilts, and nothing on the calendar.",
+   "description": "A 35-minute seaplane ride takes you from Malé to a resort in Baa Atoll, a UNESCO biosphere reserve. Your villa stands over the lagoon, with steps down into water warm enough to stay in all day.\n\nSnorkel the house reef with turtles and reef sharks, take a boat to Hanifaru Bay when the manta rays gather, and eat dinner on a sandbank with nobody else around.",
+   "categories": [
+    "beaches",
+    "romance"
+   ],
+   "durationDays": 7,
+   "priceFrom": 4250,
+   "rating": 4.95,
+   "reviewCount": 864,
+   "pace": "Easy",
+   "groupSize": 2,
+   "featured": true,
+   "badge": "Bestseller",
+   "hero": {
+    "id": "1514282401047-d79a71a590e8",
+    "blurHash": "LMBQ*LafXlTcmNTKWDn58%r?rrof",
+    "color": "#51c6c9",
+    "h": 2766,
+    "w": 2213,
+    "fx": 0.55,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1512100356356-de1b84283e18",
+     "blurHash": "LlK2hS8wOF%M%NpI%MR%yEtRRPRj",
+     "color": "#9fb19a",
+     "h": 3066,
+     "w": 2507,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1507525428034-b723cf961d3e",
+     "blurHash": "LYM7cI}rn$M|PBn%Rjj?ogNcoKs:",
+     "color": "#bbb9b4",
+     "h": 3072,
+     "w": 4621,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1544551763-46a013bb70d5",
+     "blurHash": "LM8Y9q:|x]tSyZn1ozx[XUVsofo#",
+     "color": "#2f4f4b",
+     "h": 3648,
+     "w": 5472,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1553603227-2358aabe821e",
+     "blurHash": "L8ED#Z_4bx%NEKRktRt70MozVrog",
+     "color": "#7895a9",
+     "h": 2263,
+     "w": 4023,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Seaplane transfer over the atolls",
+    "An overwater villa with a private deck",
+    "Snorkelling with manta rays at Hanifaru Bay",
+    "A private sandbank dinner"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Arrival",
+     "body": "Land in Malé and board the seaplane. You'll be in the lagoon by lunch."
+    },
+    {
+     "days": "Days 2–6",
+     "title": "Baa Atoll",
+     "body": "Reef snorkelling, a sunset dolphin cruise, spa time, and as much doing nothing as you like."
+    },
+    {
+     "days": "Day 7",
+     "title": "Home",
+     "body": "Seaplane back to Malé for your flight."
+    }
+   ],
+   "included": [
+    "6 nights in an overwater villa",
+    "Breakfast and dinner daily",
+    "Return seaplane transfers",
+    "Sunset dolphin cruise",
+    "Snorkel gear"
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ],
+   "signatureExtra": {
+    "id": "dive",
+    "name": "Two-tank dive",
+    "description": "Two guided dives on the outer reef with a PADI instructor. Beginners welcome.",
+    "price": 190,
+    "icon": "waves"
+   },
+   "reviews": [
+    {
+     "author": "Amara O.",
+     "from": "Lagos",
+     "rating": 5,
+     "date": "2026-02-14",
+     "text": "We saw a manta on our second snorkel. The sandbank dinner was the most romantic thing we've ever done."
+    },
+    {
+     "author": "Lukas W.",
+     "from": "Zurich",
+     "rating": 5,
+     "date": "2025-12-28",
+     "text": "Expensive, yes, but every detail was handled. We didn't sign a single bill until checkout."
+    }
+   ],
+   "climate": {
+    "high": [
+     28.0,
+     28.4,
+     28.8,
+     29.4,
+     29.4,
+     29.1,
+     28.9,
+     28.5,
+     28.4,
+     28.4,
+     28.3,
+     28.3
+    ],
+    "low": [
+     26.3,
+     26.9,
+     27.2,
+     27.3,
+     27.1,
+     27.4,
+     26.7,
+     26.6,
+     26.4,
+     26.4,
+     26.3,
+     26.3
+    ],
+    "rain": [
+     146.3,
+     12.9,
+     86.9,
+     108.2,
+     281.6,
+     102.2,
+     195.4,
+     185.9,
+     197.5,
+     288.6,
+     227.9,
+     196.7
+    ]
+   }
+  },
+  {
+   "id": "thailand",
+   "airport": "BKK",
+   "title": "Bangkok & the Andaman",
+   "place": "Bangkok & Krabi",
+   "country": "Thailand",
+   "countryCode": "TH",
+   "region": "Asia",
+   "lat": 13.7563,
+   "lng": 100.5018,
+   "timezone": "Asia/Bangkok",
+   "tagline": "Street food at midnight, limestone islands by noon.",
+   "description": "Bangkok is loud, hot and full of good food. Take a long-tail boat through the canals, see the reclining Buddha at Wat Pho, and eat your way down Yaowarat Road after dark.\n\nThen fly to Krabi, where limestone towers rise out of green water. Kayak into hidden lagoons, island-hop to Phi Phi, and spend the evenings at a pool that looks out over the karsts.",
+   "categories": [
+    "beaches",
+    "food",
+    "nightlife",
+    "culture"
+   ],
+   "durationDays": 10,
+   "priceFrom": 1480,
+   "rating": 4.7,
+   "reviewCount": 1932,
+   "pace": "Easy",
+   "groupSize": 14,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1508009603885-50cf7c579365",
+    "blurHash": "LNEnFp}8%LACR5V]IqJ.J6W;WCkC",
+    "color": "#693a2f",
+    "h": 3456,
+    "w": 4466,
+    "fx": 0.55,
+    "fy": 0.55
+   },
+   "gallery": [
+    {
+     "id": "1528181304800-259b08848526",
+     "blurHash": "L-JRghRlngM}yGWYoeS5R+bJkDoy",
+     "color": "#9e9f93",
+     "h": 3356,
+     "w": 5034,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1520250497591-112f2f40a3f4",
+     "blurHash": "LvFt1as:Z$kW^-ozkpn,*0s+nOfk",
+     "color": "#6f9389",
+     "h": 2304,
+     "w": 3456,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1506929562872-bb421503ef21",
+     "blurHash": "LZDnRk3Csor?8w,;SebvH@wJfjWB",
+     "color": "#5e8f8b",
+     "h": 3415,
+     "w": 2755,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Night food tour through Chinatown",
+    "Long-tail boat along Bangkok's canals",
+    "Island-hopping to Phi Phi and Hong Island",
+    "Sea kayaking through limestone lagoons"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–4",
+     "title": "Bangkok",
+     "body": "Temples, canals and markets by day; rooftop bars and Chinatown street food at night."
+    },
+    {
+     "days": "Day 5",
+     "title": "Ayutthaya",
+     "body": "A day cycling among the ruins of the old royal capital."
+    },
+    {
+     "days": "Days 6–10",
+     "title": "Krabi",
+     "body": "Fly south for beaches, island tours and a much slower pace."
+    }
+   ],
+   "included": [
+    "9 nights in 4-star hotels",
+    "Domestic flight to Krabi",
+    "Daily breakfast",
+    "Phi Phi island boat tour",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "signatureExtra": {
+    "id": "thai_cooking",
+    "name": "Farm cooking school",
+    "description": "Pick herbs and vegetables, then cook four dishes with a Thai chef.",
+    "price": 65,
+    "icon": "cooking"
+   },
+   "reviews": [
+    {
+     "author": "Chloé M.",
+     "from": "Lyon",
+     "rating": 5,
+     "date": "2026-01-30",
+     "text": "The Chinatown food tour alone was worth it. I still think about the crab omelette."
+    },
+    {
+     "author": "Ben A.",
+     "from": "Austin",
+     "rating": 4,
+     "date": "2026-03-11",
+     "text": "Krabi was paradise. Bangkok in March was very hot, so go earlier if you can."
+    }
+   ],
+   "climate": {
+    "high": [
+     31.9,
+     32.7,
+     33.6,
+     34.3,
+     33.2,
+     32.9,
+     31.5,
+     31.9,
+     30.9,
+     31.1,
+     31.2,
+     31.6
+    ],
+    "low": [
+     21.7,
+     23.6,
+     25.8,
+     26.7,
+     26.3,
+     26.0,
+     25.6,
+     25.3,
+     25.0,
+     24.3,
+     23.6,
+     22.5
+    ],
+    "rain": [
+     12.3,
+     53.6,
+     58.7,
+     87.5,
+     198.9,
+     163.0,
+     255.5,
+     221.5,
+     338.5,
+     232.6,
+     108.3,
+     14.4
+    ]
+   }
+  },
+  {
+   "id": "vietnam",
+   "airport": "HAN",
+   "title": "Ha Long & the Golden Bridge",
+   "place": "Hanoi, Ha Long & Da Nang",
+   "country": "Vietnam",
+   "countryCode": "VN",
+   "region": "Asia",
+   "lat": 20.9101,
+   "lng": 107.1839,
+   "timezone": "Asia/Ho_Chi_Minh",
+   "tagline": "A night on the bay, then lanterns in Hoi An.",
+   "description": "Begin in Hanoi's Old Quarter with egg coffee and a scooter-dodging walk around Hoan Kiem Lake. From there it's a short drive to Ha Long Bay, where you'll sleep on a junk boat among 1,600 limestone islands.\n\nFly south to Da Nang and ride the cable car up to the Golden Bridge, held up by two giant stone hands. Finish in Hoi An, with its yellow walls, tailor shops and a river full of floating lanterns.",
+   "categories": [
+    "culture",
+    "food",
+    "adventure"
+   ],
+   "durationDays": 10,
+   "priceFrom": 1590,
+   "rating": 4.8,
+   "reviewCount": 1106,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": "New",
+   "hero": {
+    "id": "1528127269322-539801943592",
+    "blurHash": "LjHfP4t7Mxoz~qt7kWe..8WBWBof",
+    "color": "#829697",
+    "h": 4000,
+    "w": 6000,
+    "fx": 0.5,
+    "fy": 0.6
+   },
+   "gallery": [
+    {
+     "id": "1559592413-7cec4d0cae2b",
+     "blurHash": "LeHy5kMxkDM{_Nx]ayWAyDV@oft7",
+     "color": "#8c908d",
+     "h": 3649,
+     "w": 5838,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "An overnight cruise on Ha Long Bay",
+    "The Golden Bridge in the Ba Na Hills",
+    "Lantern-lit evenings in Hoi An",
+    "Street food in Hanoi's Old Quarter"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Hanoi",
+     "body": "Old Quarter walks, a water puppet show and the best pho of your life."
+    },
+    {
+     "days": "Days 4–5",
+     "title": "Ha Long Bay",
+     "body": "A night aboard a traditional junk, with kayaking through sea caves."
+    },
+    {
+     "days": "Days 6–7",
+     "title": "Da Nang",
+     "body": "The Ba Na Hills, the Golden Bridge and the Marble Mountains."
+    },
+    {
+     "days": "Days 8–10",
+     "title": "Hoi An",
+     "body": "Tailors, a cooking class, bikes through the rice paddies and lanterns on the river."
+    }
+   ],
+   "included": [
+    "9 nights incl. 1 on a Ha Long junk",
+    "Flight Hanoi to Da Nang",
+    "Daily breakfast",
+    "Ba Na Hills cable car",
+    "A private guide in each city"
+   ],
+   "bestMonths": [
+    2,
+    3,
+    4,
+    10,
+    11
+   ],
+   "signatureExtra": {
+    "id": "tailor",
+    "name": "Made-to-measure in Hoi An",
+    "description": "A suit or dress cut for you in 24 hours by one of Hoi An's tailors.",
+    "price": 180,
+    "icon": "scissors"
+   },
+   "reviews": [
+    {
+     "author": "Grace L.",
+     "from": "Singapore",
+     "rating": 5,
+     "date": "2026-11-02",
+     "text": "Sleeping on the junk in Ha Long was magical, and the kayaking into the caves at dawn was the highlight."
+    },
+    {
+     "author": "Marco P.",
+     "from": "Milan",
+     "rating": 5,
+     "date": "2026-03-20",
+     "text": "Hoi An at night is something else. My suit fits better than anything I own."
+    }
+   ],
+   "climate": {
+    "high": [
+     19.8,
+     20.3,
+     23.3,
+     26.5,
+     28.8,
+     30.9,
+     30.9,
+     30.6,
+     30.1,
+     28.1,
+     25.8,
+     21.7
+    ],
+    "low": [
+     14.3,
+     15.5,
+     18.6,
+     22.0,
+     24.8,
+     27.0,
+     26.9,
+     26.4,
+     25.5,
+     22.7,
+     19.9,
+     15.9
+    ],
+    "rain": [
+     37.0,
+     53.6,
+     37.6,
+     83.6,
+     179.6,
+     296.9,
+     308.0,
+     382.3,
+     387.6,
+     143.5,
+     34.7,
+     11.2
+    ]
+   }
+  },
+  {
+   "id": "nepal",
+   "airport": "KTM",
+   "title": "Everest Base Camp",
+   "place": "Khumbu Valley",
+   "country": "Nepal",
+   "countryCode": "NP",
+   "region": "Asia",
+   "lat": 27.8069,
+   "lng": 86.714,
+   "timezone": "Asia/Kathmandu",
+   "tagline": "Fourteen days on foot to the foot of the world.",
+   "description": "Fly into Lukla, on one of the shortest runways anywhere, and walk up the Khumbu Valley with Sherpa guides. Suspension bridges, prayer wheels and yak trains are part of the daily scenery.\n\nThe climb is gradual, with rest days in Namche Bazaar and Dingboche to help you adjust to the altitude. On day nine you reach Base Camp, and the next morning you climb Kala Patthar to watch the sun come up over Everest.",
+   "categories": [
+    "adventure",
+    "mountains"
+   ],
+   "durationDays": 14,
+   "priceFrom": 2390,
+   "rating": 4.9,
+   "reviewCount": 642,
+   "pace": "Challenging",
+   "groupSize": 10,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1544735716-392fe2489ffa",
+    "blurHash": "LxFPvwV?WBWBt:RkjZayNzbdj]bI",
+    "color": "#7e8983",
+    "h": 2163,
+    "w": 3245,
+    "fx": 0.68,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1454496522488-7a8e488e8606",
+     "blurHash": "LyKLOFxYoIWX_Ns:WDj]M_WBayWB",
+     "color": "#a6b3ca",
+     "h": 2448,
+     "w": 3696,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1549880338-65ddcdfd017b",
+     "blurHash": "LkF$t@xGShju?wo0Wqa}5SR*n%WX",
+     "color": "#728391",
+     "h": 4000,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Sunrise over Everest from Kala Patthar (5,545 m)",
+    "Tengboche monastery during morning prayers",
+    "Rest days in Namche Bazaar",
+    "Experienced Sherpa guides and porters"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–2",
+     "title": "Kathmandu",
+     "body": "Gear check, a briefing and a walk around the Boudhanath stupa."
+    },
+    {
+     "days": "Days 3–8",
+     "title": "The Khumbu",
+     "body": "Fly to Lukla and trek up through Phakding, Namche, Tengboche and Dingboche."
+    },
+    {
+     "days": "Days 9–10",
+     "title": "Base Camp",
+     "body": "Reach Everest Base Camp, then climb Kala Patthar for sunrise."
+    },
+    {
+     "days": "Days 11–14",
+     "title": "The descent",
+     "body": "Walk back down to Lukla and fly to Kathmandu for a hot shower and a celebration dinner."
+    }
+   ],
+   "included": [
+    "Teahouse lodges on the trek",
+    "2 nights in Kathmandu",
+    "Lukla flights",
+    "Sherpa guide and porters",
+    "Trekking permits"
+   ],
+   "bestMonths": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "signatureExtra": {
+    "id": "heli",
+    "name": "Helicopter return",
+    "description": "Skip the four-day walk down and fly from Gorak Shep to Kathmandu.",
+    "price": 1150,
+    "icon": "helicopter"
+   },
+   "reviews": [
+    {
+     "author": "Sofia N.",
+     "from": "Oslo",
+     "rating": 5,
+     "date": "2026-10-28",
+     "text": "Hardest thing I've done. Our guide Pemba checked our oxygen every evening and never rushed us."
+    },
+    {
+     "author": "James O.",
+     "from": "Dublin",
+     "rating": 5,
+     "date": "2026-04-15",
+     "text": "Kala Patthar at sunrise, with Everest turning orange. I cried a bit, not ashamed."
+    }
+   ],
+   "climate": {
+    "high": [
+     0.2,
+     -0.1,
+     2.7,
+     5.2,
+     7.8,
+     12.1,
+     13.6,
+     13.3,
+     12.3,
+     8.1,
+     4.5,
+     2.8
+    ],
+    "low": [
+     -6.7,
+     -7.1,
+     -4.5,
+     -1.6,
+     1.0,
+     5.8,
+     9.0,
+     8.9,
+     6.5,
+     -0.8,
+     -4.5,
+     -6.6
+    ],
+    "rain": [
+     305.3,
+     405.2,
+     311.4,
+     239.2,
+     363.6,
+     457.2,
+     480.1,
+     446.9,
+     290.8,
+     285.5,
+     288.7,
+     225.8
+    ]
+   }
+  },
+  {
+   "id": "paris",
+   "airport": "CDG",
+   "title": "Paris After Dark",
+   "place": "Paris",
+   "country": "France",
+   "countryCode": "FR",
+   "region": "Europe",
+   "lat": 48.8566,
+   "lng": 2.3522,
+   "timezone": "Europe/Paris",
+   "tagline": "Long dinners, late walks, the tower sparkling on the hour.",
+   "description": "Stay in a small hotel in the Marais and spend your days the way Parisians do: coffee at a zinc bar, a museum before the queues build, then a long lunch. The Louvre and the Musée d'Orsay come with a guide who knows which rooms to skip.\n\nThe evenings are the point of this trip. Take a dinner cruise on the Seine, cross the Pont Alexandre III as the lamps come on, and watch the Eiffel Tower sparkle for five minutes at the top of every hour.",
+   "categories": [
+    "cities",
+    "romance",
+    "food",
+    "culture"
+   ],
+   "durationDays": 5,
+   "priceFrom": 1890,
+   "rating": 4.8,
+   "reviewCount": 3021,
+   "pace": "Easy",
+   "groupSize": 12,
+   "featured": false,
+   "badge": "Trending",
+   "hero": {
+    "id": "1502602898657-3e91760cbb34",
+    "blurHash": "LjHeCER-I;IpNfIot6xZ0ft7xFj@",
+    "color": "#8c8291",
+    "h": 3530,
+    "w": 5309,
+    "fx": 0.62,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1499856871958-5b9627545d1a",
+     "blurHash": "LcFOi?Ins-WB?KR%jYj]XAays:ay",
+     "color": "#776577",
+     "h": 3905,
+     "w": 5520,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1520939817895-060bdaf4fe1b",
+     "blurHash": "LYFPjQfPofs:?wR*ayoex^RjWAaz",
+     "color": "#7b848b",
+     "h": 2201,
+     "w": 3882,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1431274172761-fca41d930114",
+     "blurHash": "LWGT2EtRRjjE5eR-ofa{DNWAWBog",
+     "color": "#87a3c5",
+     "h": 3584,
+     "w": 5376,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Skip-the-line Louvre tour with an art historian",
+    "Dinner cruise on the Seine",
+    "A pastry walk through Saint-Germain",
+    "Day trip to Versailles"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "The Marais",
+     "body": "Check in, then an evening walk through the Marais and over to Île Saint-Louis."
+    },
+    {
+     "days": "Days 2–3",
+     "title": "Left Bank & Louvre",
+     "body": "Museums in the morning, cafés in the afternoon, the Seine at night."
+    },
+    {
+     "days": "Day 4",
+     "title": "Versailles",
+     "body": "The palace and gardens, with lunch in town."
+    },
+    {
+     "days": "Day 5",
+     "title": "Montmartre",
+     "body": "Sacré-Cœur and the painters' square before you head to the airport."
+    }
+   ],
+   "included": [
+    "4 nights in a boutique hotel",
+    "Daily breakfast",
+    "Louvre and Orsay guided tours",
+    "Seine dinner cruise",
+    "Versailles day trip"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "paris_cooking",
+    "name": "Cooking with a Parisian chef",
+    "description": "Shop at a market, then cook a three-course lunch in the chef's apartment.",
+    "price": 160,
+    "icon": "cooking"
+   },
+   "reviews": [
+    {
+     "author": "Hannah B.",
+     "from": "Chicago",
+     "rating": 5,
+     "date": "2026-09-19",
+     "text": "The Louvre guide got us to the Mona Lisa before it was mobbed, then showed us rooms that were completely empty."
+    },
+    {
+     "author": "Kenji T.",
+     "from": "Osaka",
+     "rating": 4,
+     "date": "2026-05-02",
+     "text": "Lovely hotel in the Marais. The Seine cruise food was fine, the views were better."
+    }
+   ],
+   "climate": {
+    "high": [
+     7.2,
+     10.0,
+     13.1,
+     15.6,
+     19.5,
+     24.4,
+     25.1,
+     25.3,
+     21.7,
+     17.7,
+     11.3,
+     8.7
+    ],
+    "low": [
+     1.5,
+     3.0,
+     4.0,
+     5.6,
+     9.7,
+     13.9,
+     15.1,
+     15.1,
+     12.5,
+     9.6,
+     5.4,
+     3.7
+    ],
+    "rain": [
+     84.2,
+     46.8,
+     62.7,
+     54.9,
+     72.4,
+     81.7,
+     85.9,
+     70.6,
+     82.0,
+     84.9,
+     66.3,
+     69.4
+    ]
+   }
+  },
+  {
+   "id": "santorini",
+   "airport": "JTR",
+   "title": "Caldera Light",
+   "place": "Oia, Santorini",
+   "country": "Greece",
+   "countryCode": "GR",
+   "region": "Europe",
+   "lat": 36.4618,
+   "lng": 25.3753,
+   "timezone": "Europe/Athens",
+   "tagline": "White walls, blue domes and the best sunset in the Aegean.",
+   "description": "Your hotel is carved into the cliff at Oia, with a plunge pool facing the caldera. Mornings are quiet here before the day-trippers arrive, so you'll have the lanes and the blue domes mostly to yourself.\n\nSail around the volcano on a catamaran, swim in the hot springs, and taste Assyrtiko at a winery where the vines grow coiled like baskets to keep off the wind. Every evening ends the same way, with the whole island turning to watch the sun go down.",
+   "categories": [
+    "beaches",
+    "romance",
+    "food"
+   ],
+   "durationDays": 6,
+   "priceFrom": 2190,
+   "rating": 4.9,
+   "reviewCount": 1876,
+   "pace": "Easy",
+   "groupSize": 8,
+   "featured": true,
+   "badge": null,
+   "hero": {
+    "id": "1570077188670-e3a8d69ac5ff",
+    "blurHash": "LPHCA,LNn4XUgQ%2xaR+5Fn$WooJ",
+    "color": "#8a92a0",
+    "h": 4000,
+    "w": 5773,
+    "fx": 0.45,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1530841377377-3ff06c0ca713",
+     "blurHash": "LkOD%+M{M{W=~p%Mt7t6%LM|Rjn~",
+     "color": "#c6cfda",
+     "h": 3320,
+     "w": 4980,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1533105079780-92b9be482077",
+     "blurHash": "L*L#hSRj$eof17xaofj[T1ayIqWB",
+     "color": "#a0c4de",
+     "h": 5445,
+     "w": 3630,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A cave suite with a private plunge pool",
+    "Sunset catamaran around the caldera",
+    "Wine tasting at a clifftop winery",
+    "Swimming at the volcanic hot springs"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Oia",
+     "body": "Arrive by ferry or plane and settle in before your first sunset."
+    },
+    {
+     "days": "Days 2–4",
+     "title": "The caldera",
+     "body": "A catamaran cruise, the clifftop hike from Fira to Oia, and a wine tour."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "The south",
+     "body": "Black-sand beaches, the Bronze Age town at Akrotiri, and a last dinner in Oia."
+    }
+   ],
+   "included": [
+    "5 nights in a cave suite",
+    "Daily breakfast",
+    "Sunset catamaran cruise",
+    "Winery tour and tasting",
+    "Port or airport transfers"
+   ],
+   "bestMonths": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "photoshoot",
+    "name": "Sunset photoshoot",
+    "description": "An hour with a local photographer in Oia's back lanes, 40 edited photos.",
+    "price": 220,
+    "icon": "camera"
+   },
+   "reviews": [
+    {
+     "author": "Elena G.",
+     "from": "Madrid",
+     "rating": 5,
+     "date": "2026-09-30",
+     "text": "The cave suite had the view you see on every postcard. We ate breakfast in the plunge pool, twice."
+    },
+    {
+     "author": "Noah F.",
+     "from": "Seattle",
+     "rating": 5,
+     "date": "2026-06-12",
+     "text": "The catamaran crew grilled lunch on board and found us a quiet bay to swim in. Perfect day."
+    }
+   ],
+   "climate": {
+    "high": [
+     15.1,
+     14.5,
+     15.8,
+     19.0,
+     22.5,
+     27.3,
+     29.7,
+     29.3,
+     26.7,
+     22.6,
+     19.8,
+     16.5
+    ],
+    "low": [
+     11.6,
+     10.7,
+     11.6,
+     14.1,
+     17.0,
+     21.4,
+     23.9,
+     24.1,
+     22.2,
+     18.6,
+     15.9,
+     13.0
+    ],
+    "rain": [
+     41.6,
+     34.7,
+     32.7,
+     12.7,
+     15.7,
+     5.5,
+     0.7,
+     3.0,
+     5.5,
+     10.2,
+     21.3,
+     60.1
+    ]
+   }
+  },
+  {
+   "id": "iceland",
+   "airport": "KEF",
+   "title": "Fire, Ice & Aurora",
+   "place": "South Coast & Reykjavík",
+   "country": "Iceland",
+   "countryCode": "IS",
+   "region": "Europe",
+   "lat": 63.4186,
+   "lng": -19.006,
+   "timezone": "Atlantic/Reykjavik",
+   "tagline": "Black beaches, glacier caves and a sky that moves.",
+   "description": "Drive the south coast of the Ring Road in a 4x4, stopping at Seljalandsfoss and Skógafoss, the black sand at Reynisfjara and the mossy canyon at Fjaðrárgljúfur. Nights are spent in small lodges far from town lights.\n\nThat's where the aurora comes in. Between September and March, a guide texts you when the forecast looks good, and you step outside to watch green light ripple over the mountains. Before flying home, soak it all off in a geothermal lagoon.",
+   "categories": [
+    "adventure",
+    "winter",
+    "mountains"
+   ],
+   "durationDays": 7,
+   "priceFrom": 2650,
+   "rating": 4.9,
+   "reviewCount": 1342,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": true,
+   "badge": "Northern lights",
+   "hero": {
+    "id": "1531366936337-7c912a4589a7",
+    "blurHash": "LK8X-CMwDztls?RhbtohDNo|xwVt",
+    "color": "#435374",
+    "h": 2000,
+    "w": 3000,
+    "fx": 0.45,
+    "fy": 0.4
+   },
+   "gallery": [
+    {
+     "id": "1504893524553-b855bce32c67",
+     "blurHash": "LPBgJCt6RiWB~qWBWXog?bkCaxay",
+     "color": "#48514d",
+     "h": 5810,
+     "w": 3873,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1531168556467-80aace0d0144",
+     "blurHash": "LvE:6yofRjof~qofWAof_3oeWCoL",
+     "color": "#555a4d",
+     "h": 6000,
+     "w": 4000,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1518780664697-55e3ad937233",
+     "blurHash": "L{L4jEj[ozof~qj[ofaytRj[Rjfk",
+     "color": "#9f978e",
+     "h": 6381,
+     "w": 5105,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Northern lights hunts with an aurora guide",
+    "An ice cave inside the Vatnajökull glacier",
+    "Black sand at Reynisfjara",
+    "A soak in a geothermal lagoon"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Golden Circle",
+     "body": "Pick up your 4x4 and drive Þingvellir, Geysir and Gullfoss."
+    },
+    {
+     "days": "Days 2–3",
+     "title": "South Coast",
+     "body": "Waterfalls, black beaches and the canyon at Fjaðrárgljúfur."
+    },
+    {
+     "days": "Days 4–5",
+     "title": "Glacier lagoon",
+     "body": "Icebergs at Jökulsárlón, Diamond Beach and a guided ice cave."
+    },
+    {
+     "days": "Days 6–7",
+     "title": "Back west",
+     "body": "A last aurora night, then the Sky Lagoon before your flight."
+    }
+   ],
+   "included": [
+    "6 nights in countryside lodges",
+    "4x4 rental with full insurance",
+    "Ice cave tour",
+    "Aurora wake-up service",
+    "Lagoon entry"
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11
+   ],
+   "signatureExtra": {
+    "id": "snowmobile",
+    "name": "Glacier snowmobile",
+    "description": "An hour on a snowmobile across Mýrdalsjökull with a glacier guide.",
+    "price": 240,
+    "icon": "snowflake"
+   },
+   "reviews": [
+    {
+     "author": "Olivia P.",
+     "from": "Brisbane",
+     "rating": 5,
+     "date": "2026-02-21",
+     "text": "The aurora text came at 11:40pm and we ran outside in pyjamas. Completely worth it."
+    },
+    {
+     "author": "Rafael D.",
+     "from": "São Paulo",
+     "rating": 5,
+     "date": "2026-10-16",
+     "text": "Driving the south coast felt like another planet. The ice cave was a deep, unreal blue."
+    }
+   ],
+   "climate": {
+    "high": [
+     3.2,
+     3.9,
+     4.5,
+     6.7,
+     9.0,
+     11.5,
+     13.8,
+     13.5,
+     11.1,
+     7.5,
+     5.5,
+     3.2
+    ],
+    "low": [
+     -1.4,
+     -0.6,
+     0.0,
+     2.3,
+     4.9,
+     7.4,
+     9.5,
+     9.4,
+     7.0,
+     3.7,
+     1.8,
+     -0.9
+    ],
+    "rain": [
+     281.4,
+     331.9,
+     290.1,
+     204.1,
+     264.1,
+     244.8,
+     206.4,
+     250.9,
+     349.4,
+     287.8,
+     286.0,
+     272.6
+    ]
+   }
+  },
+  {
+   "id": "dolomites",
+   "airport": "VCE",
+   "title": "Alpine Lakes",
+   "place": "South Tyrol",
+   "country": "Italy",
+   "countryCode": "IT",
+   "region": "Europe",
+   "lat": 46.6946,
+   "lng": 12.0854,
+   "timezone": "Europe/Rome",
+   "tagline": "Rowboats on green water, pink peaks at dusk.",
+   "description": "The Dolomites glow pink at sunset, a light the locals call enrosadira. You'll hike between mountain huts above Cortina and Val Gardena, with long lunches of speck, dumplings and apple strudel on the terrace.\n\nTake a rowboat out on Lago di Braies early, before the crowds. Drive the passes at Giau and Sella, and finish with a night at a spa hotel where the sauna faces the peaks.",
+   "categories": [
+    "mountains",
+    "adventure"
+   ],
+   "durationDays": 7,
+   "priceFrom": 2340,
+   "rating": 4.9,
+   "reviewCount": 958,
+   "pace": "Moderate",
+   "groupSize": 10,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1501785888041-af3ef285b470",
+    "blurHash": "LPED;aiaH=M{^Us*VqV@yYInnhs+",
+    "color": "#70938b",
+    "h": 3986,
+    "w": 5979,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1470770841072-f978cf4d019e",
+     "blurHash": "LYFr|v?bMxj]_4kDRitRtRM|WAae",
+     "color": "#757b78",
+     "h": 3009,
+     "w": 4513,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1508739773434-c26b3d09e071",
+     "blurHash": "LxFGa#s:ozbH.Tj[j@j[E1WBV@j@",
+     "color": "#738184",
+     "h": 3264,
+     "w": 4896,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1476514525535-07fb3b4ae5f1",
+     "blurHash": "LmGS4HWBE1Rj_4WARPRj-;WBoKRj",
+     "color": "#7a7870",
+     "h": 3264,
+     "w": 4896,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1539635278303-d4002c07eae3",
+     "blurHash": "LWI5JJXSIAWW_N%MMxozNexue.NG",
+     "color": "#91897e",
+     "h": 4000,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A sunrise row on Lago di Braies",
+    "Hut-to-hut hiking on the Alta Via 1",
+    "The cable car up to the Seceda ridge",
+    "A spa night facing the peaks"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–2",
+     "title": "Val Gardena",
+     "body": "Arrive via Venice or Innsbruck. Seceda and the Alpe di Siusi meadows."
+    },
+    {
+     "days": "Days 3–4",
+     "title": "Cortina",
+     "body": "Passo Giau at sunset and a hike around Tre Cime di Lavaredo."
+    },
+    {
+     "days": "Day 5",
+     "title": "Lago di Braies",
+     "body": "An early rowboat and a walk around the lake."
+    },
+    {
+     "days": "Days 6–7",
+     "title": "Spa & farewell",
+     "body": "A wellness hotel and a farewell dinner, then the transfer out."
+    }
+   ],
+   "included": [
+    "6 nights in mountain hotels",
+    "Breakfast and dinner daily",
+    "Cable car passes",
+    "Guided Tre Cime hike",
+    "Rental car"
+   ],
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "signatureExtra": {
+    "id": "via_ferrata",
+    "name": "Via ferrata climb",
+    "description": "A half-day climb on iron ladders and cables, roped to a mountain guide.",
+    "price": 175,
+    "icon": "mountains"
+   },
+   "reviews": [
+    {
+     "author": "Isabel C.",
+     "from": "Barcelona",
+     "rating": 5,
+     "date": "2026-08-06",
+     "text": "We had Braies almost to ourselves at 6:30. By 9 the car park was full. Go early!"
+    },
+    {
+     "author": "Felix R.",
+     "from": "Munich",
+     "rating": 5,
+     "date": "2026-07-14",
+     "text": "The huts were the best part. Strudel at 2,400 metres hits differently."
+    }
+   ],
+   "climate": {
+    "high": [
+     -0.2,
+     3.4,
+     5.6,
+     8.6,
+     13.6,
+     20.7,
+     21.4,
+     21.1,
+     16.6,
+     12.7,
+     5.0,
+     1.5
+    ],
+    "low": [
+     -11.0,
+     -7.3,
+     -5.3,
+     -2.7,
+     2.2,
+     7.8,
+     9.0,
+     8.8,
+     5.0,
+     2.0,
+     -5.0,
+     -8.7
+    ],
+    "rain": [
+     49.8,
+     48.4,
+     47.9,
+     86.7,
+     145.5,
+     105.0,
+     125.7,
+     107.1,
+     93.0,
+     79.8,
+     78.8,
+     47.9
+    ]
+   }
+  },
+  {
+   "id": "venice",
+   "airport": "VCE",
+   "title": "Venice by Water",
+   "place": "Venice",
+   "country": "Italy",
+   "countryCode": "IT",
+   "region": "Europe",
+   "lat": 45.4408,
+   "lng": 12.3155,
+   "timezone": "Europe/Rome",
+   "tagline": "A city without cars, best seen from the water.",
+   "description": "Stay in a palazzo on the Grand Canal and get around the way everyone here does, by boat. Water taxis, vaporetti and the odd gondola take you to St Mark's, the Rialto market and quieter corners of Cannaregio.\n\nSpend a day on the islands: glassblowers on Murano, painted houses on Burano. In the evening, find a bàcaro, order cicchetti and a spritz, and stand at the bar like the locals.",
+   "categories": [
+    "cities",
+    "romance",
+    "culture",
+    "food"
+   ],
+   "durationDays": 4,
+   "priceFrom": 1590,
+   "rating": 4.7,
+   "reviewCount": 1450,
+   "pace": "Easy",
+   "groupSize": 10,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1520175480921-4edfa2983e0f",
+    "blurHash": "LWFPQv}q#6xF%jxCskjFF4awocoJ",
+    "color": "#728382",
+    "h": 2592,
+    "w": 3872,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1523906834658-6e24ef2386f9",
+     "blurHash": "LeGclkF2R+WBysNFjYog9_fPt7ae",
+     "color": "#849da6",
+     "h": 5522,
+     "w": 3641,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1534113414509-0eec2bfb493f",
+     "blurHash": "L*JuJ:oJROtR~qayWXjsx^WVaeWB",
+     "color": "#989ba3",
+     "h": 5971,
+     "w": 3981,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A private gondola ride at dusk",
+    "After-hours visit to St Mark's Basilica",
+    "Murano and Burano by boat",
+    "A cicchetti crawl through Cannaregio"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Grand Canal",
+     "body": "A water taxi from the airport straight to your palazzo."
+    },
+    {
+     "days": "Day 2",
+     "title": "San Marco",
+     "body": "The basilica, the Doge's Palace and a gondola at sunset."
+    },
+    {
+     "days": "Day 3",
+     "title": "The islands",
+     "body": "Glass on Murano, lace on Burano and lunch on Torcello."
+    },
+    {
+     "days": "Day 4",
+     "title": "Rialto",
+     "body": "A market morning, then to the airport by boat."
+    }
+   ],
+   "included": [
+    "3 nights in a canal-view palazzo",
+    "Daily breakfast",
+    "Private gondola ride",
+    "Islands boat tour",
+    "Water taxi transfers"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "rowing",
+    "name": "Row like a gondolier",
+    "description": "A lesson in Venetian rowing, standing up, with a local rowing club.",
+    "price": 120,
+    "icon": "boat"
+   },
+   "reviews": [
+    {
+     "author": "Charlotte E.",
+     "from": "Bristol",
+     "rating": 5,
+     "date": "2026-10-10",
+     "text": "Waking up to boats going past the window. The after-hours basilica visit was unforgettable."
+    },
+    {
+     "author": "Diego V.",
+     "from": "Mexico City",
+     "rating": 4,
+     "date": "2026-04-27",
+     "text": "Venice is busy, but the cicchetti crawl took us to places with no tourists at all."
+    }
+   ],
+   "climate": {
+    "high": [
+     7.9,
+     10.1,
+     13.4,
+     16.1,
+     21.0,
+     26.8,
+     29.0,
+     29.0,
+     24.3,
+     19.4,
+     13.0,
+     9.0
+    ],
+    "low": [
+     1.0,
+     2.6,
+     5.1,
+     8.2,
+     13.6,
+     18.9,
+     20.6,
+     20.3,
+     16.4,
+     11.9,
+     5.7,
+     2.4
+    ],
+    "rain": [
+     72.9,
+     49.3,
+     77.0,
+     85.0,
+     149.4,
+     56.9,
+     84.2,
+     73.6,
+     116.0,
+     103.7,
+     84.7,
+     56.6
+    ]
+   }
+  },
+  {
+   "id": "rome-tuscany",
+   "airport": "FCO",
+   "title": "La Dolce Vita",
+   "place": "Rome & Tuscany",
+   "country": "Italy",
+   "countryCode": "IT",
+   "region": "Europe",
+   "lat": 41.9028,
+   "lng": 12.4964,
+   "timezone": "Europe/Rome",
+   "tagline": "Ancient Rome, then slow days among Tuscan vineyards.",
+   "description": "Three days in Rome cover the Colosseum (including the underground passages), the Vatican before opening hours, and plenty of carbonara. Evenings are for Trastevere, where the restaurants spill out onto the cobbles.\n\nThen drive north into Tuscany. Stay on a working farm near Montalcino, cook with the family, tour a Brunello cellar, and stop in Pisa on the way to your flight.",
+   "categories": [
+    "culture",
+    "food",
+    "cities",
+    "romance"
+   ],
+   "durationDays": 8,
+   "priceFrom": 2290,
+   "rating": 4.8,
+   "reviewCount": 2210,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1552832230-c0197dd311b5",
+    "blurHash": "L:BFFqVsbcbcpyWBaeflWYkWe-jF",
+    "color": "#5b8098",
+    "h": 4588,
+    "w": 6293,
+    "fx": 0.45,
+    "fy": 0.55
+   },
+   "gallery": [
+    {
+     "id": "1515542622106-78bda8ba0e5b",
+     "blurHash": "LrHyOFKRPDOuL4R7SjWCTLnNn$oI",
+     "color": "#8c998d",
+     "h": 3648,
+     "w": 5472,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1543429776-2782fc8e1acd",
+     "blurHash": "LWGb9k$%EL9^1NM|Ndt6R5oeWBr?",
+     "color": "#767970",
+     "h": 4000,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "The Colosseum underground and arena floor",
+    "The Vatican Museums before they open to the public",
+    "A Tuscan farmstay with a family cooking class",
+    "Brunello tasting in Montalcino"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Rome",
+     "body": "The Colosseum, the Forum, the Vatican and a food tour in Trastevere."
+    },
+    {
+     "days": "Days 4–7",
+     "title": "Tuscany",
+     "body": "A countryside farmstay, Siena, San Gimignano and the Val d'Orcia."
+    },
+    {
+     "days": "Day 8",
+     "title": "Pisa",
+     "body": "The leaning tower, then fly home from Pisa or Florence."
+    }
+   ],
+   "included": [
+    "7 nights (Rome hotel + Tuscan farmstay)",
+    "Daily breakfast",
+    "Skip-the-line Colosseum and Vatican",
+    "Family cooking class",
+    "Rental car in Tuscany"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "truffles",
+    "name": "Truffle hunt",
+    "description": "Follow a hunter and his dog through the woods, then eat what you find.",
+    "price": 140,
+    "icon": "leaf"
+   },
+   "reviews": [
+    {
+     "author": "Aisha K.",
+     "from": "Dubai",
+     "rating": 5,
+     "date": "2026-05-25",
+     "text": "Standing on the Colosseum arena floor was surreal. The farmstay nonna taught us pici by hand."
+    },
+    {
+     "author": "Peter J.",
+     "from": "Copenhagen",
+     "rating": 5,
+     "date": "2026-09-08",
+     "text": "We added the truffle hunt on a whim and it was the best morning of the trip."
+    }
+   ],
+   "climate": {
+    "high": [
+     12.9,
+     15.0,
+     16.7,
+     19.4,
+     23.9,
+     30.9,
+     34.0,
+     33.0,
+     28.0,
+     23.5,
+     17.6,
+     14.0
+    ],
+    "low": [
+     4.5,
+     5.0,
+     6.6,
+     8.6,
+     13.3,
+     18.6,
+     21.6,
+     21.3,
+     17.4,
+     13.6,
+     8.9,
+     5.7
+    ],
+    "rain": [
+     76.2,
+     66.8,
+     97.8,
+     63.9,
+     83.1,
+     37.6,
+     18.0,
+     45.3,
+     104.5,
+     79.5,
+     150.5,
+     104.3
+    ]
+   }
+  },
+  {
+   "id": "lisbon-porto",
+   "airport": "LIS",
+   "title": "The Atlantic Edge",
+   "place": "Lisbon & Porto",
+   "country": "Portugal",
+   "countryCode": "PT",
+   "region": "Europe",
+   "lat": 38.7223,
+   "lng": -9.1393,
+   "timezone": "Europe/Lisbon",
+   "tagline": "Yellow trams, custard tarts and port by the river.",
+   "description": "Lisbon is built on seven hills, and the old yellow trams still climb them. Ride the 28 through Alfama, eat pastéis de nata warm from the oven in Belém, and listen to fado in a room that seats twenty.\n\nTake the train north to Porto. Cross the Dom Luís I bridge to the port lodges in Gaia, then spend a day in the Douro Valley, where the vineyards step down to the river.",
+   "categories": [
+    "cities",
+    "food",
+    "culture"
+   ],
+   "durationDays": 7,
+   "priceFrom": 1490,
+   "rating": 4.8,
+   "reviewCount": 1688,
+   "pace": "Easy",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1585208798174-6cedd86e019a",
+    "blurHash": "LIJt;u%L^cR4yGIon0MwOaM}Z|jq",
+    "color": "#a3998a",
+    "h": 4000,
+    "w": 6016,
+    "fx": 0.4,
+    "fy": 0.6
+   },
+   "gallery": [
+    {
+     "id": "1555881400-74d7acaacd8b",
+     "blurHash": "LhEWqKF#s,S5pfS%s8W=5[bws8W=",
+     "color": "#6b8e9e",
+     "h": 3840,
+     "w": 5760,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A fado night in an Alfama tavern",
+    "Day trip to the palaces of Sintra",
+    "Port tasting in Vila Nova de Gaia",
+    "A Douro Valley river cruise"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Lisbon",
+     "body": "Alfama, Belém, Bairro Alto and a day in Sintra."
+    },
+    {
+     "days": "Day 4",
+     "title": "North by rail",
+     "body": "The train to Porto, with a stop in Coimbra."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "Porto",
+     "body": "Ribeira, the Livraria Lello bookshop and the port cellars."
+    },
+    {
+     "days": "Day 7",
+     "title": "Douro Valley",
+     "body": "Vineyards, a river cruise and lunch at a quinta, then home."
+    }
+   ],
+   "included": [
+    "6 nights in central hotels",
+    "Daily breakfast",
+    "First-class train Lisbon to Porto",
+    "Douro Valley day tour",
+    "Fado evening"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "surf",
+    "name": "Surf lesson in Cascais",
+    "description": "Two hours with an instructor on a beginner-friendly beach.",
+    "price": 70,
+    "icon": "waves"
+   },
+   "reviews": [
+    {
+     "author": "Laura M.",
+     "from": "Dublin",
+     "rating": 5,
+     "date": "2026-10-01",
+     "text": "The fado night gave me goosebumps. Porto's port lodges were great fun, go hungry."
+    },
+    {
+     "author": "Sam T.",
+     "from": "Vancouver",
+     "rating": 4,
+     "date": "2026-06-03",
+     "text": "Lisbon's hills are no joke, bring good shoes. Loved the Douro day."
+    }
+   ],
+   "climate": {
+    "high": [
+     15.2,
+     16.6,
+     17.6,
+     20.4,
+     23.4,
+     25.9,
+     29.0,
+     29.1,
+     25.8,
+     23.9,
+     18.5,
+     15.9
+    ],
+    "low": [
+     9.0,
+     9.8,
+     10.3,
+     12.3,
+     14.2,
+     16.5,
+     18.0,
+     18.4,
+     17.2,
+     16.3,
+     12.2,
+     10.4
+    ],
+    "rain": [
+     77.5,
+     76.6,
+     83.9,
+     59.2,
+     17.7,
+     21.7,
+     3.5,
+     0.5,
+     48.0,
+     90.7,
+     83.2,
+     109.8
+    ]
+   }
+  },
+  {
+   "id": "istanbul-cappadocia",
+   "airport": "IST",
+   "title": "Domes & Balloons",
+   "place": "Istanbul & Cappadocia",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "region": "Europe",
+   "lat": 38.6431,
+   "lng": 34.8289,
+   "timezone": "Europe/Istanbul",
+   "tagline": "Two continents, one city, and a sky full of balloons.",
+   "description": "Istanbul sits on two continents and feels like both. See the Hagia Sophia and the Blue Mosque in the morning, get lost in the Grand Bazaar in the afternoon, and take a ferry across the Bosphorus to Asia for dinner.\n\nThen fly to Cappadocia and sleep in a cave hotel carved into the rock. Before dawn, you'll drift over the fairy chimneys in a hot-air balloon, with a hundred others rising around you.",
+   "categories": [
+    "culture",
+    "adventure",
+    "food",
+    "romance"
+   ],
+   "durationDays": 7,
+   "priceFrom": 1790,
+   "rating": 4.9,
+   "reviewCount": 1522,
+   "pace": "Moderate",
+   "groupSize": 14,
+   "featured": true,
+   "badge": null,
+   "hero": {
+    "id": "1530789253388-582c481c54b0",
+    "blurHash": "LVFY}b=|juWB%#xas:of0eIpjaof",
+    "color": "#7c8578",
+    "h": 4000,
+    "w": 6000,
+    "fx": 0.44,
+    "fy": 0.45
+   },
+   "gallery": [
+    {
+     "id": "1541432901042-2d8bd64b4a9b",
+     "blurHash": "L,LXxeNIxYt6_NWoR*WCNLbGRkWC",
+     "color": "#a9b6ab",
+     "h": 3907,
+     "w": 5614,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1524231757912-21f4fe3a7200",
+     "blurHash": "LUHB*yxCt8a}yZxaofof9bX9aejZ",
+     "color": "#918a84",
+     "h": 1699,
+     "w": 2549,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A sunrise balloon flight over Göreme",
+    "A cave hotel with a balloon-watching terrace",
+    "A Bosphorus cruise between Europe and Asia",
+    "A hammam in a 16th-century bathhouse"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Istanbul",
+     "body": "Sultanahmet, the Grand Bazaar, Galata and a Bosphorus cruise."
+    },
+    {
+     "days": "Day 4",
+     "title": "To Cappadocia",
+     "body": "Fly to Kayseri and check into your cave hotel."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "Cappadocia",
+     "body": "The balloon flight, the underground city at Derinkuyu and a hike through the Rose Valley."
+    },
+    {
+     "days": "Day 7",
+     "title": "Home",
+     "body": "One last sunrise from the terrace, then fly out."
+    }
+   ],
+   "included": [
+    "6 nights incl. a cave hotel",
+    "Domestic flights",
+    "Hot-air balloon flight",
+    "Bosphorus cruise",
+    "Daily breakfast"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "pottery",
+    "name": "Pottery in Avanos",
+    "description": "Throw a pot on a kick wheel with a family that has worked the river clay for generations.",
+    "price": 55,
+    "icon": "sparkle"
+   },
+   "reviews": [
+    {
+     "author": "Zara H.",
+     "from": "Manchester",
+     "rating": 5,
+     "date": "2026-05-17",
+     "text": "Watching the balloons from the hotel terrace was as good as being in one. Then we went up the next day!"
+    },
+    {
+     "author": "Omar F.",
+     "from": "Cairo",
+     "rating": 5,
+     "date": "2026-09-23",
+     "text": "Istanbul's food was incredible. Our guide knew every spice seller in the bazaar by name."
+    }
+   ],
+   "climate": {
+    "high": [
+     7.1,
+     6.3,
+     11.4,
+     18.5,
+     22.1,
+     26.9,
+     30.8,
+     31.9,
+     26.0,
+     19.5,
+     14.7,
+     9.0
+    ],
+    "low": [
+     -3.7,
+     -4.6,
+     -1.2,
+     5.0,
+     8.3,
+     12.7,
+     15.4,
+     16.2,
+     11.3,
+     5.5,
+     1.6,
+     -1.4
+    ],
+    "rain": [
+     45.3,
+     28.8,
+     56.1,
+     48.8,
+     49.4,
+     31.8,
+     2.4,
+     6.6,
+     20.1,
+     16.5,
+     33.7,
+     38.3
+    ]
+   }
+  },
+  {
+   "id": "kenya",
+   "airport": "NBO",
+   "title": "Masai Mara Safari",
+   "place": "Masai Mara",
+   "country": "Kenya",
+   "countryCode": "KE",
+   "region": "Africa",
+   "lat": -1.4061,
+   "lng": 35.0128,
+   "timezone": "Africa/Nairobi",
+   "tagline": "The Great Migration, seen from a canvas tent.",
+   "description": "From July to October, more than a million wildebeest cross into the Masai Mara from the Serengeti, and the lions, cheetahs and crocodiles follow. You'll be there in a tented camp on the Mara River, with game drives at dawn and dusk.\n\nYour guides are Maasai, and they read the plains like a newspaper. Expect elephants, giraffes and rhinos at Lake Nakuru, a sundowner on a ridge every evening, and the option of a balloon ride over the herds.",
+   "categories": [
+    "wildlife",
+    "adventure"
+   ],
+   "durationDays": 7,
+   "priceFrom": 3490,
+   "rating": 4.95,
+   "reviewCount": 756,
+   "pace": "Easy",
+   "groupSize": 6,
+   "featured": true,
+   "badge": "Great Migration",
+   "hero": {
+    "id": "1516426122078-c23e76319801",
+    "blurHash": "L-H,*VS4Nbod}@WWR,oe-Ua#juj[",
+    "color": "#80625d",
+    "h": 3920,
+    "w": 5863,
+    "fx": 0.42,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1489493887464-892be6d1daae",
+     "blurHash": "L*N8Q9$~NcxF~8Woafj[XSX7$$oK",
+     "color": "#be7b23",
+     "h": 2561,
+     "w": 3827,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1535941339077-2dd1c7963098",
+     "blurHash": "LnM6x8%Lt7Ip?wt7t6WBtnR+bHxZ",
+     "color": "#b2977b",
+     "h": 3908,
+     "w": 5908,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1523805009345-7448845a9e53",
+     "blurHash": "L-P5DkR-s.xZ~BoLWVWWIps.WVWC",
+     "color": "#d09f7c",
+     "h": 2832,
+     "w": 4256,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1504173010664-32509aeebb62",
+     "blurHash": "L34VabEL00^QH?sotRS100$*^k9[",
+     "color": "#153030",
+     "h": 3372,
+     "w": 4807,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1547471080-7cc2caa01a7e",
+     "blurHash": "L?Jsg|$$RkjY~Bs.WBo0s;WCoLoe",
+     "color": "#946a4d",
+     "h": 3739,
+     "w": 5610,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1516026672322-bc52d61a55d5",
+     "blurHash": "LQHwu+s-9vt6~pWWoLt65pNI-Us:",
+     "color": "#937466",
+     "h": 3910,
+     "w": 5203,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1547970810-dc1eac37d174",
+     "blurHash": "LHGtpJRjEMxZP;n$f6j[.SEMoLW=",
+     "color": "#846246",
+     "h": 4088,
+     "w": 4480,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Twice-daily game drives with Maasai guides",
+    "A tented camp on the Mara River",
+    "Rhino tracking at Lake Nakuru",
+    "Sundowners on the Oloololo Escarpment"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Nairobi",
+     "body": "Arrive and visit the giraffe centre before dinner at the hotel."
+    },
+    {
+     "days": "Days 2–3",
+     "title": "Lake Nakuru",
+     "body": "Flamingos, rhinos and tree-climbing lions."
+    },
+    {
+     "days": "Days 4–6",
+     "title": "Masai Mara",
+     "body": "Fly into the Mara for game drives, a Maasai village visit and river crossings in season."
+    },
+    {
+     "days": "Day 7",
+     "title": "Home",
+     "body": "A bush breakfast, then a light aircraft back to Nairobi."
+    }
+   ],
+   "included": [
+    "6 nights in lodges and tented camps",
+    "All meals on safari",
+    "Game drives in a pop-top 4x4",
+    "Bush flights",
+    "Park fees"
+   ],
+   "bestMonths": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "balloon_safari",
+    "name": "Balloon safari",
+    "description": "Float over the Mara at sunrise, then land for a champagne breakfast in the grass.",
+    "price": 495,
+    "icon": "balloon"
+   },
+   "reviews": [
+    {
+     "author": "Lily W.",
+     "from": "Auckland",
+     "rating": 5,
+     "date": "2026-08-19",
+     "text": "We watched a river crossing from twenty metres away. Our guide Joseph knew exactly where to wait."
+    },
+    {
+     "author": "Arjun M.",
+     "from": "Mumbai",
+     "rating": 5,
+     "date": "2026-09-05",
+     "text": "The tents had proper beds and hot showers. Hearing lions at night from bed is something else."
+    }
+   ],
+   "climate": {
+    "high": [
+     27.7,
+     29.1,
+     29.2,
+     27.6,
+     27.3,
+     27.4,
+     27.3,
+     28.0,
+     29.0,
+     30.3,
+     28.9,
+     28.0
+    ],
+    "low": [
+     14.7,
+     15.3,
+     15.6,
+     15.5,
+     15.4,
+     14.7,
+     14.4,
+     14.6,
+     15.3,
+     16.0,
+     15.9,
+     15.3
+    ],
+    "rain": [
+     100.9,
+     49.3,
+     76.6,
+     113.1,
+     64.5,
+     20.2,
+     15.1,
+     42.0,
+     35.9,
+     30.0,
+     97.4,
+     100.0
+    ]
+   }
+  },
+  {
+   "id": "morocco",
+   "airport": "RAK",
+   "title": "Sahara & the Souks",
+   "place": "Marrakech & the Sahara",
+   "country": "Morocco",
+   "countryCode": "MA",
+   "region": "Africa",
+   "lat": 31.6295,
+   "lng": -7.9811,
+   "timezone": "Africa/Casablanca",
+   "tagline": "Spice markets, mountain passes and a night in the dunes.",
+   "description": "Marrakech is a lot, in a good way. Stay in a riad with a courtyard pool, then head into the medina: spice stalls, leather tanneries and the square at Jemaa el-Fnaa, which fills with food stalls after dark.\n\nCross the High Atlas by road, through Berber villages and the kasbah at Aït Benhaddou, to the edge of the Sahara. Ride a camel into the dunes at Erg Chebbi and sleep in a desert camp under more stars than you've ever seen.",
+   "categories": [
+    "culture",
+    "adventure",
+    "food"
+   ],
+   "durationDays": 8,
+   "priceFrom": 1690,
+   "rating": 4.8,
+   "reviewCount": 1194,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1489749798305-4fea3ae63d43",
+    "blurHash": "L+J@F7WoR*oL?wo0n%a}?HoLazoL",
+    "color": "#9c7b68",
+    "h": 2848,
+    "w": 4256,
+    "fx": 0.5,
+    "fy": 0.65
+   },
+   "gallery": [
+    {
+     "id": "1542401886-65d6c61db217",
+     "blurHash": "LjMicssmWVoL~poLayj[M{j[j@WV",
+     "color": "#c19478",
+     "h": 3890,
+     "w": 5835,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1597212618440-806262de4f6b",
+     "blurHash": "LrD^$Rf5RPkC*0ayV@fRM_j[jZax",
+     "color": "#738c9e",
+     "h": 3000,
+     "w": 4512,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1539020140153-e479b8c22e70",
+     "blurHash": "L9H1[4-;Dhxt:|aeWCoeV?WCtSWB",
+     "color": "#908071",
+     "h": 3134,
+     "w": 4703,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A night in a desert camp at Erg Chebbi",
+    "A camel ride into the dunes at sunset",
+    "Aït Benhaddou, the kasbah from Gladiator",
+    "A riad in the Marrakech medina"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Marrakech",
+     "body": "The medina, the Majorelle Garden and a cooking class on a riad roof."
+    },
+    {
+     "days": "Days 4–5",
+     "title": "High Atlas",
+     "body": "Over the Tizi n'Tichka pass to Aït Benhaddou and the Dadès Gorge."
+    },
+    {
+     "days": "Days 6–7",
+     "title": "The Sahara",
+     "body": "A camel ride and a night in the dunes, then sandboarding at sunrise."
+    },
+    {
+     "days": "Day 8",
+     "title": "Fes",
+     "body": "Drive to Fes for your flight home."
+    }
+   ],
+   "included": [
+    "7 nights incl. a desert camp",
+    "Private driver-guide",
+    "Daily breakfast and 4 dinners",
+    "Camel trek",
+    "Riad in Marrakech"
+   ],
+   "bestMonths": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "signatureExtra": {
+    "id": "hammam",
+    "name": "Hammam & argan massage",
+    "description": "A traditional scrub followed by an hour-long argan oil massage.",
+    "price": 80,
+    "icon": "drop"
+   },
+   "reviews": [
+    {
+     "author": "Nadia B.",
+     "from": "Paris",
+     "rating": 5,
+     "date": "2026-04-06",
+     "text": "The desert camp was luxurious, with real beds and dinner by the fire. Silence like I've never heard."
+    },
+    {
+     "author": "Chris L.",
+     "from": "Boston",
+     "rating": 4,
+     "date": "2026-11-12",
+     "text": "Long drives over the Atlas, but the views were stunning and our driver Youssef was great company."
+    }
+   ],
+   "climate": {
+    "high": [
+     21.1,
+     22.1,
+     23.3,
+     27.5,
+     31.2,
+     34.1,
+     39.8,
+     38.9,
+     33.2,
+     30.7,
+     25.6,
+     21.0
+    ],
+    "low": [
+     6.5,
+     8.0,
+     9.5,
+     12.7,
+     15.4,
+     18.6,
+     21.9,
+     22.0,
+     18.8,
+     16.1,
+     11.1,
+     7.8
+    ],
+    "rain": [
+     20.0,
+     46.9,
+     50.0,
+     29.8,
+     10.6,
+     1.3,
+     0.4,
+     0.1,
+     6.5,
+     18.3,
+     11.6,
+     51.7
+    ]
+   }
+  },
+  {
+   "id": "dubai",
+   "airport": "DXB",
+   "title": "Desert Skyline",
+   "place": "Dubai",
+   "country": "United Arab Emirates",
+   "countryCode": "AE",
+   "region": "Middle East",
+   "lat": 25.2048,
+   "lng": 55.2708,
+   "timezone": "Asia/Dubai",
+   "tagline": "The tallest tower by morning, the dunes by sunset.",
+   "description": "Dubai does big. Go up the Burj Khalifa to the 148th floor, eat in a restaurant inside an aquarium, and spend an afternoon at a beach club on the Palm.\n\nIt isn't all glass and steel. Take an abra across the creek to the old spice and gold souks, then head into the desert for a 4x4 run over the dunes, a falconry show and dinner at a Bedouin-style camp.",
+   "categories": [
+    "cities",
+    "nightlife",
+    "beaches",
+    "adventure"
+   ],
+   "durationDays": 5,
+   "priceFrom": 1790,
+   "rating": 4.6,
+   "reviewCount": 2480,
+   "pace": "Easy",
+   "groupSize": 14,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1512453979798-5ea266f8880c",
+    "blurHash": "LxJj*q-Vaxfi~W%1j?WoNds:ayWV",
+    "color": "#968279",
+    "h": 1600,
+    "w": 2400,
+    "fx": 0.32,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1518684079-3c830dcef090",
+     "blurHash": "LS98unoyRPWXT#ofWBoL%Njbt7bH",
+     "color": "#36667a",
+     "h": 4896,
+     "w": 3264,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "At the Top of the Burj Khalifa, level 148",
+    "A desert safari with dinner under the stars",
+    "An abra ride and the old souks",
+    "A beach club day on the Palm"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Downtown",
+     "body": "Check in and watch the fountain show below the Burj Khalifa."
+    },
+    {
+     "days": "Day 2",
+     "title": "Old Dubai",
+     "body": "Al Fahidi, the creek and the souks, then dinner on a rooftop."
+    },
+    {
+     "days": "Day 3",
+     "title": "The desert",
+     "body": "Dune driving, sandboarding, falconry and a camp dinner."
+    },
+    {
+     "days": "Days 4–5",
+     "title": "The Palm",
+     "body": "A beach club, the Atlantis aquarium and a last swim."
+    }
+   ],
+   "included": [
+    "4 nights in a 5-star hotel",
+    "Daily breakfast",
+    "Burj Khalifa tickets",
+    "Desert safari with dinner",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "signatureExtra": {
+    "id": "seaplane_dubai",
+    "name": "Seaplane over the Palm",
+    "description": "A 25-minute flight over the Palm, the Burj Al Arab and the coast.",
+    "price": 350,
+    "icon": "airplane"
+   },
+   "reviews": [
+    {
+     "author": "Fatima Z.",
+     "from": "Casablanca",
+     "rating": 5,
+     "date": "2026-01-20",
+     "text": "The desert dinner was beautiful and the dune drive was terrifying in the best way."
+    },
+    {
+     "author": "Ryan C.",
+     "from": "Glasgow",
+     "rating": 4,
+     "date": "2026-12-01",
+     "text": "Great hotel and smooth transfers. The old souks were my favourite part, unexpectedly."
+    }
+   ],
+   "climate": {
+    "high": [
+     24.1,
+     25.2,
+     29.0,
+     32.5,
+     36.5,
+     39.5,
+     40.7,
+     41.1,
+     39.0,
+     35.3,
+     31.1,
+     26.8
+    ],
+    "low": [
+     15.5,
+     17.1,
+     19.1,
+     21.6,
+     25.2,
+     28.3,
+     31.1,
+     30.6,
+     28.5,
+     25.4,
+     21.5,
+     17.8
+    ],
+    "rain": [
+     17.1,
+     17.2,
+     10.2,
+     24.1,
+     2.9,
+     0.0,
+     5.3,
+     0.0,
+     0.1,
+     1.8,
+     5.0,
+     12.6
+    ]
+   }
+  },
+  {
+   "id": "egypt-jordan",
+   "airport": "CAI",
+   "title": "Pyramids & Petra",
+   "place": "Cairo, the Nile & Petra",
+   "country": "Egypt & Jordan",
+   "countryCode": "EG",
+   "region": "Middle East",
+   "lat": 29.9792,
+   "lng": 31.1342,
+   "timezone": "Africa/Cairo",
+   "tagline": "Pharaohs, a Nile cruise and a rose-red city cut into rock.",
+   "description": "Stand at the foot of the Great Pyramid, see Tutankhamun's gold at the Grand Egyptian Museum, and fly south to Luxor for the Valley of the Kings. Three nights on a Nile cruise take you past temples you can only reach by river.\n\nThen cross to Jordan. Walk the narrow Siq until it opens onto the Treasury at Petra, and spend a night in a bubble tent in the red desert of Wadi Rum.",
+   "categories": [
+    "culture",
+    "adventure"
+   ],
+   "durationDays": 11,
+   "priceFrom": 3190,
+   "rating": 4.9,
+   "reviewCount": 688,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1539650116574-8efeb43e2750",
+    "blurHash": "LhOyhfR*NHoeT}s:bHj[I;a|V@a#",
+    "color": "#d8c1ba",
+    "h": 5675,
+    "w": 8504,
+    "fx": 0.5,
+    "fy": 0.6
+   },
+   "gallery": [
+    {
+     "id": "1503177119275-0aa32b3a9368",
+     "blurHash": "L$M@Q2-px]ShyZxtayazogR+MxjF",
+     "color": "#c0b5a8",
+     "h": 3456,
+     "w": 5184,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1579606032821-4e6161c81bd3",
+     "blurHash": "LJFz{R.AT1j[TMX:o~s:%%x_tSn~",
+     "color": "#835549",
+     "h": 4650,
+     "w": 3100,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Early access to the Giza plateau",
+    "A three-night Nile cruise from Luxor to Aswan",
+    "Petra by Night, lit by candles",
+    "A bubble tent in Wadi Rum"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Cairo & Giza",
+     "body": "The pyramids, the Sphinx and the Grand Egyptian Museum."
+    },
+    {
+     "days": "Days 4–7",
+     "title": "The Nile",
+     "body": "The Valley of the Kings and Karnak, then cruise south to Aswan and Abu Simbel."
+    },
+    {
+     "days": "Days 8–9",
+     "title": "Petra",
+     "body": "Fly to Amman, then two days in Petra, including Petra by Night."
+    },
+    {
+     "days": "Days 10–11",
+     "title": "Wadi Rum",
+     "body": "A jeep tour and a night in the desert, then fly home."
+    }
+   ],
+   "included": [
+    "10 nights incl. 3 on a Nile cruise",
+    "Flights within Egypt and to Jordan",
+    "An Egyptologist guide",
+    "Petra and Wadi Rum entry",
+    "Most meals"
+   ],
+   "bestMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "signatureExtra": {
+    "id": "luxor_balloon",
+    "name": "Balloon over Luxor",
+    "description": "Sunrise over the Valley of the Kings and the temples of the West Bank.",
+    "price": 210,
+    "icon": "balloon"
+   },
+   "reviews": [
+    {
+     "author": "Victoria A.",
+     "from": "Sydney",
+     "rating": 5,
+     "date": "2026-11-21",
+     "text": "Our Egyptologist made the tombs come alive. Petra by Night with the candles was unforgettable."
+    },
+    {
+     "author": "Hugo L.",
+     "from": "Brussels",
+     "rating": 5,
+     "date": "2026-02-08",
+     "text": "The Nile cruise was so relaxing after Cairo. Wadi Rum's night sky was unreal."
+    }
+   ],
+   "climate": {
+    "high": [
+     20.6,
+     20.7,
+     25.2,
+     30.8,
+     34.3,
+     37.5,
+     39.0,
+     38.6,
+     35.9,
+     31.2,
+     27.1,
+     22.1
+    ],
+    "low": [
+     9.4,
+     9.1,
+     11.8,
+     15.4,
+     18.8,
+     21.8,
+     23.7,
+     24.0,
+     22.3,
+     19.1,
+     15.5,
+     11.3
+    ],
+    "rain": [
+     3.8,
+     5.5,
+     4.4,
+     1.0,
+     0.2,
+     0.1,
+     0.0,
+     0.0,
+     0.1,
+     1.4,
+     1.4,
+     6.3
+    ]
+   }
+  },
+  {
+   "id": "cape-town",
+   "airport": "CPT",
+   "title": "Where Two Oceans Meet",
+   "place": "Cape Town & the Winelands",
+   "country": "South Africa",
+   "countryCode": "ZA",
+   "region": "Africa",
+   "lat": -33.9249,
+   "lng": 18.4241,
+   "timezone": "Africa/Johannesburg",
+   "tagline": "Table Mountain, penguins on the beach, wine an hour away.",
+   "description": "Cape Town has mountains, beaches and vineyards within an hour of each other. Take the cable car up Table Mountain, drive Chapman's Peak to the Cape of Good Hope, and swim near the penguins at Boulders Beach.\n\nSpend two nights in Franschhoek for long lunches and wine tastings, then finish on the cliffs at Hermanus, where southern right whales come close to shore in the winter months.",
+   "categories": [
+    "cities",
+    "beaches",
+    "food",
+    "wildlife",
+    "adventure"
+   ],
+   "durationDays": 8,
+   "priceFrom": 2190,
+   "rating": 4.8,
+   "reviewCount": 932,
+   "pace": "Easy",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1576485290814-1c72aa4bbb8e",
+    "blurHash": "LfKBXW0Ko0NG|rRjWqRjYQoJV@j[",
+    "color": "#9fa39d",
+    "h": 2432,
+    "w": 3648,
+    "fx": 0.4,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1580060839134-75a5edca2e99",
+     "blurHash": "LvGlq|M{x]ay_4R*t6j]o#j]WAof",
+     "color": "#7a8990",
+     "h": 3949,
+     "w": 5924,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1484318571209-661cf29a69c3",
+     "blurHash": "LxGc3_jbniWX.Ts.WBa}%NxZofa}",
+     "color": "#808970",
+     "h": 3741,
+     "w": 5611,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Table Mountain cable car at sunset",
+    "Penguins at Boulders Beach",
+    "The Franschhoek wine tram",
+    "Chapman's Peak and Cape Point"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–4",
+     "title": "Cape Town",
+     "body": "Table Mountain, the V&A Waterfront, Bo-Kaap and the Cape Peninsula."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "The Winelands",
+     "body": "Franschhoek and Stellenbosch, tasting rooms and long lunches."
+    },
+    {
+     "days": "Days 7–8",
+     "title": "Hermanus",
+     "body": "Whale-watching from the cliffs (June to November), then back to Cape Town."
+    }
+   ],
+   "included": [
+    "7 nights in boutique hotels",
+    "Daily breakfast",
+    "Rental car",
+    "Table Mountain tickets",
+    "Franschhoek wine tram"
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "signatureExtra": {
+    "id": "shark_cage",
+    "name": "Shark cage dive",
+    "description": "A morning in Gansbaai, in the water with great whites, safely behind bars.",
+    "price": 190,
+    "icon": "waves"
+   },
+   "reviews": [
+    {
+     "author": "Emily D.",
+     "from": "Edinburgh",
+     "rating": 5,
+     "date": "2026-02-26",
+     "text": "Penguins on the beach! Table Mountain at sunset with a glass of wine. I want to move there."
+    },
+    {
+     "author": "Thabo N.",
+     "from": "Johannesburg",
+     "rating": 5,
+     "date": "2026-11-15",
+     "text": "Even as a South African I found new spots. The Franschhoek lunches were superb."
+    }
+   ],
+   "climate": {
+    "high": [
+     25.9,
+     25.9,
+     24.1,
+     22.4,
+     19.2,
+     17.9,
+     16.0,
+     16.5,
+     18.1,
+     22.0,
+     23.4,
+     24.4
+    ],
+    "low": [
+     17.1,
+     17.2,
+     16.2,
+     14.3,
+     11.8,
+     11.0,
+     9.5,
+     9.5,
+     10.7,
+     13.2,
+     14.8,
+     16.1
+    ],
+    "rain": [
+     12.5,
+     11.4,
+     49.7,
+     44.7,
+     80.0,
+     149.5,
+     136.6,
+     96.0,
+     46.8,
+     24.4,
+     19.0,
+     31.7
+    ]
+   }
+  },
+  {
+   "id": "peru",
+   "airport": "LIM",
+   "title": "City in the Clouds",
+   "place": "Cusco & Machu Picchu",
+   "country": "Peru",
+   "countryCode": "PE",
+   "region": "South America",
+   "lat": -13.1631,
+   "lng": -72.545,
+   "timezone": "America/Lima",
+   "tagline": "Inca roads, Andean villages and the lost city above the mist.",
+   "description": "Fly to Cusco, the old Inca capital at 3,400 metres, and give yourself a couple of slow days to adjust, with coca tea and walks around the Plaza de Armas. The Sacred Valley is lower and greener, full of markets, salt terraces and quiet villages.\n\nYou'll reach Machu Picchu on the Vistadome train or hike the last stretch of the Inca Trail to arrive through the Sun Gate. The morning mist usually burns off by ten, and then the whole city is laid out in front of you.",
+   "categories": [
+    "culture",
+    "adventure",
+    "mountains"
+   ],
+   "durationDays": 8,
+   "priceFrom": 2490,
+   "rating": 4.9,
+   "reviewCount": 1146,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1526392060635-9d6019884377",
+    "blurHash": "LjG+RKtRNHWV~qWYjsoK%2M|Rjof",
+    "color": "#7e838a",
+    "h": 4000,
+    "w": 6000,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1587595431973-160d0d94add1",
+     "blurHash": "LbEpG^-:Rojb.At7xtoe_3n,oJt5",
+     "color": "#61736a",
+     "h": 2490,
+     "w": 3759,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1580619305218-8423a7ef79b4",
+     "blurHash": "LuDT#C%2Nfa#yZxtkCWC-;s:axj?",
+     "color": "#5c7d85",
+     "h": 2848,
+     "w": 4288,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Machu Picchu with an archaeologist guide",
+    "The Vistadome train through the Urubamba gorge",
+    "The Maras salt pans and Moray terraces",
+    "A short Inca Trail hike to the Sun Gate"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–2",
+     "title": "Lima",
+     "body": "Ceviche and pisco sours in Miraflores."
+    },
+    {
+     "days": "Days 3–4",
+     "title": "Cusco",
+     "body": "Acclimatise, then walk the old city and Sacsayhuamán."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "Sacred Valley",
+     "body": "Pisac market, Ollantaytambo, Maras and Moray."
+    },
+    {
+     "days": "Days 7–8",
+     "title": "Machu Picchu",
+     "body": "Train or trail to Aguas Calientes, two visits to the citadel, then back to Cusco."
+    }
+   ],
+   "included": [
+    "7 nights in hotels and lodges",
+    "Domestic flights",
+    "Vistadome train tickets",
+    "Machu Picchu entry (2 visits)",
+    "Daily breakfast"
+   ],
+   "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "signatureExtra": {
+    "id": "huayna",
+    "name": "Climb Huayna Picchu",
+    "description": "The steep peak behind the citadel. An hour up, and the view everyone photographs.",
+    "price": 75,
+    "icon": "mountains"
+   },
+   "reviews": [
+    {
+     "author": "Julia S.",
+     "from": "Hamburg",
+     "rating": 5,
+     "date": "2026-07-09",
+     "text": "Arriving through the Sun Gate as the clouds cleared. I will never forget it."
+    },
+    {
+     "author": "Mateo R.",
+     "from": "Buenos Aires",
+     "rating": 4,
+     "date": "2026-06-18",
+     "text": "Take the altitude advice seriously. Once we adjusted, Cusco was wonderful."
+    }
+   ],
+   "climate": {
+    "high": [
+     18.7,
+     18.7,
+     18.9,
+     19.2,
+     19.0,
+     18.7,
+     19.6,
+     19.6,
+     20.2,
+     19.9,
+     19.5,
+     19.5
+    ],
+    "low": [
+     11.2,
+     11.4,
+     10.8,
+     10.3,
+     9.6,
+     8.3,
+     8.0,
+     8.9,
+     9.5,
+     10.7,
+     11.3,
+     11.2
+    ],
+    "rain": [
+     315.6,
+     276.5,
+     272.3,
+     176.8,
+     80.4,
+     23.5,
+     30.2,
+     53.6,
+     151.2,
+     216.8,
+     259.3,
+     277.0
+    ]
+   }
+  },
+  {
+   "id": "new-york",
+   "airport": "JFK",
+   "title": "The City That Never Sleeps",
+   "place": "New York City",
+   "country": "United States",
+   "countryCode": "US",
+   "region": "North America",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "timezone": "America/New_York",
+   "tagline": "Bagels, Broadway and the view from seventy floors up.",
+   "description": "Stay in Midtown, close enough to walk to Central Park, Times Square and Broadway. See the skyline from the Top of the Rock, cross the Brooklyn Bridge on foot at sunset, and eat your way from a Lower East Side deli to a slice in Brooklyn.\n\nThe trip includes orchestra seats for a Broadway show, a guided walk along the High Line and through Chelsea Market, and a night at a jazz club in the Village.",
+   "categories": [
+    "cities",
+    "food",
+    "nightlife",
+    "culture"
+   ],
+   "durationDays": 5,
+   "priceFrom": 1990,
+   "rating": 4.7,
+   "reviewCount": 2860,
+   "pace": "Easy",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1522083165195-3424ed129620",
+    "blurHash": "LWI#4B^jR5S$~q-pM{og4:NJWVoL",
+    "color": "#98847b",
+    "h": 2384,
+    "w": 4096,
+    "fx": 0.25,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1485871981521-5b1fd3805eee",
+     "blurHash": "L|N8]6kCn$a|~AbHn$j[XTjZWVoL",
+     "color": "#b98c61",
+     "h": 3648,
+     "w": 5472,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1518391846015-55a9cc003b25",
+     "blurHash": "LO9H6KtSM_aKyGo#WAj[AKW?s:kC",
+     "color": "#3d434b",
+     "h": 4000,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1499092346589-b9b6be3e94b2",
+     "blurHash": "LrF6^Da#W=kC.Ts:a|WDNHj]WBWC",
+     "color": "#798d8f",
+     "h": 2242,
+     "w": 3366,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1496442226666-8d4d0e62e6e9",
+     "blurHash": "LVC~@=W?00o0-;a$D%WCI:jbt6WX",
+     "color": "#5d5256",
+     "h": 3950,
+     "w": 5924,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1543716091-a840c05249ec",
+     "blurHash": "LJCF|ws.kCWX~ps.s:j[?uj?kCj@",
+     "color": "#554b41",
+     "h": 5670,
+     "w": 3780,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "Orchestra seats for a Broadway show",
+    "The Top of the Rock at sunset",
+    "A Brooklyn Bridge walk to DUMBO",
+    "Jazz in Greenwich Village"
+   ],
+   "itinerary": [
+    {
+     "days": "Day 1",
+     "title": "Midtown",
+     "body": "Times Square, Grand Central and a first dinner nearby."
+    },
+    {
+     "days": "Day 2",
+     "title": "Downtown",
+     "body": "The High Line, Chelsea Market, the 9/11 Memorial and a ferry past the Statue of Liberty."
+    },
+    {
+     "days": "Day 3",
+     "title": "Brooklyn",
+     "body": "The bridge, DUMBO, Williamsburg and a pizza crawl."
+    },
+    {
+     "days": "Days 4–5",
+     "title": "Uptown",
+     "body": "Central Park, the Met and a Broadway show."
+    }
+   ],
+   "included": [
+    "4 nights in Midtown",
+    "Broadway tickets",
+    "Top of the Rock tickets",
+    "Lower East Side food tour",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    12
+   ],
+   "signatureExtra": {
+    "id": "heli_nyc",
+    "name": "Helicopter over Manhattan",
+    "description": "A doors-on flight down the Hudson, past the Statue of Liberty and around Midtown.",
+    "price": 290,
+    "icon": "helicopter"
+   },
+   "reviews": [
+    {
+     "author": "Isla F.",
+     "from": "Cork",
+     "rating": 5,
+     "date": "2026-12-05",
+     "text": "New York at Christmas is pure film set. The Broadway seats were fantastic."
+    },
+    {
+     "author": "Wei Z.",
+     "from": "Shanghai",
+     "rating": 4,
+     "date": "2026-10-13",
+     "text": "Walking the Brooklyn Bridge at sunset was the best moment. The food tour was very filling."
+    }
+   ],
+   "climate": {
+    "high": [
+     4.4,
+     5.8,
+     11.4,
+     16.4,
+     21.5,
+     27.3,
+     30.4,
+     28.7,
+     25.0,
+     19.4,
+     12.4,
+     6.7
+    ],
+    "low": [
+     -3.3,
+     -3.2,
+     1.1,
+     6.1,
+     11.5,
+     17.1,
+     20.9,
+     19.4,
+     15.9,
+     10.1,
+     3.6,
+     -1.0
+    ],
+    "rain": [
+     96.0,
+     85.7,
+     140.1,
+     111.6,
+     114.2,
+     81.8,
+     140.2,
+     116.7,
+     140.1,
+     142.5,
+     63.1,
+     113.1
+    ]
+   }
+  },
+  {
+   "id": "rio",
+   "airport": "GIG",
+   "title": "Samba & Sugarloaf",
+   "place": "Rio de Janeiro",
+   "country": "Brazil",
+   "countryCode": "BR",
+   "region": "South America",
+   "lat": -22.9068,
+   "lng": -43.1729,
+   "timezone": "America/Sao_Paulo",
+   "tagline": "Beach mornings, mountain views and samba until late.",
+   "description": "Rio wraps itself around mountains and beaches. Ride the cable car up Sugarloaf, take the cog train to Christ the Redeemer, and spend the afternoons on Ipanema with a coconut and a folding chair.\n\nAt night, go to Lapa for live samba under the old aqueduct arches. Add a hike through the Tijuca Forest, or hang-glide down from Pedra Bonita onto the beach at São Conrado.",
+   "categories": [
+    "beaches",
+    "cities",
+    "nightlife",
+    "adventure"
+   ],
+   "durationDays": 6,
+   "priceFrom": 1690,
+   "rating": 4.7,
+   "reviewCount": 1024,
+   "pace": "Easy",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1483729558449-99ef09a8c325",
+    "blurHash": "L*M7P%X9f6jY~VjYj[kC%MayWBof",
+    "color": "#b2a99f",
+    "h": 4000,
+    "w": 6000,
+    "fx": 0.62,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1516306580123-e6e52b1b7b5f",
+     "blurHash": "LmFiuxR.WYay~qRkayj[-:WBf6j[",
+     "color": "#768287",
+     "h": 3760,
+     "w": 6000,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1544989164-31dc3c645987",
+     "blurHash": "LfHUzkNYt7kC}=%KX5kB-3xVkVbF",
+     "color": "#7b8176",
+     "h": 4032,
+     "w": 3024,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1533587851505-d119e13fa0d7",
+     "blurHash": "L%KB2SIpIos.~qNGaxoLo#odt7WV",
+     "color": "#9f948b",
+     "h": 3648,
+     "w": 5472,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "The Sugarloaf cable car at sunset",
+    "Christ the Redeemer before the crowds",
+    "A samba night in Lapa",
+    "A hike through the Tijuca Forest"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–2",
+     "title": "Copacabana & Ipanema",
+     "body": "Beaches, juice bars and sunset at Arpoador."
+    },
+    {
+     "days": "Day 3",
+     "title": "The icons",
+     "body": "Christ the Redeemer in the morning, Sugarloaf at sunset."
+    },
+    {
+     "days": "Day 4",
+     "title": "Tijuca",
+     "body": "A hike through the world's largest urban forest."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "Lapa & Santa Teresa",
+     "body": "The Selarón steps, artists' studios and a night of samba."
+    }
+   ],
+   "included": [
+    "5 nights in Ipanema",
+    "Daily breakfast",
+    "Christ the Redeemer and Sugarloaf tickets",
+    "Samba night with a local host",
+    "Airport transfers"
+   ],
+   "bestMonths": [
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "signatureExtra": {
+    "id": "hang_glide",
+    "name": "Tandem hang-gliding",
+    "description": "Run off Pedra Bonita with an instructor and land on the sand at São Conrado.",
+    "price": 180,
+    "icon": "wind"
+   },
+   "reviews": [
+    {
+     "author": "Ana P.",
+     "from": "Lisbon",
+     "rating": 5,
+     "date": "2026-05-30",
+     "text": "Sugarloaf at sunset with the whole city lighting up below. Lapa on a Friday is pure joy."
+    },
+    {
+     "author": "George H.",
+     "from": "London",
+     "rating": 4,
+     "date": "2026-09-14",
+     "text": "Christ the Redeemer was cloudy for us, so go early. Hang-gliding was the best thing I did all year."
+    }
+   ],
+   "climate": {
+    "high": [
+     29.7,
+     30.2,
+     29.6,
+     27.0,
+     26.0,
+     25.2,
+     24.4,
+     25.1,
+     26.5,
+     26.3,
+     26.9,
+     28.7
+    ],
+    "low": [
+     23.5,
+     23.9,
+     23.4,
+     21.4,
+     19.9,
+     18.7,
+     17.8,
+     18.1,
+     19.4,
+     20.3,
+     20.7,
+     22.3
+    ],
+    "rain": [
+     148.8,
+     87.6,
+     100.0,
+     105.3,
+     40.3,
+     35.9,
+     39.4,
+     65.7,
+     45.5,
+     100.2,
+     100.2,
+     139.1
+    ]
+   }
+  },
+  {
+   "id": "banff",
+   "airport": "YYC",
+   "title": "Glacier Lakes of the Rockies",
+   "place": "Banff & Jasper",
+   "country": "Canada",
+   "countryCode": "CA",
+   "region": "North America",
+   "lat": 51.1784,
+   "lng": -115.5708,
+   "timezone": "America/Edmonton",
+   "tagline": "Turquoise lakes, elk on the road and the Icefields Parkway.",
+   "description": "Banff's lakes are a colour you won't believe until you see it. Rock flour from the glaciers turns Moraine Lake and Lake Louise bright turquoise, and they're best seen early, from a canoe.\n\nDrive the Icefields Parkway to Jasper, one of the great road trips anywhere, with stops at the Athabasca Glacier and Peyto Lake. Keep an eye out for elk, bighorn sheep and the odd bear by the road.",
+   "categories": [
+    "mountains",
+    "adventure",
+    "winter"
+   ],
+   "durationDays": 7,
+   "priceFrom": 2290,
+   "rating": 4.9,
+   "reviewCount": 874,
+   "pace": "Moderate",
+   "groupSize": 10,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1561134643-668f9057cce4",
+    "blurHash": "LQDc]$OEITjF~DV?S2ay%%adkCW=",
+    "color": "#667876",
+    "h": 3024,
+    "w": 4032,
+    "fx": 0.5,
+    "fy": 0.6
+   },
+   "gallery": [
+    {
+     "id": "1503614472-8c93d56e92ce",
+     "blurHash": "LXC*OlD%Mcn#?wV?RQaeTMxAjIRj",
+     "color": "#588395",
+     "h": 3926,
+     "w": 5484,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1519681393784-d120267933ba",
+     "blurHash": "LXAwGI-VbDoztAj[WAWV4,I:a#ae",
+     "color": "#434f6d",
+     "h": 2733,
+     "w": 4096,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A sunrise canoe on Moraine Lake",
+    "The Icefields Parkway road trip",
+    "A walk on the Athabasca Glacier",
+    "A soak in the Banff hot springs"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–3",
+     "title": "Banff",
+     "body": "Lake Louise, Moraine Lake and the Banff Gondola."
+    },
+    {
+     "days": "Day 4",
+     "title": "Icefields Parkway",
+     "body": "Peyto Lake, the Columbia Icefield and a glacier walk."
+    },
+    {
+     "days": "Days 5–6",
+     "title": "Jasper",
+     "body": "Maligne Canyon, Spirit Island and stargazing in a dark-sky preserve."
+    },
+    {
+     "days": "Day 7",
+     "title": "Calgary",
+     "body": "Drive back and fly home."
+    }
+   ],
+   "included": [
+    "6 nights in mountain lodges",
+    "Rental car",
+    "Parks Canada pass",
+    "Glacier adventure tickets",
+    "Canoe rental at Moraine Lake"
+   ],
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9,
+    12,
+    1
+   ],
+   "signatureExtra": {
+    "id": "heli_hike",
+    "name": "Heli-hike",
+    "description": "Fly to an alpine ridge for a guided hike you can't reach any other way.",
+    "price": 420,
+    "icon": "helicopter"
+   },
+   "reviews": [
+    {
+     "author": "Megan T.",
+     "from": "Denver",
+     "rating": 5,
+     "date": "2026-07-28",
+     "text": "The canoe at Moraine at sunrise was the most beautiful place I've ever been."
+    },
+    {
+     "author": "Hiro N.",
+     "from": "Tokyo",
+     "rating": 5,
+     "date": "2026-09-02",
+     "text": "We saw a black bear and her cub from the car on the Icefields Parkway. Unreal drive."
+    }
+   ],
+   "climate": {
+    "high": [
+     -3.9,
+     -3.6,
+     2.2,
+     6.2,
+     12.8,
+     17.9,
+     23.5,
+     22.5,
+     18.5,
+     9.3,
+     -0.3,
+     -4.8
+    ],
+    "low": [
+     -13.9,
+     -15.7,
+     -10.7,
+     -6.7,
+     -0.1,
+     3.5,
+     8.7,
+     8.0,
+     4.3,
+     -2.4,
+     -11.0,
+     -14.0
+    ],
+    "rain": [
+     16.5,
+     28.1,
+     29.7,
+     34.7,
+     44.2,
+     88.5,
+     54.5,
+     53.7,
+     30.9,
+     32.6,
+     42.6,
+     43.3
+    ]
+   }
+  },
+  {
+   "id": "new-zealand",
+   "airport": "ZQN",
+   "title": "Southern Alps & Fjords",
+   "place": "Queenstown & Fiordland",
+   "country": "New Zealand",
+   "countryCode": "NZ",
+   "region": "Oceania",
+   "lat": -45.0312,
+   "lng": 168.6626,
+   "timezone": "Pacific/Auckland",
+   "tagline": "Bungee in the morning, Milford Sound by afternoon.",
+   "description": "Queenstown sits on Lake Wakatipu with the Remarkables as a backdrop. It's New Zealand's adventure capital, so bungee, jet boats and skydiving are all there if you want them.\n\nThe quieter side of the trip is just as good. Cruise Milford Sound between cliffs and waterfalls, see the lone willow in Lake Wanaka, and drive over the Haast Pass to the Franz Josef glacier.",
+   "categories": [
+    "adventure",
+    "mountains"
+   ],
+   "durationDays": 10,
+   "priceFrom": 3290,
+   "rating": 4.9,
+   "reviewCount": 812,
+   "pace": "Moderate",
+   "groupSize": 12,
+   "featured": false,
+   "badge": null,
+   "hero": {
+    "id": "1469521669194-babb45599def",
+    "blurHash": "LwH.mIxut6of_4j@offkofaxjEWB",
+    "color": "#8e959b",
+    "h": 3371,
+    "w": 5057,
+    "fx": 0.45,
+    "fy": 0.5
+   },
+   "gallery": [
+    {
+     "id": "1494500764479-0c8f2919a3d8",
+     "blurHash": "LYFOpqxtR%ogxgs;jYazJ9a$oJj[",
+     "color": "#8071b3",
+     "h": 3419,
+     "w": 5128,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1464822759023-fed622ff2c3b",
+     "blurHash": "LYCt2^n#MwRj.ARjjEj[RNbHxuj]",
+     "color": "#607176",
+     "h": 3840,
+     "w": 5760,
+     "fx": 0.5,
+     "fy": 0.5
+    },
+    {
+     "id": "1507699622108-4be3abd695ad",
+     "blurHash": "LNJkWb^+NFof~XoIRjj]tot8R+Wr",
+     "color": "#9b99a4",
+     "h": 3153,
+     "w": 4730,
+     "fx": 0.5,
+     "fy": 0.5
+    }
+   ],
+   "highlights": [
+    "A cruise on Milford Sound",
+    "A scenic flight over the Southern Alps",
+    "The Wanaka tree at sunrise",
+    "The Hobbiton movie set"
+   ],
+   "itinerary": [
+    {
+     "days": "Days 1–2",
+     "title": "Auckland",
+     "body": "Harbour views, Waiheke Island wineries and a day trip to Hobbiton."
+    },
+    {
+     "days": "Days 3–5",
+     "title": "Queenstown",
+     "body": "Lake Wakatipu, the Skyline gondola and as much adrenaline as you want."
+    },
+    {
+     "days": "Day 6",
+     "title": "Milford Sound",
+     "body": "Drive or fly into Fiordland for a cruise among the fjords."
+    },
+    {
+     "days": "Days 7–10",
+     "title": "Wanaka & the glaciers",
+     "body": "Lake Wanaka, the Haast Pass and a heli-hike on Franz Josef."
+    }
+   ],
+   "included": [
+    "9 nights in hotels and lodges",
+    "Flight Auckland to Queenstown",
+    "Rental car",
+    "Milford Sound cruise",
+    "Hobbiton tour"
+   ],
+   "bestMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "signatureExtra": {
+    "id": "nevis",
+    "name": "Nevis bungee (134 m)",
+    "description": "New Zealand's highest bungee, from a cable car slung over a canyon.",
+    "price": 235,
+    "icon": "lightning"
+   },
+   "reviews": [
+    {
+     "author": "Ella J.",
+     "from": "London",
+     "rating": 5,
+     "date": "2026-02-17",
+     "text": "Milford Sound in the rain was even better, with waterfalls everywhere. Did the Nevis and screamed the whole way."
+    },
+    {
+     "author": "Lucas B.",
+     "from": "Montréal",
+     "rating": 5,
+     "date": "2026-01-09",
+     "text": "The drive from Wanaka to Franz Josef was stunning. Perfectly paced trip."
+    }
+   ],
+   "climate": {
+    "high": [
+     21.7,
+     21.3,
+     18.6,
+     15.8,
+     12.0,
+     7.9,
+     7.1,
+     8.5,
+     10.5,
+     13.5,
+     17.5,
+     19.7
+    ],
+    "low": [
+     12.2,
+     12.2,
+     10.3,
+     8.1,
+     5.6,
+     2.9,
+     1.7,
+     1.9,
+     3.0,
+     4.8,
+     7.9,
+     10.6
+    ],
+    "rain": [
+     102.1,
+     84.7,
+     93.9,
+     108.2,
+     114.2,
+     122.7,
+     101.4,
+     121.4,
+     265.2,
+     192.6,
+     113.8,
+     134.6
+    ]
+   }
+  }
+ ],
+ "collections": [
+  {
+   "id": "golden-hour",
+   "title": "Golden Hour",
+   "subtitle": "Trips planned around the last light of the day.",
+   "cover": {
+    "id": "1516026672322-bc52d61a55d5",
+    "blurHash": "LQHwu+s-9vt6~pWWoLt65pNI-Us:",
+    "color": "#937466",
+    "h": 3910,
+    "w": 5203,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "santorini",
+    "kenya",
+    "bali",
+    "egypt-jordan",
+    "cape-town",
+    "rio"
+   ]
+  },
+  {
+   "id": "city-lights",
+   "title": "City Lights",
+   "subtitle": "For people who'd rather stay out late.",
+   "cover": {
+    "id": "1518391846015-55a9cc003b25",
+    "blurHash": "LO9H6KtSM_aKyGo#WAj[AKW?s:kC",
+    "color": "#3d434b",
+    "h": 4000,
+    "w": 6000,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "tokyo-kyoto",
+    "new-york",
+    "dubai",
+    "paris",
+    "lisbon-porto",
+    "thailand"
+   ]
+  },
+  {
+   "id": "island-time",
+   "title": "Island Time",
+   "subtitle": "Warm water and nowhere to be.",
+   "cover": {
+    "id": "1553603227-2358aabe821e",
+    "blurHash": "L8ED#Z_4bx%NEKRktRt70MozVrog",
+    "color": "#7895a9",
+    "h": 2263,
+    "w": 4023,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "maldives",
+    "bali",
+    "santorini",
+    "thailand",
+    "rio"
+   ]
+  },
+  {
+   "id": "wild-places",
+   "title": "Wild Places",
+   "subtitle": "Big landscapes and bigger animals.",
+   "cover": {
+    "id": "1535941339077-2dd1c7963098",
+    "blurHash": "LnM6x8%Lt7Ip?wt7t6WBtnR+bHxZ",
+    "color": "#b2977b",
+    "h": 3908,
+    "w": 5908,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "kenya",
+    "iceland",
+    "new-zealand",
+    "banff",
+    "nepal",
+    "cape-town"
+   ]
+  },
+  {
+   "id": "ancient-wonders",
+   "title": "Ancient Wonders",
+   "subtitle": "Walk where empires were built.",
+   "cover": {
+    "id": "1579606032821-4e6161c81bd3",
+    "blurHash": "LJFz{R.AT1j[TMX:o~s:%%x_tSn~",
+    "color": "#835549",
+    "h": 4650,
+    "w": 3100,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "egypt-jordan",
+    "peru",
+    "rome-tuscany",
+    "istanbul-cappadocia",
+    "morocco",
+    "tokyo-kyoto"
+   ]
+  },
+  {
+   "id": "alpine-air",
+   "title": "Alpine Air",
+   "subtitle": "Thin air, cold lakes, hot chocolate.",
+   "cover": {
+    "id": "1470770841072-f978cf4d019e",
+    "blurHash": "LYFr|v?bMxj]_4kDRitRtRM|WAae",
+    "color": "#757b78",
+    "h": 3009,
+    "w": 4513,
+    "fx": 0.5,
+    "fy": 0.5
+   },
+   "tripIds": [
+    "dolomites",
+    "banff",
+    "nepal",
+    "new-zealand",
+    "iceland"
+   ]
+  }
+ ],
+ "scenes": {
+  "onboarding_1": {
+   "id": "1473625247510-8ceb1760943f",
+   "blurHash": "LZGR*S-mIVNI~W$#M{R-IVRjNGWq",
+   "color": "#766c5a",
+   "h": 4000,
+   "w": 5590,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "onboarding_2": {
+   "id": "1530789253388-582c481c54b0",
+   "blurHash": "LVFY}b=|juWB%#xas:of0eIpjaof",
+   "color": "#7c8578",
+   "h": 4000,
+   "w": 6000,
+   "fx": 0.44,
+   "fy": 0.45
+  },
+  "onboarding_3": {
+   "id": "1436491865332-7a61a109cc05",
+   "blurHash": "LjKx3l0$D+xt%hjZWCR+9axZxan$",
+   "color": "#acb0b6",
+   "h": 2848,
+   "w": 4288,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "onboarding_4": {
+   "id": "1419242902214-272b3f66ee7a",
+   "blurHash": "LMB-_n-DNGxH0|R*xaR+J3NZR*WU",
+   "color": "#4e284d",
+   "h": 3296,
+   "w": 5184,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "planner": {
+   "id": "1519681393784-d120267933ba",
+   "blurHash": "LXAwGI-VbDoztAj[WAWV4,I:a#ae",
+   "color": "#434f6d",
+   "h": 2733,
+   "w": 4096,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "auth": {
+   "id": "1504609773096-104ff2c73ba4",
+   "blurHash": "LJDli=-;0MIANHkB%1s:4.M{%2xu",
+   "color": "#6c6258",
+   "h": 4084,
+   "w": 6119,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "empty_trips": {
+   "id": "1488646953014-85cb44e25828",
+   "blurHash": "LSKUQOwODNRQE+?btmR$MdxvROxb",
+   "color": "#a7a1a1",
+   "h": 2704,
+   "w": 3423,
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  "empty_saved": {
+   "id": "1469854523086-cc02fe5d8800",
+   "blurHash": "LdLp?grqD%tSTMIAsStR?wIpt7t6",
+   "color": "#b0988e",
+   "h": 5622,
+   "w": 7952,
+   "fx": 0.5,
+   "fy": 0.5
+  }
+ }
+}

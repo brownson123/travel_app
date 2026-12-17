@@ -1,24 +1,20 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'booking_provider.dart';
-import 'home_screen.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
-  runApp(const MainApp());
+import 'app/app.dart';
+import 'app/bootstrap.dart';
+import 'data/providers.dart';
+
+Future<void> main() async {
+  final boot = await bootstrap();
+  runApp(
+    ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(boot.prefs),
+        backendModeProvider.overrideWithValue(boot.mode),
+        catalogProvider.overrideWithValue(boot.catalog),
+      ],
+      child: const ElsewhereApp(),
+    ),
+  );
 }
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => BookingProvider(),
-      lazy: false,
-      child: MaterialApp(
-        home: HomeScreen(),
-      ),
-    );
-  }
-}
-

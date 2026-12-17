@@ -1,0 +1,26 @@
+{
+  "name": "elsewhere-functions",
+  "private": true,
+  "description": "Server code for Elsewhere. planTrip asks Claude to match a traveller's request against the trip catalog.",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "catalog": "node scripts/catalog.mjs",
+    "build": "npm run catalog && tsc",
+    "test": "npm run build && node --test \"lib/**/*.test.js\"",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore,auth",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3"
+  }
+}

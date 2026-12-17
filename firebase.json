@@ -1,0 +1,78 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Elsewhere",
+        "supportEmail": "omotoyeabrownson@gmail.com",
+        "authorizedRedirectUris": [
+          "https://elsewhere-travel-app.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "elsewhere-travel-app",
+          "appId": "1:838276894814:android:c435253b7fa51b532724cf",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "elsewhere-travel-app",
+          "appId": "1:838276894814:ios:9cb20d444dfe06172724cf",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "elsewhere-travel-app",
+          "configurations": {
+            "android": "1:838276894814:android:c435253b7fa51b532724cf",
+            "ios": "1:838276894814:ios:9cb20d444dfe06172724cf",
+            "web": "1:838276894814:web:fcf3fd6a1db803232724cf"
+          }
+        }
+      }
+    }
+  }
+}
