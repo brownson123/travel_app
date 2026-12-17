@@ -4,7 +4,7 @@
 
 Elsewhere is a travel app I built in Flutter to find out how far one codebase can go on motion, layout and platform feel. You browse 24 trips, check the weather and the best months to go, book one, and keep a trip pass on your phone. You can also describe a trip in your own words ("two weeks of street food and beaches in March, under $4k for the two of us") and the planner picks the trips that fit and sketches the days.
 
-It runs with no setup at all. Without a Firebase project it starts in demo mode and keeps everything on the device. Once you connect Firebase, the same screens run on Firebase Auth, Firestore and a Cloud Function that asks Claude to write the plans.
+The app is connected to the `elsewhere-travel-app` Firebase project: accounts run on Firebase Auth, and saved trips, bookings and plans sync through Firestore. A Cloud Function that asks Claude to write the plans is included but not deployed yet, so plans are made on the device for now. Demo mode needs no backend and keeps everything on the device.
 
 ## What's in it
 
@@ -54,14 +54,21 @@ flutter pub get
 flutter run
 ```
 
-That's demo mode. Sign in with any email and a password of six or more characters. Google and Apple sign in to a sample profile, and guest mode works too.
+That runs on Firebase. For demo mode:
 
-Two build flags help with screenshots and testing:
+```bash
+flutter run --dart-define=DEMO_MODE=true
+```
 
-- `--dart-define=DEMO_MODE=true` stays in demo mode even when Firebase is configured.
+In demo mode, sign in with any email and a password of six or more characters. Google and Apple sign in to a sample profile, and guest mode works too.
+
+Another build flag helps with screenshots and testing:
+
 - `--dart-define=PLATFORM=ios` (or `android`) renders the other platform's look, for example iOS styling in a web build.
 
 ## Connect Firebase
+
+These steps connect a project of your own. `elsewhere-travel-app` already has steps 1 to 3 done for iOS (except Apple sign-in), and step 5.
 
 1. Create a Firebase project. In Authentication, turn on Email/Password, Google, Apple and Anonymous (guests are anonymous users).
 2. Run `flutterfire configure`. It replaces the placeholder `lib/firebase_options.dart` and adds the platform config files. The app id is `com.brownson.elsewhere` on both platforms.
